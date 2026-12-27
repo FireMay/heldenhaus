@@ -15,6 +15,8 @@ Gespielt wird in einer Android-App, jeder auf seinem eigenen Handy. Euer Home As
 | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/quests.jpg" width="250" alt="Offene Quests mit Punkten und Sprüchen, oben der Boss"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/boss.jpg" width="250" alt="Der Staubdrache mit Lebenspunkten und offenen Teilen"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/beute.jpg" width="250" alt="Eine gefundene Beutekarte"> |
 | **Laden** | **Held** | **Chronik** |
 | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/laden.jpg" width="250" alt="Belohnungen gegen Gold"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/held.jpg" width="250" alt="Held mit Stufe, Klasse und Kraft"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/chronik.jpg" width="250" alt="Ein Kapitel der Heldensage"> |
+| **Opa Feudel erzählt** | **Eigene Bosse** | **Der Händler** |
+| <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/feudel.jpg" width="250" alt="Die Einführung, erzählt von Opa Feudel"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/eigenerboss.jpg" width="250" alt="Ein selbst gebauter Boss für die Renovierung"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/haendler.jpg" width="250" alt="Krämer Knisterbart mit seinen Waren"> |
 
 <details><summary>Das Sammelalbum</summary>
 
@@ -46,6 +48,21 @@ Gespielt wird in einer Android-App, jeder auf seinem eigenen Handy. Euer Home As
 - **Zusammen gemacht** teilt die Punkte, sobald der andere zustimmt.
 - **Kopfgeld und Rettung:** Gold auf ungeliebte Aufgaben setzen oder um Hilfe rufen.
 - **Heldensage:** Jeden Montag schreibt sich ein neues Kapitel aus dem, was ihr wirklich geschafft habt.
+
+**Geschichte**
+
+- **Opa Feudel**, ein uralter Wischlappen mit bewegter Vergangenheit, führt durch das Abenteuer. Er erzählt vor, während und nach jedem Kampf und weiß mehr, als er zugibt.
+- **Ein Geheimnis** lüftet sich Stück für Stück mit jedem neuen besiegten Boss.
+- **Eigene Bosse:** Macht aus einem echten Großprojekt einen Gegner mit Namen, Bild und Geschichte.
+- **Boss-Briefe:** Wer zu lange ignoriert wird, schreibt. Beleidigt.
+- **Jahrbuch** mit Helden, Siegen und allen Geschichten, zum Drucken oder als PDF.
+
+**Unsinn**
+
+- **Streichkarten:** harmlos und freiwillig. Wer mitmacht, bekommt Gold.
+- **Krämer Knisterbart** steht an manchen Wochenenden mit seltener Ware vor der Tür.
+- **Gemeinsame Schatztruhe** für größere Wünsche.
+- **Geheime Abzeichen**, über die hier nichts verraten wird.
 
 **Fair bleibt es auch**
 
@@ -114,6 +131,32 @@ actions:
   - action: heldenhaus.quest_oeffnen
     data:
       name: Trockner leeren
+```
+
+## Das Haus spielt mit
+
+Mit der Aktion `heldenhaus.ereignis` meldet ihr, was draußen los ist. Die Helden bekommen dann für ein paar Stunden einen passenden Bonus:
+
+- `sonne`: mehr Gold für Wäsche, zum Beispiel wenn die Solaranlage viel liefert
+- `gewitter`: mehr Schaden am Boss
+- `regen`: mehr Punkte im Bereich Wohnen
+- `frost`: mehr Punkte im Bereich Küche
+- `vollmond`: öfter Beute
+
+`sensor.solar_leistung` ersetzt ihr durch euren eigenen Sensor:
+
+```yaml
+alias: Sonnensegen
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.solar_leistung
+    above: 300
+    for: "00:15:00"
+actions:
+  - action: heldenhaus.ereignis
+    data:
+      art: sonne
+      stunden: 3
 ```
 
 ## Eure Daten

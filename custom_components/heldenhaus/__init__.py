@@ -11,6 +11,8 @@ from homeassistant.helpers.typing import ConfigType
 import voluptuous as vol
 
 from .const import DOMAIN
+from .fehler import GameError
+from .geschichte import EVENT_HOURS
 from .hub import Hub
 from .ws import async_register
 
@@ -37,6 +39,22 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         open_quest,
         schema=vol.Schema({vol.Required("name"): cv.string}),
         supports_response=SupportsResponse.OPTIONAL,
+    )
+
+    async def house_event(call: ServiceCall) -> None:
+        hub: Hub | None = hass.data.get(DOMAIN)
+        if hub is None:
+            raise ServiceValidationError("Heldenhaus ist nicht eingerichtet.")
+        try:
+            await hub.async_omen(call.data["art"], call.data["stunden"])
+        except GameError as err:
+            raise ServiceValidationError(err.message) from err
+
+    hass.services.async_register(
+        DOMAIN,
+        "ereignis",
+        house_event,
+        schema=vol.Schema({vol.Required("art"): cv.string, vol.Optional("stunden", default=3): vol.All(vol.Coerce(int), vol.Range(*EVENT_HOURS))}),
     )
     return True
 

@@ -15,7 +15,7 @@ from .hub import Hub
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for command in (ws_subscribe, ws_op, ws_starter, ws_lexikon, ws_sage):
+    for command in (ws_subscribe, ws_op, ws_starter, ws_lexikon, ws_sage, ws_yearbook):
         websocket_api.async_register_command(hass, command)
 
 
@@ -81,3 +81,15 @@ def ws_sage(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg
     if (hub := _hub(hass, connection, msg)) is None:
         return
     connection.send_result(msg["id"], hub.game.state["chapters"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): "heldenhaus/jahrbuch", vol.Required("jahr"): vol.Match(r"^\d{4}$")})
+@callback
+def ws_yearbook(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Alles, was in ein gedrucktes Jahrbuch gehört."""
+    if (hub := _hub(hass, connection, msg)) is None:
+        return
+    if (book := hub.game.yearbook(msg["jahr"])) is None:
+        connection.send_error(msg["id"], "leer", "Für dieses Jahr steht noch nichts im Buch.")
+        return
+    connection.send_result(msg["id"], book)

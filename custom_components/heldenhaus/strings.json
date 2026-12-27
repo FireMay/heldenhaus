@@ -11,7 +11,26 @@
     "quest_oeffnen": {
       "name": "Quest öffnen",
       "description": "Holt eine Aufgabe sofort in die Liste der offenen Quests.",
-      "fields": { "name": { "name": "Name", "description": "Genauer Name der Aufgabe." } }
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Genauer Name der Aufgabe."
+        }
+      }
+    },
+    "ereignis": {
+      "name": "Haus-Ereignis",
+      "description": "Meldet dem Spiel, was draußen los ist. Die Helden bekommen eine Zeit lang den passenden Bonus.",
+      "fields": {
+        "art": {
+          "name": "Art",
+          "description": "Was gerade passiert."
+        },
+        "stunden": {
+          "name": "Stunden",
+          "description": "Wie lange der Bonus gilt."
+        }
+      }
     }
   }
 }

@@ -13,6 +13,7 @@ from typing import Any
 import uuid
 
 from .fehler import GameError
+from .geschichte import Geschichte
 from .sage import kapitel
 
 HERO = {
@@ -21,12 +22,14 @@ HERO = {
     "cards": {}, "equipped": [], "played": {}, "pity": 0,
     "companion": None, "comp_done": 0, "badges": [], "count": {},
     "titles": [], "title": None, "wish": False,
+    "unread": None, "pranks": {"kompliment": 1},
 }
 WORLD = {
     "rewards": None, "vouchers": [], "boss": None, "boss_done": {}, "missions": {}, "mission_last": {},
     "chapters": [], "week": None, "trades": {}, "tags": {}, "xp_day": None, "team_gold_day": None, "cheer_day": None,
+    "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None,
 }
-BOSS_HP, BOSS_STEP, BOSS_REST, COMBO = 300, 40, 10, 15
+HP_PER_STEP, BOSS_STEP, BOSS_REST, COMBO = 60, 40, 10, 15
 RAID_GOAL, BLITZ_MINUTES = 15, 20
 RARITY = (("gewöhnlich", 70), ("selten", 25), ("legendär", 5))
 SELL = {"gewöhnlich": 5, "selten": 15, "legendär": 50}
@@ -37,7 +40,7 @@ def monday(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
 
-class Welt:
+class Welt(Geschichte):
     """Alles rund um die Helden; wird in Game eingemischt."""
 
     state: dict[str, Any]
@@ -57,6 +60,8 @@ class Welt:
                 task.setdefault(key, None)
         if state["rewards"] is None:
             state["rewards"] = {r["id"]: self._reward_from(r) for r in self.lex["laden"] if r["start"]}
+        self.state = state
+        self._prepare_story()
         return state
 
     @staticmethod
@@ -112,9 +117,9 @@ class Welt:
         cards = (self._lex("karten", c, "Diese Karte") for c in hero["equipped"] if hero["cards"].get(c))
         return sum(c["wert"] for c in cards if c["art"] == art and c["bereich"] in ("*", area))
 
-    def _gain(self, uid: str, task: dict[str, Any], share: int, today: date) -> tuple[int, int]:
+    def _gain(self, uid: str, task: dict[str, Any], share: int, now: datetime) -> tuple[int, int]:
         """Punkte und Gold für einen Helden, mit allen Boni."""
-        hero, day = self.state["heroes"][uid], today.isoformat()
+        hero, day = self.state["heroes"][uid], now.date().isoformat()
         master = self._master_art(hero)
         factor = 100 + self._worn(hero, "xp", task["area"])
         if self._class_match(hero, task):
@@ -123,23 +128,26 @@ class Welt:
             factor += 5
         if self.state["cheer_day"] == day:
             factor += 25
+        if (task["area"] == "Wohnen" and self._omen("regen", now)) or (task["area"] == "Küche" and self._omen("frost", now)):
+            factor += 20
         if self.state["xp_day"] == day:
             factor *= 2
         gold = share // 2 + self._worn(hero, "gold", task["area"])
         gold += (self._companion_stage(hero) >= 0) + (3 if master == "gold" else 0)
+        gold += 5 if task["area"] == "Wäsche" and self._omen("sonne", now) else 0
         if day in (hero["gold_day"], self.state["team_gold_day"]):
             gold *= 2
         return (share * factor + 50) // 100, gold
 
-    def _draw(self, uid: str, rng: random.Random, today: date, sure: bool = False, rare: bool = False) -> str | None:
+    def _draw(self, uid: str, rng: random.Random, now: datetime, sure: bool = False, rare: bool = False) -> str | None:
         """Zieht vielleicht eine Karte. Nach fünf Nieten kommt sicher eine."""
         hero = self.state["heroes"][uid]
         chance = 33 + self._worn(hero, "beute", "*") + (8 if self._companion_stage(hero) >= 1 else 0)
-        chance += 15 if self._master_art(hero) == "beute" else 0
+        chance += (15 if self._master_art(hero) == "beute" else 0) + (15 if self._omen("vollmond", now) else 0)
         if not sure and hero["pity"] < 5 and rng.random() * 100 >= chance:
             hero["pity"] += 1
             return None
-        season = self.season(today)
+        season = self.season(now.date())
         weights = [(r, w) for r, w in RARITY if not rare or r != "gewöhnlich"]
         rank = rng.choices([r for r, _ in weights], [w for _, w in weights])[0]
         pool = [c for c in self.lex["karten"] if c["rang"] == rank and c["saison"] in (None, season and season["id"])]
@@ -168,7 +176,7 @@ class Welt:
         for index, uid in enumerate(who):
             hero = self.state["heroes"][uid]
             keep = {k: hero[k] for k in ("pity", "strike", "nose")}
-            xp, gold = self._gain(uid, task, share, today)
+            xp, gold = self._gain(uid, task, share, now)
             counts = ["quests", f"bereich:{task['area']}"]
             if now.time() < time(7) and now.hour >= 4:
                 counts.append("frueh")
@@ -189,10 +197,11 @@ class Welt:
             if hero["companion"]:
                 hero["comp_done"] += 1
             rng = random.Random(f"{task['id']}{task['due']}{uid}{hero['done']}{now.date()}")
-            card = self._draw(uid, rng, today, sure=hero["nose"])
+            card = self._draw(uid, rng, now, sure=hero["nose"])
             hero["nose"] = False
-            gains[uid] = {"xp": xp, "gold": gold, "card": card}
-            back[uid] = {**keep, "xp": xp, "gold": gold, "card": card, "counts": counts, "comp": bool(hero["companion"])}
+            prank = self._give_prank(uid, rng) if rng.random() < 0.1 else None
+            gains[uid] = {"xp": xp, "gold": gold, "card": card, "prank": prank}
+            back[uid] = {**keep, "xp": xp, "gold": gold, "card": card, "prank": prank, "counts": counts, "comp": bool(hero["companion"])}
         rescued = None
         if helped and helped not in who and helped in self.state["heroes"]:
             rescued = (share + 1) // 2
@@ -206,6 +215,8 @@ class Welt:
         for uid, old in entry.get("back", {}).items():
             hero = self.state["heroes"].get(uid)
             if not hero or hero["gold"] < old["gold"] or (old["card"] and hero["cards"].get(old["card"], 0) < 1):
+                return False
+            if old.get("prank") and not hero["pranks"].get(old["prank"]):
                 return False
         hit = entry.get("hit")
         boss = self.state["boss"]
@@ -224,6 +235,8 @@ class Welt:
                 hero["comp_done"] = max(0, hero["comp_done"] - 1)
             if old["card"]:
                 self._take_card(uid, old["card"])
+            if old.get("prank"):
+                self._drop_prank(uid, old["prank"])
             hero["badges"] = [b for b in hero["badges"] if b not in old.get("badges", [])]
         task["bounty"], task["help"] = entry["bounty"], entry["help"]
         if entry["rescued"] and entry["help"] in self.state["heroes"]:
@@ -231,7 +244,12 @@ class Welt:
         if hit := entry.get("hit"):
             boss = self.state["boss"]
             boss["hp"] = min(boss["max"], boss["hp"] + hit["damage"])
-            boss["hits"], boss["combo"] = hit["hits"], hit["combo"]
+            boss["hits"], boss["combo"], boss["last"] = hit["hits"], hit["combo"], hit.get("last")
+        told = entry.get("told", [])
+        self.state["story"] = [s for s in self.state["story"] if s["id"] not in told]
+        for hero in self.state["heroes"].values():
+            hero["unread"] = [i for i in hero["unread"] if i not in told]
+        self._annals(entry["who"], entry["area"], datetime.fromisoformat(entry["ts"]), -1)
         for key in entry["missions"]:
             mission = self.state["missions"][key]
             if key == "raubzug":
@@ -390,7 +408,7 @@ class Welt:
         elif card["art"] == "karten":
             result["cards"] = {}
             for key in self.state["heroes"]:
-                result["cards"][key] = self._draw(key, random.Random(), today, sure=True)
+                result["cards"][key] = self._draw(key, random.Random(), now, sure=True)
                 self._badges(key)
             result = {"card": result["cards"][uid]}
         else:
@@ -519,7 +537,7 @@ class Welt:
         else:
             self._voucher(uid, item["name"], item["icon"], item["text"], now)
         self._event("laden", item["name"], f"{hero['name']} erwarb „{item['name']}“ und verließ den Laden mit erhobenem Haupt.", now)
-        return {"name": item["name"], "titel": item["titel"], "badges": self._badges(uid)}
+        return {"name": item["name"], "titel": item["titel"], "badges": [*self._badges(uid), *self._secret(uid, "g_blank", hero["gold"] == 0)]}
 
     def _voucher(self, uid: str, name: str, icon: str, text: str, now: datetime) -> None:
         self.state["vouchers"].append({"id": uuid.uuid4().hex[:12], "uid": uid, "name": name, "icon": icon, "text": text, "ts": now.isoformat(), "used": None})
@@ -580,21 +598,26 @@ class Welt:
     def boss_list(self, today: date) -> list[dict[str, Any]]:
         season, result = self.season(today), []
         for item in self.lex["bosse"]:
+            if item.get("end") and not self._final_open():
+                continue  # Der Endboss bleibt geheim. Auch ältere Apps kennen ihn nicht.
             done = self.state["boss_done"].get(item["id"])
             free = not item["saison"] or bool(season and season["id"] == item["saison"])
             if item["id"] == "nadelgeist" and today.month == 12 and today.day < 27:
                 free = False
-            back = date.fromisoformat(done["last"]) + timedelta(days=60) if done else None
+            back = date.fromisoformat(done["last"]) + timedelta(days=365 if item.get("end") else 60) if done else None
             result.append({"id": item["id"], "free": free and not (back and today < back), "season": item["saison"], "won": done["n"] if done else 0, "back": back.isoformat() if back and today < back else None})
         return result
 
     def _op_boss_start(self, uid: str, op: dict[str, Any], now: datetime) -> None:
         if self.state["boss"]:
             raise GameError("schon_da", "Ein Boss nach dem anderen. Wir sind ja nicht im Kino.")
-        item, today = self._lex("bosse", op.get("boss"), "Diesen Boss"), now.date()
-        if not next(b for b in self.boss_list(today) if b["id"] == item["id"])["free"]:
+        item, today = self._boss_item(op.get("boss")), now.date()
+        if not item.get("own") and not next((b["free"] for b in self.boss_list(today) if b["id"] == item["id"]), False):
             raise GameError("ruht", "Dieser Boss ist gerade nicht zu Hause.")
-        self.state["boss"] = {"id": item["id"], "hp": BOSS_HP, "max": BOSS_HP, "start": now.isoformat(), "hits": {}, "combo": None}
+        self.state["boss"] = {
+            "id": item["id"], "hp": HP_PER_STEP * len(item["schritte"]), "max": HP_PER_STEP * len(item["schritte"]),
+            "start": now.isoformat(), "hits": {}, "combo": None, "last": None,
+        }
         for name in item["schritte"]:
             self._add(
                 {"name": name, "area": "Boss", "icon": item["icon"], "points": 30, "mode": "einmalig", "every": 7, "weekday": None,
@@ -602,13 +625,16 @@ class Welt:
                  "cheer": "Volltreffer!", "due": today.isoformat(), "boss": item["id"]}
             )
         self._event("boss", item["name"], f"{self.state['heroes'][uid]['name']} forderte „{item['name']}“ heraus. Es wurde still im Haus.", now)
+        self._tell(self._story_key("vor", item), now, item["name"])
 
-    def _op_boss_flee(self, uid: str, op: dict[str, Any], now: datetime) -> None:
+    def _op_boss_flee(self, uid: str, op: dict[str, Any], now: datetime) -> dict[str, Any]:
         boss = self.state["boss"]
         if not boss:
             raise GameError("kein_boss", "Hier ist niemand, vor dem du fliehen könntest.")
+        name = self._boss_item(boss["id"])["name"]
         self._clear_boss()
-        self._event("boss", "Rückzug", f"Die Helden traten den geordneten Rückzug an. „{self._lex('bosse', boss['id'], 'Der Boss')['name']}“ kichert noch.", now)
+        self._event("boss", "Rückzug", f"Die Helden traten den geordneten Rückzug an. „{name}“ kichert noch.", now)
+        return {"badges": self._secret(uid, "g_taktiker", True)}
 
     def _clear_boss(self) -> None:
         self.state["boss"] = None
@@ -618,10 +644,12 @@ class Welt:
     def _boss_steps(self) -> int:
         return sum(bool(t["boss"]) and not t["archived"] for t in self.state["tasks"].values())
 
-    def _strike(self, uid: str, task: dict[str, Any], xp: int, parts: int) -> int:
+    def _strike(self, uid: str, task: dict[str, Any], xp: int, parts: int, now: datetime) -> int:
         hero = self.state["heroes"][uid]
         damage = (BOSS_STEP // parts if task["boss"] else max(1, xp // 10)) + self._worn(hero, "boss", "*")
         if self._master_art(hero) == "schaden":
+            damage = damage * 3 // 2
+        if self._omen("gewitter", now):
             damage = damage * 3 // 2
         if hero["strike"]:
             damage, hero["strike"] = damage * 2, False
@@ -630,8 +658,9 @@ class Welt:
     def _hit_boss(self, damage: dict[str, int], now: datetime) -> dict[str, Any]:
         """Schaden verbuchen. Solange noch Teilaufgaben offen sind, fällt er nicht."""
         boss, today = self.state["boss"], now.date().isoformat()
-        item = self._lex("bosse", boss["id"], "Der Boss")
-        before = {"start": boss["start"], "hits": copy.deepcopy(boss["hits"]), "combo": boss["combo"]}
+        item = self._boss_item(boss["id"])
+        before = {"start": boss["start"], "hits": copy.deepcopy(boss["hits"]), "combo": boss["combo"], "last": boss.get("last")}
+        boss["last"] = now.isoformat()
         old, stage = boss["hp"], self._boss_stage(boss)
         total = sum(damage.values())
         for uid, value in damage.items():
@@ -649,18 +678,28 @@ class Welt:
         boss["hp"] = max(BOSS_REST if steps else 0, boss["hp"] - total)
         result = {**before, "damage": old - boss["hp"], "combo_now": combo, "dead": False, "name": item["name"]}
         if boss["hp"] > 0:
+            for number in range(stage + 1, self._boss_stage(boss) + 1):
+                self._tell(self._story_key("mitte", item, number), now, item["name"])
             if self._boss_stage(boss) > stage:
                 result["says"] = item["worte"][self._boss_stage(boss)]
             return result
         result.update(dead=True, end=item["ende"], cards={})
+        new = boss["id"] not in self.state["boss_done"]
         done = self.state["boss_done"].setdefault(boss["id"], {"n": 0, "last": today})
         done.update(n=done["n"] + 1, last=today)
         for uid in self.state["heroes"]:
             self._add_xp(uid, 50, 60)
             self._count(uid, "boss")
-            result["cards"][uid] = self._draw(uid, random.Random(), now.date(), sure=True, rare=True)
+            result["cards"][uid] = self._draw(uid, random.Random(), now, sure=True, rare=True)
+            if item.get("end"):
+                self._secret(uid, "g_unordnung", True)
         self._clear_boss()
         self._event("sieg", item["name"], item["ende"], now)
+        self._year(now)["wins"].append({"name": item["name"], "icon": item["icon"], "date": today, "end": item["ende"]})
+        self._tell(self._story_key("nach", item), now, item["name"])
+        known = self._different_bosses()
+        if new and not item.get("own") and not item.get("end") and known <= len(self.lex["geheimnis"]):
+            self._tell(self.lex["geheimnis"][known - 1], now)
         return result
 
     @staticmethod
@@ -728,7 +767,7 @@ class Welt:
                 del missions["raubzug"]
                 for uid in self.state["heroes"]:
                     self._add_xp(uid, 0, 40)
-                    self._draw(uid, random.Random(), now.date(), sure=True)
+                    self._draw(uid, random.Random(), now, sure=True)
                 self._event("mission", "Raubzug", "Die Truhe ist offen! 40 Gold und eine Karte für jeden. Der Wäschekorb wurde restlos geplündert.", now)
         return noted, final
 
@@ -778,6 +817,13 @@ class Welt:
         if (m := missions.get("doppelschlag")) and m["day"] != today.isoformat():
             del missions["doppelschlag"]
             changed = True
+        for key in [k for k in self.state["omens"] if not self._omen(k, now)]:
+            del self.state["omens"][key]
+            changed = True
+        for key in [k for k, p in self.state["pranks"].items() if now - datetime.fromisoformat(p["ts"]) > timedelta(days=2)]:
+            del self.state["pranks"][key]
+            changed = True
+        changed = self._letters(now) or changed
         week = monday(today)
         if (m := missions.get("raubzug")) and m["week"] != week.isoformat():
             del missions["raubzug"]
@@ -796,11 +842,14 @@ class Welt:
                 boss = self.state["boss"]
                 self.state["chapters"].append(
                     kapitel(len(self.state["chapters"]) + 1, start, entries, names, areas, self.season(start),
-                            self._lex("bosse", boss["id"], "Der Boss")["name"] if boss else None)
+                            self._boss_item(boss["id"])["name"] if boss else None)
                 )
                 self.state["chapters"] = self.state["chapters"][-520:]
             self.state["week"] = end.isoformat()
             changed = True
+            if end == week:
+                for uid in self.state["heroes"]:
+                    self._give_prank(uid, random.Random(f"{uid}{end}"))
         return changed
 
     # ------------------------------------------------------------- Anzeigen
@@ -834,13 +883,14 @@ class Welt:
             "tags": [{"tag": k, "task": v} for k, v in state["tags"].items() if v in state["tasks"]],
             "chapters": state["chapters"][-6:],
             "chapter_count": len(state["chapters"]),
+            **self._story_view(uid, ref, now),
         }
 
     def _hero_view(self, uid: str, today: date) -> dict[str, Any]:
         hero = self.state["heroes"][uid]
         powers = [p for p in (hero["cls"], hero["second"]) if p]
         return {
-            **{k: hero[k] for k in ("cls", "master", "second", "strike", "nose", "cards", "equipped", "badges", "titles", "companion", "comp_done")},
+            **{k: hero[k] for k in ("cls", "master", "second", "strike", "nose", "cards", "equipped", "badges", "titles", "pranks", "companion", "comp_done")},
             "stage": self._companion_stage(hero),
             "own_title": hero["title"],
             "powers": {p: self._power_left(hero, p, today) for p in powers},

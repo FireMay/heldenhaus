@@ -5,3 +5,23 @@ quest_oeffnen:
       example: Trockner leeren
       selector:
         text:
+ereignis:
+  fields:
+    art:
+      required: true
+      example: sonne
+      selector:
+        select:
+          options:
+            - { value: sonne, label: "Sonnensegen: mehr Gold für Wäsche" }
+            - { value: gewitter, label: "Donnerzorn: mehr Schaden am Boss" }
+            - { value: regen, label: "Schietwetter: mehr Punkte im Wohnbereich" }
+            - { value: frost, label: "Klirrende Kälte: mehr Punkte in der Küche" }
+            - { value: vollmond, label: "Vollmond: öfter Beute" }
+    stunden:
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 24
+          unit_of_measurement: h

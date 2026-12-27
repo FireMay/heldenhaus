@@ -17,6 +17,7 @@ broom scroll-quill hammer-nails key screwdriver paint-brush dog-bowl cat baby-bo
 sparkles laurels flame stopwatch person-in-bed backward-time cancel check-mark house""".split()
 sys.path.insert(0, str(root / "tools"))
 import lexikon
+extra += """ogre minotaur cyclops goblin octopus beast-eye rock-golem troll imp gargoyle slime shambling-mound paint-roller brick-wall ladder bat ghost vampire-dracula sea-serpent spider-alt carnivorous-plant envelope locked-chest book-cover open-treasure-chest""".split()
 extra += ["life-buoy", "price-tag", "radar-sweep", "ring", *lexikon.main()]
 missing = [n for n in {*(i["icon"] for i in items), *extra} if n not in icons]
 assert not missing, missing

@@ -157,7 +157,7 @@ class Game(Welt):
                     **{k: v for k, v in task.items() if k not in ("archived", "last_by", "bounty", "help")},
                     "bounty": task["bounty"] and {"by": ref.get(task["bounty"]["by"]), "gold": task["bounty"]["gold"]},
                     "help": ref.get(task["help"]),
-                    "mine": self._gain(uid, task, self.task_points(task, today), today)[0] if uid in ids else None,
+                    "mine": self._gain(uid, task, self.task_points(task, today), now)[0] if uid in ids else None,
                     "fits": uid in ids and self._class_match(self.state["heroes"][uid], task),
                     "open": self.is_open(task, today),
                     "now": self.task_points(task, today),
@@ -245,6 +245,7 @@ class Game(Welt):
             "rest_bank": 0,
             "joined": now.isoformat(),
             **copy.deepcopy(HERO),
+            "unread": self._prologue(),
         }
 
     def _hero_name(self, uid: str, op: dict[str, Any]) -> str:
@@ -291,6 +292,7 @@ class Game(Welt):
 
     def _finish(self, who: list[str], task: dict[str, Any], points: int, said: str, now: datetime) -> dict[str, Any]:
         today, tail = now.date(), len(self.state["log"])
+        known = {s["id"] for s in self.state["story"]}
         previous = {k: task[k] for k in ("due", "last_done", "last_by", "archived")}
         share = points if len(who) == 1 else -(-points // len(who))
         levels = {uid: self._level(uid) for uid in self.state["heroes"]}
@@ -311,9 +313,9 @@ class Game(Welt):
         self._schedule(task, today)
         gains, hit = extra.pop("gains"), None
         if self.state["boss"]:
-            hit = self._hit_boss({u: self._strike(u, task, gains[u]["xp"], len(who)) for u in who}, now)
+            hit = self._hit_boss({u: self._strike(u, task, gains[u]["xp"], len(who), now) for u in who}, now)
             extra["final"] = extra["final"] or hit["dead"]
-            extra["hit"] = {k: hit[k] for k in ("start", "hits", "combo", "damage")}
+            extra["hit"] = {k: hit[k] for k in ("start", "hits", "combo", "last", "damage")}
         ups = []
         for uid, hero in self.state["heroes"].items():
             new = self._level(uid)
@@ -324,7 +326,11 @@ class Game(Welt):
                 self._voucher(uid, "Der große Wunsch", "crown", "Stufe 20! Wünsch dir etwas Richtiges. Ihr verhandelt, der Staubdrache ist Zeuge.", now)
         badges = {uid: self._badges(uid) for uid in self.state["heroes"]}
         for uid in who:
+            badges[uid] += self._secret_quest(uid, now, previous["due"])
             extra["back"][uid]["badges"] = badges[uid]
+        self._annals(who, task["area"], now)
+        self._anecdote(now)
+        extra["told"] = [s["id"] for s in self.state["story"] if s["id"] not in known]
         first = gains[who[0]]
         entry = {
             "id": uuid.uuid4().hex,
@@ -341,7 +347,7 @@ class Game(Welt):
             **extra,
         }
         for old_entry in self.state["log"][-60:-30]:
-            for key in ("prev", "prev_heroes", "back", "hit"):
+            for key in ("prev", "prev_heroes", "back", "hit", "told"):
                 old_entry.pop(key, None)
         # Der Eintrag kommt vor das, was er ausgelöst hat (Sieg, Mission).
         self.state["log"] = [*self.state["log"][:tail], entry, *self.state["log"][tail:]][-MAX_LOG:]
@@ -353,6 +359,8 @@ class Game(Welt):
             "log": entry["id"],
             "card": gains[me]["card"],
             "badges": badges[me],
+            "prank": gains[me]["prank"],
+            "story": bool(extra["told"]),
             "bounty": bool(extra["bounty"]),
             "rescue": bool(extra["rescued"]),
             "boss": hit and {
@@ -441,7 +449,7 @@ class Game(Welt):
         later = self.state["log"][self.state["log"].index(entry) + 1 :]
         return not any(set(e["who"]) & set(entry["who"]) for e in later)
 
-    def _op_undo(self, uid: str, op: dict[str, Any], now: datetime) -> None:
+    def _op_undo(self, uid: str, op: dict[str, Any], now: datetime) -> dict[str, Any]:
         entry = next((e for e in self.state["log"] if e["id"] == op.get("log")), None)
         if not entry or not self._can_undo(entry, uid, now):
             raise GameError("zu_spaet", "Das lässt sich nicht mehr zurücknehmen.")
@@ -457,6 +465,8 @@ class Game(Welt):
             hero["done"] -= 1
             hero.update(entry["prev_heroes"][key])
         self.state["log"].remove(entry)
+        self._count(uid, "zurueck")
+        return {"badges": self._secret(uid, "g_moment", self.state["heroes"][uid]["count"]["zurueck"] >= 5)}
 
     # ------------------------------------------------------------ Neuanfang
 
@@ -480,6 +490,7 @@ class Game(Welt):
         fresh["week"] = self.state["week"]
         if scope == "punkte":
             fresh["rewards"] = self.state["rewards"]
+            fresh["own_bosses"] = self.state["own_bosses"]
             fresh["tasks"] = {
                 k: {**t, "last_done": None, "last_by": None, "bounty": None, "help": None}
                 for k, t in self.state["tasks"].items()
@@ -673,3 +684,26 @@ class Game(Welt):
             for k, p in self.state["pending"].items()
         }
         self.state["team_rest"] = None
+
+    # --------------------------------------------- Prüfen von Eingaben
+
+    def _clean_boss(self, data: Any) -> dict[str, Any]:
+        if not isinstance(data, dict) or not isinstance(data.get("schritte"), list):
+            raise GameError("ungueltig", "Dem Boss fehlen seine Schwachstellen.")
+        steps = [s for s in (_text(s, 60, "Schritt", False) for s in data["schritte"][:10]) if s]
+        if not 3 <= len(steps) <= 10:
+            raise GameError("ungueltig", "Ein Boss braucht drei bis zehn Schwachstellen.")
+        if len({s.casefold() for s in steps}) < len(steps):
+            raise GameError("ungueltig", "Zwei Schwachstellen heißen gleich.")
+        name = _text(data.get("name"), 40, "Der Name")
+        return {
+            "name": name,
+            "icon": _text(data.get("icon"), 40, "Das Bild"),
+            "wo": _text(data.get("wo"), 60, "Das Projekt"),
+            "intro": _text(data.get("intro"), 600, "Geschichte", False) or f"{name}. Niemand weiß, woher er kam. Eines Tages war da einfach dieses Projekt, und es ging nicht wieder weg.",
+            "ende": _text(data.get("ende"), 300, "Ende", False) or f"{name} wurde besiegt, aufgewischt und nie wieder erwähnt.",
+            "schritte": steps,
+        }
+
+    def _clean_chest(self, op: dict[str, Any]) -> dict[str, Any]:
+        return {"name": _text(op.get("name"), 60, "Der Name"), "goal": _int(op.get("goal"), 50, 10000, "Das Ziel")}

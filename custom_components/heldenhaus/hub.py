@@ -94,5 +94,11 @@ class Hub:
         await self.async_save_now()
         return opened
 
+    async def async_omen(self, key: str, hours: int) -> bool:
+        fresh = self.game.omen(key, hours, dt_util.now())
+        self.async_notify()
+        await self.async_save_now()
+        return fresh
+
     async def async_save_now(self) -> None:
         await self.store.async_save(self.game.state)

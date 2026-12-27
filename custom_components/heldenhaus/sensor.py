@@ -109,7 +109,7 @@ class BossSensor(HeldenhausSensor):
 
     def _item(self) -> dict[str, Any] | None:
         boss = self.hub.game.state["boss"]
-        return next((b for b in self.hub.game.lex["bosse"] if boss and b["id"] == boss["id"]), None)
+        return self.hub.game._boss_item(boss["id"]) if boss else None
 
     @property
     def native_value(self) -> str:
@@ -128,6 +128,7 @@ class BossSensor(HeldenhausSensor):
             "spruch": item["worte"][game._boss_stage(boss)] if item else None,
             "besiegt": sum(d["n"] for d in game.state["boss_done"].values()),
             "jahreszeit": season["name"] if season else None,
+            "ereignisse": [e["name"] for e in game.lex["ereignisse"] if game._omen(e["id"], dt_util.now())],
             "kapitel": chapters[-1]["title"] if chapters else None,
             "kapitel_text": " ".join(chapters[-1]["text"]) if chapters else None,
         }

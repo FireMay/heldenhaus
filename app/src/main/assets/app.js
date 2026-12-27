@@ -27,7 +27,7 @@ function verbinde(){
       else if(m.type==='auth_invalid'){w.close()}
       else if(m.type==='auth_ok'){versuch=0;nr=1;anfragen={};lexDa=false;
         frage({type:'heldenhaus/subscribe'}).then(()=>{bereit=true;schicke()}).catch(x=>{melde(x.code==='unknown_command'||x.code==='nicht_bereit'?'Heldenhaus ist in deinem Home Assistant noch nicht eingerichtet.':x.message);w.close()})}
-      else if(m.type==='event'){S=m.event;merk('stand',S);holeLexikon();for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne()}
+      else if(m.type==='event'){S=m.event;merk('stand',S);holeLexikon();for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne();prolog()}
       else if(m.type==='result'&&anfragen[m.id]){const[ja,nein]=anfragen[m.id];delete anfragen[m.id];m.success?ja(m.result):nein(m.error)}};
     w.onclose=()=>{if(ws!==w)return;ws=null;bereit=false;for(const[,n]of Object.values(anfragen))n({code:'getrennt',message:'Keine Verbindung.'});anfragen={};zeichne();spaeter()}
   };N.token()}
@@ -47,12 +47,12 @@ async function schicke(){if(laeuft||!bereit)return;laeuft=true;
   laeuft=false}
 function gefeiert(o,r){N.brumm();const auf=r.ups?.find(u=>u.name===ich()?.name),b=r.boss;
   const extra=(b&&!b.dead&&b.damage?` ${b.combo?'Kombo! ':''}Boss: −${b.damage}.`:'')+(r.bounty?' Kopfgeld kassiert!':'')+(r.rescue?' Gerettet!':'');
-  melde(`${r.name?r.name+': ':''}+${r.points} Punkte, +${r.gold} Gold.${extra} ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(()=>{feier=[];melde('Zurückgenommen. Wir haben nichts gesehen.')}).catch(()=>{}));
+  melde(`${r.name?r.name+': ':''}+${r.points} Punkte, +${r.gold} Gold.${extra} ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(r=>{feier=[];melde('Zurückgenommen. Wir haben nichts gesehen.');ordenFeier(r)}).catch(()=>{}));
   if(b?.says)feiere(bossWort(b));
-  if(b?.dead)feiere(bossSieg(b));
+  if(b?.dead){feiere(bossSieg(b));if(S.w===3)feiere(feudelRuft())}
   if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
   for(const x of r.badges||[])feiere(abzeichenFest(x));
-  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card))}
+  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))}
 
 /* ---------- Anzeige ---------- */
 let mt;function melde(t,knopf,f){clearTimeout(mt);$('#meldung').innerHTML=`<div><span>${esc(t)}</span>${knopf?`<button>${knopf}</button>`:''}</div>`;if(knopf)$('#meldung button').onclick=()=>{$('#meldung').innerHTML='';f()};mt=setTimeout(()=>$('#meldung').innerHTML='',knopf?8000:5000)}
@@ -100,7 +100,7 @@ function Held(){const h=ich();
 const zurueckholen=()=>S.reset?`<div class="karte" style="margin-top:14px"><h3>${esc(S.reset.by)} hat neu angefangen</h3><p class="leise">Der alte Stand liegt noch eine Woche bereit. Holst du ihn zurück, geht verloren, was seitdem dazukam.</p><button data-altstand>Alten Stand zurückholen</button></div>`:'';
 function Chronik(){let tag='';const satz=['stellte sich der Aufgabe','rang nieder:','bezwang im Alleingang','erledigte ohne Murren (fast)','trat an gegen'];
   return `<h1>Chronik</h1><p class="leise">Nichts davon ist übertrieben. Kaum etwas.</p>`+sage()+([...S.log].reverse().map(e=>{const d=e.ts.slice(0,10),n=tage(d),kopf=d===tag?'':`<h2>${n===0?'Heute':n===-1?'Gestern':new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>`;tag=d;
-    if(e.kind)return `${kopf}<div class="log ereignis">${bild({boss:'crossed-swords',sieg:'trophy-cup',laden:'shopping-bag',mission:'hourglass',karte:'card-pick'}[e.kind]||'tied-scroll',24)}<span>${esc(e.said)}</span></div>`;
+    if(e.kind)return `${kopf}<div class="log ereignis">${bild({boss:'crossed-swords',sieg:'trophy-cup',laden:'shopping-bag',mission:'hourglass',karte:'card-pick',haus:'sun',truhe:'open-treasure-chest',streich:'jester-hat'}[e.kind]||'tied-scroll',24)}<span>${esc(e.said)}</span></div>`;
     const w=e.who.map(x=>held(x)?.name).filter(Boolean),i=parseInt(e.id.slice(0,4),16)%satz.length;
     return `${kopf}<div class="log"><b>${esc(w.join(' und ')||'Ein Unbekannter')}</b> ${w.length>1?'besiegten gemeinsam':satz[i]} „${esc(e.name)}“${w.length>1?`, je +${e.points}`:`, +${e.points}`}. <span class="leise">${esc(e.said)}</span>${Object.entries(e.cards||{}).map(([r,c])=>` <em>${esc(held(r)?.name)} fand „${esc(karte(c)?.name)}“.</em>`).join('')}${e.undo?` <button class="link" data-undo="${e.id}">Zurücknehmen</button>`:''}</div>`}).join('')||'<p>Noch ist diese Seite leer. Wie der Wäschekorb, nur andersherum.</p>')}
 
@@ -128,7 +128,7 @@ async function paket(erster){try{starter=await frage({type:'heldenhaus/starter'}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('#blatt'))return zu();if(!b)return;const D=b.dataset,has=k=>k in D;
   if(has('fertig')){startet=false}
   if(await weltKlick(b,D,has))return;
-  if(has('zu')){zu();return zeichne()}
+  if(has('zu')){zu();zeichne();return prolog()}
   if(has('tab')){tab=D.tab;zeichne();$('#sicht').scrollTop=0}
   else if(has('ber')){bereich=D.ber;zeichne()}
   else if(has('do')){const t=S.tasks.find(x=>x.id===D.do);if(!t)return;b.disabled=true;b.closest('.q').classList.add('weg');const said=t.cheer||eins(JUBEL);setTimeout(()=>{tu('done',{task:t.id,due:t.due,said});zeichne()},220)}
@@ -155,7 +155,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   k.disabled=true;try{
     if(await weltFormular(f,e.target))return;
     if(f==='fheld'){startet=!S.tasks.length;await tu('join',{name:$('#hname').value,icon:auswahl||HELDEN[0]});auswahl=null;if(startet)await paket(true);else zeichne()}
-    else if(f==='fpaket'){const ids=[...e.target.querySelectorAll('input:checked')].map(x=>x.value);const r=await tu('starter',{ids});startet=false;zu();tab='Quests';zeichne();$('#sicht').scrollTop=0;melde(`${r.added} Aufgaben übernommen. Möge der Lappen mit euch sein.`)}
+    else if(f==='fpaket'){const ids=[...e.target.querySelectorAll('input:checked')].map(x=>x.value);const r=await tu('starter',{ids});startet=false;zu();tab='Quests';zeichne();$('#sicht').scrollTop=0;prolog();melde(`${r.added} Aufgaben übernommen. Möge der Lappen mit euch sein.`)}
     else if(f==='fich'){await tu('hero',{name:$('#hname').value,icon:auswahl});zu()}
     else if(f==='faufg'){const alt=S.tasks.find(x=>x.id===e.target.dataset.id),m=$('#tmod').value,tg=$('#ttag').value;let ev=parseInt($('#talle').value,10)||1;if(m==='fest'&&tg!=='')ev=Math.max(7,Math.round(ev/7)*7);
       const data={name:$('#tname').value,area:$('#tber').value,icon:auswahl,points:+$('#tpkt').value,mode:m,every:ev,weekday:m==='fest'&&tg!==''?+tg:null,jokes:$('#tspr').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5),cheer:alt?.cheer||''};

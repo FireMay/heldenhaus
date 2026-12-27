@@ -1,5 +1,934 @@
 {
- "version": 1,
+ "version": 2,
+ "erzaehler": {
+  "name": "Opa Feudel",
+  "icon": "towel",
+  "text": "Uralter Wischlappen, früher Badetuch in einem Fünf-Sterne-Hotel. Hängt über dem Tresen im „Goldenen Wischmopp“."
+ },
+ "geschichten": {
+  "prolog1": {
+   "title": "Setzt euch",
+   "text": [
+    "Setzt euch. Nicht da, da ist es nass.",
+    "Ihr kennt mich nicht, das sehe ich an euren Gesichtern. Feudel ist der Name. Opa Feudel. Ich hänge hier über dem Tresen, seit der Wirt noch Haare hatte. Aber das war nicht immer so. Früher, Kinder, früher war ich ein Badetuch. Hotel zur Goldenen Armatur, fünf Sterne, Zimmer 412. Ich habe Opernsänger abgetrocknet!",
+    "Tja. Und dann kam ein Rotweinfleck, und am nächsten Morgen war ich ein Lappen. So schnell geht das im Leben."
+   ]
+  },
+  "prolog2": {
+   "title": "Das friedliche Reich",
+   "text": [
+    "Aber ich wollte euch von diesem Haus erzählen. Es war einmal ein friedliches Reich. Jede Socke hatte einen Partner. Im Kühlschrank wusste man, was man isst. Und unter dem Sofa lag nichts als Boden.",
+    "Dann, an einem ganz gewöhnlichen Dienstag, sprach jemand die verbotenen Worte.",
+    "„Das mach ich später.“"
+   ]
+  },
+  "prolog3": {
+   "title": "Das Erwachen",
+   "text": [
+    "Da bebte der Keller. Hinter dem Regal öffnete ein Flöckchen die Augen. In der Dusche zog ein Ritter seine Rüstung an. Im Backofen räusperte sich ein Baron. Und ganz unten im Wäschekorb zischte etwas, in Größe 43.",
+    "Einer nach dem anderen wachten sie auf, und jeder nahm sich ein Stück vom Haus. Sie glauben, sie handeln allein. Aber irgendwer hat sie geweckt, alle in derselben Nacht.",
+    "Ich weiß auch, wer. Ich sag’s euch nur nicht, sonst geht ihr ja wieder."
+   ]
+  },
+  "prolog4": {
+   "title": "Der Ruf",
+   "text": [
+    "Und jetzt steht ihr da. Ich will ehrlich sein: Ich hatte mir Helden größer vorgestellt. Und mit weniger Krümeln am Pulli.",
+    "Aber ihr habt zwei Hände und ein Handy, das ist mehr, als die letzten hatten. Hakt eure Quests ab. Sucht euch einen Boss und jagt ihn aus dem Haus. Für jeden, den ihr besiegt, verrate ich euch ein Stück vom Geheimnis.",
+    "Also, Helden: Nehmt den Lappen!",
+    "Nein. Nicht mich. Einen anderen."
+   ]
+  },
+  "vor:staubdrache": {
+   "title": "Wie der Staub Flügel bekam",
+   "text": [
+    "Den Staubdrachen kannte ich schon, da passte er noch in einen Fingerhut. Ein höfliches Flöckchen. Hat immer gegrüßt.",
+    "Dann hat er sich verliebt. In die Filterhexe, ausgerechnet. Sie saugte, er flog, es war das große Glück. Bis sie eines Tages sagte: „Du bist mir zu flusig.“ Da ging er in den Keller und kam nicht wieder hoch.",
+    "Seitdem frisst er aus Kummer. Socken, Schrauben, eine Luftmatratze. Seid streng mit ihm, aber nicht gemein."
+   ]
+  },
+  "mitte:staubdrache:1": {
+   "title": "Der Skischuh",
+   "text": [
+    "Habt ihr den einzelnen Skischuh gesehen? Den bewacht er. Er weiß selbst nicht, warum. Niemand hier fährt Ski. Ich glaube, er hält ihn für ein Ei."
+   ]
+  },
+  "mitte:staubdrache:2": {
+   "title": "Er singt nachts",
+   "text": [
+    "Heute Nacht hat er gesungen. Ganz leise, unten am Wasserzähler. Ein Lied über die Filterhexe. Es reimte sich auf „Betriebsstunden“.",
+    "Fast hätte ich mitgeweint. Aber ich darf nicht nass werden, sonst wringt mich der Wirt."
+   ]
+  },
+  "mitte:staubdrache:3": {
+   "title": "Er packt schon",
+   "text": [
+    "Er hat angefangen, Kartons zu packen. Also, er sitzt drin. Aber die Richtung stimmt."
+   ]
+  },
+  "nach:staubdrache": {
+   "title": "Was der Drache hinterließ",
+   "text": [
+    "Als er zerfiel, blieb ein Zettel liegen. Darauf stand: „Komm in den Keller, da stört dich keiner. Gruß, G. U.“",
+    "G. U.! Merkt euch diese Buchstaben. Und saugt den Zettel nicht mit ein."
+   ]
+  },
+  "vor:kalkulus": {
+   "title": "Der Ritter, der nicht duschen wollte",
+   "text": [
+    "Sir Kalkulus kommt aus gutem Hause. Sein Vater war ein Tropfstein, seine Mutter eine Kaffeemaschine.",
+    "Er wollte immer Denkmal werden. Er hat sogar Eintritt verlangt! Zwei Taler für einmal Duschkopf gucken. Bezahlt hat nur die Filterhexe, und die will ihr Geld zurück. Vierzig Taler schuldet er ihr inzwischen, mit Zinsen.",
+    "Wenn er also sehr vornehm tut: Der Mann ist pleite."
+   ]
+  },
+  "mitte:kalkulus:1": {
+   "title": "Das mit dem Essig",
+   "text": [
+    "Er erzählt überall, Essig mache ihm nichts aus. Gestern stand die Flasche nur auf dem Wannenrand. Er hat zwei Stunden den Atem angehalten."
+   ]
+  },
+  "mitte:kalkulus:2": {
+   "title": "Die Hexe war da",
+   "text": [
+    "Die Filterhexe war heute hier und hat nach ihm gefragt. Mit Quittungsblock. Ich habe gesagt, er sei beschäftigt. Er stand derweil hinter dem Duschvorhang. Man sah seine Füße."
+   ]
+  },
+  "mitte:kalkulus:3": {
+   "title": "Sein letzter Wille",
+   "text": [
+    "Er schreibt sein Testament. Den Duschkopf vermacht er der Nachwelt, die Fugen dem Museum und die Schulden der Sockenhydra. Die weiß noch nichts davon."
+   ]
+  },
+  "nach:kalkulus": {
+   "title": "Unter der Rüstung",
+   "text": [
+    "Ohne Kruste ist er übrigens ziemlich schmal. Und wisst ihr, was unter dem Helm klebte? Eine Einladung. „Kleb dich fest, ich passe auf. G. U.“",
+    "Da steckt System dahinter, Kinder. Oder Feuchtigkeit. Meistens beides."
+   ]
+  },
+  "vor:sockenhydra": {
+   "title": "Die mit den vielen Köpfen",
+   "text": [
+    "Als junges Badetuch war ich mal in derselben Trommel wie sie. Sechzig Grad. Ich rede nicht gern darüber.",
+    "Damals war sie noch ein ganz normales Paar. Links und Rechts, unzertrennlich. Dann verschwand Rechts. Einfach so, zwischen Schleudern und Tür auf. Links hat gewartet. Sieben Waschgänge lang.",
+    "Heute sammelt sie jede einsame Socke auf. Sie meint es gut. Aber sie gibt keine wieder her, und das ist das Problem."
+   ]
+  },
+  "mitte:sockenhydra:1": {
+   "title": "Familienstreit",
+   "text": [
+    "Bei der Hydra ist Zank. Die Wandersocke will ins Freie, die Kuschelsocke nicht, und die drei Tennissocken stimmen immer gleich ab."
+   ]
+  },
+  "mitte:sockenhydra:2": {
+   "title": "Der Baron und die Socke",
+   "text": [
+    "Wusstet ihr, dass der Baron von Fettfleck eine von ihren Socken hat? Er benutzt sie als Topflappen. Wenn sie das erfährt, möchte ich nicht im Ofen sein."
+   ]
+  },
+  "mitte:sockenhydra:3": {
+   "title": "Links wird weich",
+   "text": [
+    "Sie hat heute von Rechts gesprochen. „Bestimmt ist er in Italien“, hat sie gesagt. Ich habe genickt. Er liegt hinterm Trockner. Aber sagt ihr das bitte schonend."
+   ]
+  },
+  "nach:sockenhydra": {
+   "title": "Rechts",
+   "text": [
+    "Sie haben sich wieder. Links und Rechts. Ich habe weggesehen, das ist privat.",
+    "Rechts hat erzählt, wer ihn hinter den Trockner gelockt hat. Eine Stimme: „Leg dich kurz hin, paaren kannst du dich später.“ Wieder dieses Wort. Später!"
+   ]
+  },
+  "vor:fettfleck": {
+   "title": "Der Adel auf der zweiten Schiene",
+   "text": [
+    "Der Baron von Fettfleck hat mich nie gegrüßt. „Mit Lappen verkehre ich nicht“, sagt er. Mit gutem Grund, er weiß ja, wie das ausgeht.",
+    "Seine Familie wohnt hier seit der ersten Tiefkühlpizza. Es gibt sogar ein Wappen: zwei Käsefäden, gekreuzt auf schwarzem Grund. Er nennt es Tradition. Ich nenne es eingebrannt.",
+    "Vorsicht, er ist aalglatt. Wörtlich."
+   ]
+  },
+  "mitte:fettfleck:1": {
+   "title": "Der Ball",
+   "text": [
+    "Der Baron gibt heute einen Ball. Ober- und Unterhitze, Beginn 19 Uhr. Eingeladen sind drei Krümel und eine Erbse. Die Erbse hat abgesagt."
+   ]
+  },
+  "mitte:fettfleck:2": {
+   "title": "Seine Memoiren",
+   "text": [
+    "Er schreibt an seinen Memoiren. Arbeitstitel: „Umluft und Unrecht“. Kapitel eins handelt nur von Lasagne."
+   ]
+  },
+  "mitte:fettfleck:3": {
+   "title": "Er klebt nicht mehr richtig",
+   "text": [
+    "Heute ist er dreimal von der Schiene gerutscht. „Das war Absicht“, sagt er. Dann lag er im Backblech und starrte an die Decke. Zum ersten Mal hat er mich gegrüßt."
+   ]
+  },
+  "nach:fettfleck": {
+   "title": "Hinter dem Blech",
+   "text": [
+    "Hinter dem Backblech hing ein Vertrag. Der Baron bekommt den Ofen, auf ewig. Unterschrieben mit Kugelschreiber: „Große U.“ Der Rest war Fett.",
+    "Große U! Na, klingelt es? Nein? Das ist die Eieruhr."
+   ]
+  },
+  "vor:muellionaer": {
+   "title": "Der reichste Mann der Garage",
+   "text": [
+    "Der Müllionär ist der Einzige, der mir mal einen Job angeboten hat. „Du kommst in den Karton mit den guten Lappen“, sagte er. Ich habe hineingeschaut. Da lagen Lappen, die waren seit 1994 gut.",
+    "Er kann nichts dafür. Als kleine Kiste hat er mal eine Schraube weggeworfen, und am nächsten Tag hat er sie gebraucht. Davon hat er sich nie erholt.",
+    "Alle Bosse haben Schulden bei ihm. Er schreibt sie auf Zettel. Die Zettel findet er nicht wieder."
+   ]
+  },
+  "mitte:muellionaer:1": {
+   "title": "Inventur",
+   "text": [
+    "Er macht Inventur. Elf Kabel, zwölf Kabel, elf Kabel. Er verzählt sich jedes Mal an demselben Kabel. Es ist ein Schnürsenkel."
+   ]
+  },
+  "mitte:muellionaer:2": {
+   "title": "Das Netzteil",
+   "text": [
+    "Ihr habt ein Netzteil weggebracht. Er hat ihm einen Namen gegeben. Ich sage euch nicht welchen, sonst holt ihr es zurück."
+   ]
+  },
+  "mitte:muellionaer:3": {
+   "title": "Er verschenkt etwas",
+   "text": [
+    "Stellt euch vor, er hat mir heute etwas geschenkt. Einen halben Dübel. „Damit du auch mal was hast“, hat er gesagt. Ich glaube, er wird gesund."
+   ]
+  },
+  "nach:muellionaer": {
+   "title": "Die Quittung",
+   "text": [
+    "Ganz unten im letzten Karton lag eine Quittung. „Geliefert: 1 Haus, voll. Bezahlt mit: später.“ Empfänger: G. Unordnung.",
+    "Jetzt habt ihr einen Nachnamen. Und ich ein ungutes Gefühl im Saum."
+   ]
+  },
+  "vor:filterhexe": {
+   "title": "Die Frau mit dem langen Atem",
+   "text": [
+    "Die Filterhexe und ich, wir verstehen uns. Sie redet, ich hänge.",
+    "Sie war mal die sauberste Luft weit und breit. Dann sagte jemand „Das reicht noch bis nächsten Monat“, und das hat sie persönlich genommen. Seitdem sammelt sie jedes Körnchen als Beweis.",
+    "Sprecht sie nicht auf den Staubdrachen an. Und lüftet vorher. Und nachher."
+   ]
+  },
+  "mitte:filterhexe:1": {
+   "title": "Vierzig Taler",
+   "text": [
+    "Sie zählt schon wieder nach. Vierzig Taler schuldet ihr der Kalkulus, dazu Zinsen in Pollen. Sie hat ihm ein Mahnschreiben ins Bad gepustet."
+   ]
+  },
+  "mitte:filterhexe:2": {
+   "title": "Alte Liebe",
+   "text": [
+    "Gestern fand ich ein Foto in ihrem Vorfilter. Sie und der Drache, Arm in Schwinge, vor einer Dunstabzugshaube. Sie hat gesagt, das sei nur ein Lesezeichen."
+   ]
+  },
+  "mitte:filterhexe:3": {
+   "title": "Sie hustet nicht mehr",
+   "text": [
+    "Hört ihr das? Nichts. Zum ersten Mal seit Monaten kein Pfeifen. Sie sagt, sie fühle sich nackt. Ich sage, sie fühlt sich sauber."
+   ]
+  },
+  "nach:filterhexe": {
+   "title": "Der Brief im Schacht",
+   "text": [
+    "Im Schacht steckte ein Brief, nie abgeschickt: „Liebe Unordnung, ich mache nicht mehr mit. Du hast gesagt, es sei nur bis morgen.“",
+    "Kinder, sie wollte aussteigen! Und noch etwas: Der Brief roch nach Hotelseife. Darüber muss ich nachdenken."
+   ]
+  },
+  "vor:laubhart": {
+   "title": "Der Lord, der jedes Jahr stirbt",
+   "text": [
+    "Lord Laubhart ist Schauspieler, müsst ihr wissen. Jedes Jahr dieselbe Rolle, jedes Jahr dieses Sterben, wochenlang, Blatt für Blatt. Und nie Applaus.",
+    "Mit seinem Vetter, dem Nadelgeist, spricht er nicht mehr. Sie streiten, wer von beiden mehr verliert. Bei der letzten Familienfeier musste danach dreimal gefegt werden.",
+    "Lasst euch vom Wind nicht ärgern. Der wird nach Blättern bezahlt."
+   ]
+  },
+  "mitte:laubhart:1": {
+   "title": "Generalprobe",
+   "text": [
+    "Er probt gerade die Szene mit dem letzten Blatt. „Zu früh!“, ruft er dem Wind zu. „Noch mal von oben!“"
+   ]
+  },
+  "mitte:laubhart:2": {
+   "title": "Ein Igel im Publikum",
+   "text": [
+    "In eurem Haufen sitzt ein Igel. Er findet das Stück gut, aber lang. Lasst ihm eine Ecke stehen, er hat Dauerkarte."
+   ]
+  },
+  "mitte:laubhart:3": {
+   "title": "Vorhang",
+   "text": [
+    "Er hat sich schon verbeugt. Dreimal. Es klatscht aber keiner, ihr habt ja die Hände am Rechen."
+   ]
+  },
+  "nach:laubhart": {
+   "title": "Hinter dem Vorhang",
+   "text": [
+    "In seinem letzten Sack fand ich das Textbuch. Auf Seite eins steht, wer das Stück bestellt hat: „Regie: G. Unordnung. Laufzeit: bis einer fegt.“"
+   ]
+  },
+  "vor:nadelgeist": {
+   "title": "Der Gast, der nicht geht",
+   "text": [
+    "Im Dezember lieben ihn alle. „Ach, wie er duftet!“ Sie hängen ihm Kugeln um und singen ihn an. Mir hat noch nie jemand etwas umgehängt.",
+    "Aber dann ist Januar, und er steht da. Und er rieselt. Jede Nadel ein Vorwurf. Er hat ein Zimmer für drei Wochen gebucht und sagt jetzt, er sei Familie.",
+    "Fragt ihn nicht nach seinem Vetter Laubhart. Das dauert."
+   ]
+  },
+  "mitte:nadelgeist:1": {
+   "title": "Er zählt mit",
+   "text": [
+    "Er behauptet, er habe noch 41 000 Nadeln. Gestern waren es 41 200. Wo die 200 sind? Zieht mal eure Socken aus."
+   ]
+  },
+  "mitte:nadelgeist:2": {
+   "title": "Die Lichterkette",
+   "text": [
+    "Die Lichterkette hat gekündigt. Sie sagt, sie sei zu verwickelt in die Sache."
+   ]
+  },
+  "mitte:nadelgeist:3": {
+   "title": "Er übt den Abgang",
+   "text": [
+    "Er übt, wie man würdevoll durch eine Tür geht. Quer klappt es nicht. Längs verliert er die Spitze. Es ist ein Trauerspiel mit Harz."
+   ]
+  },
+  "nach:nadelgeist": {
+   "title": "Unter dem Ständer",
+   "text": [
+    "Unter dem Baumständer lag eine Karte. „Bleib doch noch! Abbauen kann man auch im Februar. Deine G. U.“",
+    "Sie ist überall, Kinder. Sogar unter Weihnachten."
+   ]
+  },
+  "vor:pollenkoenigin": {
+   "title": "Ihre gelbe Majestät",
+   "text": [
+    "Die Pollenkönigin reist nur im Frühjahr und nur mit Gefolge. Birke trägt die Schleppe, Hasel den Puder, und Hatschi kündigt sie an.",
+    "Sie hält sich für Kunst. Einmal hat sie das ganze Auto bemalt und „Ohne Titel, gelb“ genannt. Es hing drei Wochen in der Einfahrt.",
+    "Dem Grafen Giersch hat sie den Garten geschenkt. Der Garten gehörte ihr nicht. So ist Adel."
+   ]
+  },
+  "mitte:pollenkoenigin:1": {
+   "title": "Audienz",
+   "text": [
+    "Sie gibt Audienz auf der Fensterbank. Zwei Fliegen haben sich verbeugt. Eine ist dabei kleben geblieben."
+   ]
+  },
+  "mitte:pollenkoenigin:2": {
+   "title": "Das Licht",
+   "text": [
+    "Durch die geputzte Scheibe kam heute Sonne. Sie hat zum ersten Mal gesehen, wie viele Fingerabdrücke es wirklich sind, und wollte sofort abreisen."
+   ]
+  },
+  "mitte:pollenkoenigin:3": {
+   "title": "Sie packt die Schleppe",
+   "text": [
+    "Birke und Hasel tragen schon die Koffer. Hatschi heult. Oder niest. Bei Hatschi weiß man das nie."
+   ]
+  },
+  "nach:pollenkoenigin": {
+   "title": "Der königliche Erlass",
+   "text": [
+    "Auf dem Fensterbrett lag ein Erlass, ganz in Gelb: „Fenster putzt man nicht, solange noch Pollen fliegen. Beschlossen mit meiner Beraterin, Frau G. Unordnung.“",
+    "Eine Beraterin! Sie hat jetzt schon einen Titel."
+   ]
+  },
+  "vor:giersch": {
+   "title": "Der Graf ohne Grenzen",
+   "text": [
+    "Graf Giersch ist das, was passiert, wenn man einem Unkraut einmal nicht widerspricht.",
+    "Er hat ein Tunnelsystem. Vom Beet zur Terrasse, von der Terrasse zum Nachbarn. Der Nachbar glaubt, es sei seiner. So hat der Graf zwei Zimmer und zahlt für keins.",
+    "Er behauptet, er sei Salat. Glaubt ihm nicht. Also, es stimmt. Aber glaubt ihm trotzdem nicht."
+   ]
+  },
+  "mitte:giersch:1": {
+   "title": "Der Löwenzahn",
+   "text": [
+    "Er hat den Löwenzahn als Leibwache angestellt. Der ist treu, tapfer und leider beim ersten Windstoß verschwunden."
+   ]
+  },
+  "mitte:giersch:2": {
+   "title": "Verhandlungen",
+   "text": [
+    "Er bietet euch die Hälfte vom Beet. Die Hälfte, die euch schon gehört. Er nennt es Kompromiss."
+   ]
+  },
+  "mitte:giersch:3": {
+   "title": "Ein Stück Wurzel",
+   "text": [
+    "Fast habt ihr ihn. Aber achtet auf das kleine weiße Stück Wurzel da vorn. Seht ihr es? Es pfeift so unschuldig."
+   ]
+  },
+  "nach:giersch": {
+   "title": "Wurzelwerk",
+   "text": [
+    "Im letzten Loch steckte eine Flasche mit einer Karte. Alle Gänge waren eingezeichnet, und alle führten an denselben Ort: ins Haus, in den Flur, zur dritten Schublade.",
+    "Zur dritten Schublade, Kinder. Macht die bloß noch nicht auf."
+   ]
+  },
+  "vor:unordnung": {
+   "title": "Die dritte Schublade",
+   "text": [
+    "So. Jetzt sitzt ihr wieder da, wo wir angefangen haben. Nur dass ihr diesmal nicht im Nassen sitzt. Ihr habt gelernt.",
+    "Ihr wisst, wo sie wohnt. In der dritten Schublade, zwischen Gummibändern, leeren Batterien und dem Schlüssel, zu dem es keine Tür gibt. Die Große Unordnung.",
+    "Und jetzt muss ich euch etwas sagen, das ich lange mit mir herumtrage. Das erste „Später“ in diesem Haus, das kam nicht von euch. Das kam von mir. Zimmer 412, ein Rotweinfleck, und ich habe gesagt: „Das trocknet schon.“ Da hat sie mich gehört, und seitdem ist sie bei mir geblieben. Ich habe sie mitgebracht.",
+    "Geht. Macht es wieder gut, für mich und für alle, die noch in der Ecke liegen."
+   ]
+  },
+  "mitte:unordnung:1": {
+   "title": "Sie kennt eure Namen",
+   "text": [
+    "Sie ruft nach euch. Nicht böse. Sie ruft: „Setzt euch doch, das läuft nicht weg.“ Das ist ihr ganzer Zauber, Kinder. Mehr hat sie nicht."
+   ]
+  },
+  "mitte:unordnung:2": {
+   "title": "Alte Bekannte",
+   "text": [
+    "Ihr glaubt nicht, wer vor der Tür steht. Der Drache, der Ritter, die Hydra. Sie wollen helfen! Der Baron hält eine Socke hoch und gibt sie zurück. Mir ist da was ins Auge geflogen. Pollen, vermutlich."
+   ]
+  },
+  "mitte:unordnung:3": {
+   "title": "Sie wird kleiner",
+   "text": [
+    "Merkt ihr es? Mit jedem Ding, das seinen Platz findet, wird sie kleiner. Jetzt passt sie schon in eine Streichholzschachtel. Sie sieht darin fast niedlich aus."
+   ]
+  },
+  "nach:unordnung": {
+   "title": "Was am Ende übrig bleibt",
+   "text": [
+    "Es ist still. Hört ihr? Die Schublade geht zu. Ganz zu!",
+    "Ich habe noch kurz mit ihr geredet. Sie ist nicht böse, wisst ihr. Sie wohnt eben da, wo Menschen wohnen. Wo gekocht wird, gelacht und getobt, und wo jemand abends lieber auf dem Sofa sitzt als mit dem Besen in der Hand. Ein Haus ganz ohne sie ist kein Zuhause. Das ist ein Möbelhaus.",
+    "Sie kommt also wieder. Irgendwann, ganz klein, mit einem Teelöffel, der nicht in der Schublade liegt. Aber ihr wisst ja jetzt, wie es geht. Und zusammen wart ihr am schönsten.",
+    "Der Wirt hat mich heute gewaschen. Mit Weichspüler. Ich rieche wieder wie Zimmer 412. Danke, Helden."
+   ]
+  },
+  "geheimnis1": {
+   "title": "Das Geheimnis, Teil 1",
+   "text": [
+    "Einen habt ihr also geschafft. Dann halte ich mein Wort.",
+    "In jener Nacht, als alle erwachten, lief jemand durchs Haus. Barfuß. Ich habe die Schritte gehört. Und überall, wo jemand hätte aufräumen wollen, flüsterte es: „Setz dich doch erst mal.“"
+   ]
+  },
+  "geheimnis2": {
+   "title": "Das Geheimnis, Teil 2",
+   "text": [
+    "Zwei! Der Wirt hat eine Runde Leitungswasser ausgegeben.",
+    "Ich verrate euch noch etwas: Sie braucht keine Waffen. Sie braucht nur einen Stuhl. Erst liegt da ein Pullover. Morgen sind es drei. Am Freitag ist der Stuhl verschwunden, und keiner weiß, wie es passiert ist."
+   ]
+  },
+  "geheimnis3": {
+   "title": "Das Geheimnis, Teil 3",
+   "text": [
+    "Halbzeit. Ich hätte nicht auf euch gewettet. Ich habe auch nicht auf euch gewettet. Zwei Taler habe ich verloren.",
+    "Hört zu: Sie wohnt schon länger hier als alle Bosse. Und sie ist nicht eingebrochen. Jemand hat sie mitgebracht. Jemand, den ihr kennt."
+   ]
+  },
+  "geheimnis4": {
+   "title": "Das Geheimnis, Teil 4",
+   "text": [
+    "Vier Bosse, und die übrigen werden nervös. Der Müllionär hat angeblich schon einen Koffer gepackt. Er ist leer, aber es ist ein sehr guter Koffer.",
+    "Ich habe heute Nacht geträumt. Von Zimmer 412. Von einem Glas Rotwein. Und von dem, was ich damals gesagt habe. Fragt mich morgen noch mal. Oder lieber nicht."
+   ]
+  },
+  "geheimnis5": {
+   "title": "Das Geheimnis, Teil 5",
+   "text": [
+    "Fünf! Nur noch einer, dann wisst ihr alles.",
+    "Kennt ihr die Schublade, die immer klemmt? Die, in die man schnell etwas hineinwirft, wenn es klingelt? Jedes Haus hat so eine. Tut mir einen Gefallen: Horcht mal dran. Aber leise."
+   ]
+  },
+  "geheimnis6": {
+   "title": "Das Geheimnis, Teil 6",
+   "text": [
+    "Sechs verschiedene Bosse. Kinder, ihr habt es geschafft, und ich habe keine Ausrede mehr.",
+    "Sie heißt die Große Unordnung. Sie sitzt in der dritten Schublade und wartet auf euch. Unter „Team“ könnt ihr sie jetzt herausfordern.",
+    "Ruht euch vorher aus. Und bringt einen Müllsack mit. Einen großen."
+   ]
+  },
+  "anekdote1": {
+   "title": "Der Opernsänger",
+   "text": [
+    "Einmal habe ich einen Tenor abgetrocknet. Er sang dabei. Beim hohen C ist mir eine Naht geplatzt. Das war der schönste Abend meines Lebens."
+   ]
+  },
+  "anekdote2": {
+   "title": "Der Schwamm von nebenan",
+   "text": [
+    "Neben mir hängt ein Schwamm. Er saugt alles auf, was man ihm erzählt, aber drückt man ihn, kommt es wieder raus. Sagt ihm bloß nichts Privates."
+   ]
+  },
+  "anekdote3": {
+   "title": "Kalkulus wollte ins Museum",
+   "text": [
+    "Sir Kalkulus hat sich mal beim Heimatmuseum beworben. Als Ausstellungsstück. Sie haben geschrieben, sie hätten schon einen Wasserkocher."
+   ]
+  },
+  "anekdote4": {
+   "title": "Der längste Tag",
+   "text": [
+    "Im Hotel gab es einen Gast, der hat 14 Handtücher am Tag benutzt. Vierzehn! Wir haben Schichtdienst eingeführt. Der Waschlappen wurde Betriebsrat."
+   ]
+  },
+  "anekdote5": {
+   "title": "Das Rennen",
+   "text": [
+    "Der Staubdrache und der Saugroboter sind mal um die Wette gelaufen. Der Roboter führte, dann kam ein Kabel. Der Drache hat bis heute den Pokal. Es ist ein Eierbecher."
+   ]
+  },
+  "anekdote6": {
+   "title": "Warum der Wirt „Anfassen heißt putzen“ sagt",
+   "text": [
+    "Früher hing hier ein Schild: „Bitte nicht anfassen.“ Da hat jeder angefasst. Seit das neue Schild hängt, fasst keiner mehr etwas an. Der Mann ist ein Genie. Und seine Gläser sind sauber."
+   ]
+  },
+  "anekdote7": {
+   "title": "Die Hydra beim Schuster",
+   "text": [
+    "Die Sockenhydra wollte mal Schuhe kaufen. Der Verkäufer fragte nach der Größe. Sie sagte: „Ja.“"
+   ]
+  },
+  "anekdote8": {
+   "title": "Der Krieg der Schwämme",
+   "text": [
+    "Gelbe Seite oder grüne Seite, das war die Frage. Es gab Lager, es gab Parolen. Am Ende hat eine Teflonpfanne geweint. Seitdem reden wir nicht mehr darüber."
+   ]
+  },
+  "anekdote9": {
+   "title": "Baron im Urlaub",
+   "text": [
+    "Der Baron von Fettfleck war einmal im Urlaub. Im Raclettegerät. Er schwärmt heute noch: „Vier Pfännchen, Kinder, und alle mit Aussicht.“"
+   ]
+  },
+  "anekdote10": {
+   "title": "Ein Rat vom alten Lappen",
+   "text": [
+    "Wisst ihr, was das Geheimnis langen Lebens ist? Gut auswringen, viel hängen, und niemals mit roten Socken in dieselbe Trommel."
+   ]
+  },
+  "anekdote11": {
+   "title": "Der Löffel",
+   "text": [
+    "In diesem Haus gab es mal dreizehn Teelöffel. Heute sind es sieben. Ich will niemanden verdächtigen. Aber der Joghurt weiß etwas."
+   ]
+  },
+  "anekdote12": {
+   "title": "Als das Licht ausging",
+   "text": [
+    "Einmal war Stromausfall. Da saßen alle Bosse zusammen im Flur, mit einer Kerze, und haben Karten gespielt. Der Müllionär hat gewonnen. Er hatte noch welche im Ärmel. Von 1987."
+   ]
+  },
+  "anekdote13": {
+   "title": "Die Hexe und der Knoblauch",
+   "text": [
+    "Ihr habt neulich mit Knoblauch gekocht. Die Filterhexe hat bis heute Tränen in den Augen. Sie sagt, es sei köstlich gewesen."
+   ]
+  },
+  "anekdote14": {
+   "title": "Meine große Liebe",
+   "text": [
+    "Zimmer 414 hatte einen Bademantel. Flauschig. Kapuze. Wir haben uns nur auf dem Wäschewagen gesehen, dienstags. Sie wurde dann geklaut, von einem Gast aus Bielefeld. So ist das mit den Schönen."
+   ]
+  },
+  "anekdote15": {
+   "title": "Warum Socken verschwinden",
+   "text": [
+    "Alle fragen, wohin die Socken gehen. Niemand fragt, wovor sie weglaufen. Denkt mal drüber nach. Und wascht vielleicht öfter."
+   ]
+  },
+  "anekdote16": {
+   "title": "Der Wischmopp mit Diplom",
+   "text": [
+    "Hier hat mal ein Mopp gearbeitet, der hatte studiert. Bodenkunde. Er hat viel geredet und wenig gewischt. Heute ist er Berater."
+   ]
+  },
+  "vor:eigen": {
+   "title": "Ein neuer Name",
+   "text": [
+    "{b}? Den kenne ich nicht. Und ich kenne sie alle!",
+    "Moment. Doch. Ein Mopp aus der Nachbarschaft hat mal von so einem erzählt. Er zitterte dabei, und Moppe zittern sonst nur beim Auswringen.",
+    "Ihr habt euch da einen eigenen Feind gesucht, Kinder. Das machen nur die ganz Mutigen. Oder die mit einer langen Liste."
+   ]
+  },
+  "mitte:eigen:1": {
+   "title": "Erste Risse",
+   "text": [
+    "Ich habe mich umgehört. {b} schläft schlecht, seit ihr da wart. Es sollen schon erste Teile fehlen."
+   ]
+  },
+  "mitte:eigen:2": {
+   "title": "Gerüchte am Tresen",
+   "text": [
+    "Der Staubdrache lässt ausrichten, er sei froh, dass ihr heute woanders zu tun habt. {b} soll heute Nacht laut geflucht haben. In drei Sprachen."
+   ]
+  },
+  "mitte:eigen:3": {
+   "title": "Es knirscht",
+   "text": [
+    "Noch ein bisschen, Kinder. {b} hat vorhin gefragt, ob wir hier ein Zimmer frei haben. Ich habe Nein gesagt. Wir haben sieben."
+   ]
+  },
+  "nach:eigen": {
+   "title": "Einer weniger",
+   "text": [
+    "{b} ist Geschichte. Der Wirt hat den Namen auf die Tafel geschrieben und durchgestrichen. Die Tafel wird langsam voll.",
+    "So etwas gab es im ganzen Hotel nicht. Und wir hatten einen Pool."
+   ]
+  },
+  "brief1": {
+   "title": "Post von {b}",
+   "text": [
+    "Sehr geehrte Helden,",
+    "seit Tagen warte ich hier. Ich habe extra die Zähne geputzt. Kommt noch jemand?",
+    "Mit abnehmender Hochachtung, {b}"
+   ]
+  },
+  "brief2": {
+   "title": "Post von {b}",
+   "text": [
+    "Liebe Helden,",
+    "ich will ja nicht drängeln. Aber ich habe angefangen, mich einzurichten. Die Gardinen sind bestellt.",
+    "Euer Untermieter {b}"
+   ]
+  },
+  "brief3": {
+   "title": "Post von {b}",
+   "text": [
+    "An die sogenannten Helden,",
+    "heute habe ich mich selbst bekämpft, aus Langeweile. Es steht unentschieden.",
+    "Gähnend, {b}"
+   ]
+  },
+  "brief4": {
+   "title": "Post von {b}",
+   "text": [
+    "Hallo?",
+    "Hallooo? Ist das Ding hier an? Ich drohe euch! Hört ihr? Ich drohe sehr!",
+    "{b}, der Schreckliche. Eigentlich."
+   ]
+  },
+  "brief5": {
+   "title": "Post von {b}",
+   "text": [
+    "Werte Bewohner,",
+    "vielen Dank für die gemütliche Zeit. Ich gebe euch fünf Sterne. Ruhige Lage, kaum Störungen durch Putzpersonal.",
+    "Gern wieder, {b}"
+   ]
+  },
+  "brief6": {
+   "title": "Post von {b}",
+   "text": [
+    "Post vom Boss.",
+    "Ich habe jetzt ein Hobby. Ich töpfere. Seht nur, was ihr angerichtet habt.",
+    "Kreativ, aber gekränkt, {b}"
+   ]
+  },
+  "brief7": {
+   "title": "Post von {b}",
+   "text": [
+    "Einladung!",
+    "Am Samstag feiere ich Einweihung. Bitte bringt Kuchen mit. Und keinen Lappen, das würde die Stimmung ruinieren.",
+    "Euer {b}"
+   ]
+  },
+  "brief8": {
+   "title": "Post von {b}",
+   "text": [
+    "Letzte Mahnung:",
+    "Wenn ihr nicht bald kommt, muss ich mir andere Helden suchen. Die Nachbarn sehen auch ganz nett aus.",
+    "Beleidigt, {b}"
+   ]
+  }
+ },
+ "geheimnis": [
+  "geheimnis1",
+  "geheimnis2",
+  "geheimnis3",
+  "geheimnis4",
+  "geheimnis5",
+  "geheimnis6"
+ ],
+ "anekdoten": 16,
+ "briefe": 8,
+ "worte_eigen": [
+  "Er mustert euch von oben bis unten. Beeindruckt wirkt er nicht. Noch nicht.",
+  "Das hat gesessen! Er tut so, als hätte er nur gestolpert.",
+  "Er schwitzt. Er schaut schon zur Tür, ganz unauffällig, viermal.",
+  "Er wackelt. Noch ein Stups, und er fällt um wie ein Bügelbrett."
+ ],
+ "streiche": [
+  {
+   "id": "singen",
+   "name": "Der Ohrwurm",
+   "icon": "musical-notes",
+   "text": "Bei deiner nächsten Quest wird gesungen. Laut. Der Text darf falsch sein.",
+   "gold": 15
+  },
+  {
+   "id": "verbeugen",
+   "name": "Die große Verbeugung",
+   "icon": "jester-hat",
+   "text": "Nach deiner nächsten Quest verbeugst du dich vor dem Kühlschrank. Tief.",
+   "gold": 10
+  },
+  {
+   "id": "reporter",
+   "name": "Live-Reporter",
+   "icon": "megaphone",
+   "text": "Kommentier deine nächste Quest wie ein Fußballspiel. Mit Zeitlupe.",
+   "gold": 20
+  },
+  {
+   "id": "hut",
+   "name": "Die Dienstmütze",
+   "icon": "party-hat",
+   "text": "Heute wird mit Hut geputzt. Irgendein Hut. Auch ein Sieb zählt.",
+   "gold": 15
+  },
+  {
+   "id": "tanz",
+   "name": "Der Moppwalzer",
+   "icon": "ballerina-shoes",
+   "text": "Tanz zehn Sekunden mit Besen, Mopp oder Staubsauger. Du führst.",
+   "gold": 15
+  },
+  {
+   "id": "kompliment",
+   "name": "Der Charmeur",
+   "icon": "ball-heart",
+   "text": "Mach deinem Mitstreiter ein Kompliment. Ein echtes. Mit Blickkontakt.",
+   "gold": 10
+  },
+  {
+   "id": "adel",
+   "name": "Von und zu",
+   "icon": "crown",
+   "text": "Bis heute Abend wirst du mit „Eure Hoheit“ angesprochen. Du musst huldvoll nicken.",
+   "gold": 10
+  },
+  {
+   "id": "roboter",
+   "name": "Der Haushaltsroboter",
+   "icon": "vintage-robot",
+   "text": "Sprich bis zum Ende deiner nächsten Quest wie ein Roboter. Bieep.",
+   "gold": 15
+  },
+  {
+   "id": "zeuge",
+   "name": "Die Dankesrede",
+   "icon": "trophy-cup",
+   "text": "Halte nach deiner nächsten Quest eine kurze Dankesrede. Vergiss deine Mutter nicht.",
+   "gold": 15
+  },
+  {
+   "id": "witz",
+   "name": "Der Flachwitz",
+   "icon": "card-joker",
+   "text": "Erzähl deinem Mitstreiter einen Witz. Er muss schlecht sein.",
+   "gold": 10
+  },
+  {
+   "id": "fluester",
+   "name": "Pssst",
+   "icon": "feather",
+   "text": "Flüstere, bis die nächste Quest geschafft ist. Der Boss schläft.",
+   "gold": 10
+  },
+  {
+   "id": "tee",
+   "name": "Zimmerservice",
+   "icon": "teapot",
+   "text": "Bring deinem Mitstreiter ein Getränk. Mit Handtuch über dem Arm.",
+   "gold": 20
+  },
+  {
+   "id": "name",
+   "name": "Der Feldname",
+   "icon": "sticking-plaster",
+   "text": "Gib dem Staubsauger einen Namen. Er gilt ab sofort für immer.",
+   "gold": 10
+  },
+  {
+   "id": "held",
+   "name": "Heldenpose",
+   "icon": "muscle-up",
+   "text": "Mach nach deiner nächsten Quest eine Heldenpose. Drei Sekunden halten.",
+   "gold": 10
+  },
+  {
+   "id": "reim",
+   "name": "Der Dichter",
+   "icon": "quill-ink",
+   "text": "Reim etwas auf „Lappen“. „Klappen“ zählt nicht.",
+   "gold": 15
+  },
+  {
+   "id": "lob",
+   "name": "Lob des Lappens",
+   "icon": "soap",
+   "text": "Bedank dich laut bei deinem Putzlappen. Opa Feudel hört zu.",
+   "gold": 10
+  }
+ ],
+ "haendler": {
+  "name": "Krämer Knisterbart",
+  "icon": "hand-truck",
+  "sprueche": [
+   "„Alles legal! Das meiste jedenfalls. Greift zu, Montag bin ich weg!“",
+   "„Fragt nicht, woher. Fragt, wie viel.“",
+   "„Qualität, Freunde! Es quietscht nur, weil es sich freut.“",
+   "„Für euch mach ich’s billiger. Also, billiger als für mich.“",
+   "„Umtausch ausgeschlossen. Rückgabe auch. Blickkontakt möglich.“"
+  ],
+  "titel": [
+   "Freund des Knisterbarts",
+   "Kenner der dritten Schublade",
+   "Besitzer eines halben Dübels",
+   "Ritter vom nassen Ärmel",
+   "Botschafter der Fusseln",
+   "Großmeister der Krümelkunde",
+   "Inspektor der Restwärme",
+   "Ehrenbürger der Besenkammer"
+  ]
+ },
+ "ereignisse": [
+  {
+   "id": "sonne",
+   "name": "Sonnensegen",
+   "icon": "sun",
+   "wirkung": "Die Sonne scheint aufs Dach. Quests im Bereich Wäsche bringen 5 Gold extra.",
+   "text": "Wäsche raus, solange der Strom vom Himmel fällt!"
+  },
+  {
+   "id": "gewitter",
+   "name": "Donnerzorn",
+   "icon": "lightning-storm",
+   "wirkung": "Es gewittert! Jeder Treffer gegen den Boss macht 50 % mehr Schaden.",
+   "text": "Der Boss hat Angst vor Gewitter. Er sagt, es sei die Heizung."
+  },
+  {
+   "id": "regen",
+   "name": "Schietwetter",
+   "icon": "raining",
+   "wirkung": "Es regnet. Quests im Bereich Wohnen bringen 20 % mehr Punkte.",
+   "text": "Draußen nass, drinnen Held. Bessere Ausreden gibt es heute nicht."
+  },
+  {
+   "id": "frost",
+   "name": "Klirrende Kälte",
+   "icon": "snowflake-1",
+   "wirkung": "Es friert. Quests im Bereich Küche bringen 20 % mehr Punkte.",
+   "text": "Der Herd ist jetzt der beliebteste Ort im Haus."
+  },
+  {
+   "id": "vollmond",
+   "name": "Vollmond",
+   "icon": "moon",
+   "wirkung": "Der Mond ist voll. Ihr findet deutlich öfter Beute.",
+   "text": "Irgendwo heult ein Staubsauger."
+  }
+ ],
+ "geheim": [
+  {
+   "id": "g_geisterstunde",
+   "name": "Geisterputzer",
+   "icon": "ghost",
+   "text": "Eine Quest zwischen Mitternacht und vier Uhr. Geht es dir gut?",
+   "hinweis": "Manche putzen, wenn andere träumen."
+  },
+  {
+   "id": "g_wirbelwind",
+   "name": "Wirbelwind",
+   "icon": "tornado",
+   "text": "Fünf Quests in einer Stunde",
+   "hinweis": "Es muss sehr schnell gehen."
+  },
+  {
+   "id": "g_leergefegt",
+   "name": "Leergefegt",
+   "icon": "broom",
+   "text": "Die letzte offene Quest des Tages erledigt, nach mindestens fünf an diesem Tag",
+   "hinweis": "Wenn nichts mehr übrig ist."
+  },
+  {
+   "id": "g_archaeologe",
+   "name": "Archäologe",
+   "icon": "dig-dug",
+   "text": "Eine Quest erledigt, die zehn Tage überfällig war",
+   "hinweis": "Gut Ding will Weile haben. Sehr viel Weile."
+  },
+  {
+   "id": "g_freitag",
+   "name": "Dem Aberglauben getrotzt",
+   "icon": "cat",
+   "text": "Eine Quest an einem Freitag, dem 13.",
+   "hinweis": "Ein ganz bestimmter Tag. Bring Glück mit."
+  },
+  {
+   "id": "g_silvester",
+   "name": "Mit Besen ins neue Jahr",
+   "icon": "firework-rocket",
+   "text": "Eine Quest an Silvester oder Neujahr",
+   "hinweis": "Wenn es draußen knallt."
+  },
+  {
+   "id": "g_sonntag",
+   "name": "Der siebte Tag",
+   "icon": "sunrise",
+   "text": "Sieben Quests an einem Sonntag. Dabei sollte man da ruhen.",
+   "hinweis": "Eigentlich ist da Pause."
+  },
+  {
+   "id": "g_blank",
+   "name": "Blank wie die Spüle",
+   "icon": "two-coins",
+   "text": "Nach einem Einkauf genau 0 Gold übrig",
+   "hinweis": "Es muss exakt passen."
+  },
+  {
+   "id": "g_moment",
+   "name": "Moment mal",
+   "icon": "backward-time",
+   "text": "Fünfmal etwas zurückgenommen",
+   "hinweis": "Irren ist menschlich. Mehrfach."
+  },
+  {
+   "id": "g_taktiker",
+   "name": "Taktischer Rückzug",
+   "icon": "sprint",
+   "text": "Vor einem Boss geflohen",
+   "hinweis": "Mut ist nicht alles."
+  },
+  {
+   "id": "g_stammtisch",
+   "name": "Stammtisch",
+   "icon": "towel",
+   "text": "Zehn Geschichten von Opa Feudel angehört",
+   "hinweis": "Jemand redet gern. Hör ihm zu."
+  },
+  {
+   "id": "g_spass",
+   "name": "Spaß muss sein",
+   "icon": "jester-hat",
+   "text": "Bei fünf Streichen mitgemacht",
+   "hinweis": "Wer lacht, gewinnt."
+  },
+  {
+   "id": "g_unordnung",
+   "name": "Bezwinger der dritten Schublade",
+   "icon": "spider-alt",
+   "text": "Die Große Unordnung besiegt",
+   "hinweis": "Ganz am Ende wartet jemand."
+  }
+ ],
+ "truhe": [
+  "Ausflug in den Tierpark",
+  "Essen gehen, richtig schick",
+  "Ein Wochenende weg",
+  "Neues Brettspiel"
+ ],
  "klassen": [
   {
    "id": "krieger",
@@ -1081,6 +2010,31 @@
     "Rasenkanten stechen",
     "Terrassenfugen säubern",
     "Grünschnitt wegbringen"
+   ]
+  },
+  {
+   "id": "unordnung",
+   "name": "Die Große Unordnung",
+   "icon": "spider-alt",
+   "wo": "Die dritte Schublade und alles, was dranhängt",
+   "saison": null,
+   "end": true,
+   "intro": "Sie hat alle geweckt. Sie flüstert „später“, und schon liegt ein Pullover auf dem Stuhl. Sie wohnt in der dritten Schublade, und ihr Reich ist überall da, wo etwas nur kurz abgelegt wurde. 2019.",
+   "worte": [
+    "Die Schublade klemmt. Von innen hält jemand dagegen.",
+    "„Setzt euch doch“, säuselt sie. Der Stuhl ist verdächtig frei.",
+    "Sie wirft mit Gummibändern, Teelichtern und einem Kassenbon von 2016.",
+    "Sie passt schon fast in eine Streichholzschachtel. Schnell, macht sie zu!"
+   ],
+   "ende": "Die Große Unordnung wurde sortiert, beschriftet und liebevoll weggeräumt. Sie kommt wieder, das wissen alle. Aber heute nicht.",
+   "schritte": [
+    "Die Krimskramsschublade ausräumen",
+    "Den Stuhl befreien, auf dem alles landet",
+    "Einen Schrank ganz leeren und neu einräumen",
+    "Alles suchen, was keinen Platz hat",
+    "Drei Tüten zum Weggeben packen",
+    "Die oberste Ablage abstauben, an die keiner drankommt",
+    "Eine Runde durchs ganze Haus, mit Musik"
    ]
   }
  ],

@@ -1,5 +1,6 @@
 """Alle Texte und Werte von Etappe 2 bis 5. Erzeugt custom_components/heldenhaus/lexikon.json."""
 import json, pathlib
+import feudel
 
 # Schlüssel | Name | Bild | Stichwörter für das Fachgebiet | Kraft | Was sie tut | Spruch
 KLASSEN = [
@@ -225,12 +226,14 @@ def main(icons=None):
     k = [dict(id=c[1], name=c[2], icon=c[3], rang={"g":"gewöhnlich","s":"selten","l":"legendär"}[c[0]], art=c[4], bereich=c[5], wert=c[6], text=c[7], saison=c[8] if len(c) > 8 else None) for c in KARTEN]
     z = lambda r: sum(c["rang"] == r for c in k)
     assert (z("gewöhnlich"), z("selten"), z("legendär")) == (36, 18, 6), (z("gewöhnlich"), z("selten"), z("legendär"))
-    lex = dict(version=1, klassen=KLASSEN, meister=[dict(klasse=a,id=b,name=c,icon=d,art=e,wirkung=f,text=g) for a,b,c,d,e,f,g in MEISTER], karten=k, bosse=BOSSE, saison=SAISON,
+    lex = dict(version=2, **feudel.teile(), klassen=KLASSEN, meister=[dict(klasse=a,id=b,name=c,icon=d,art=e,wirkung=f,text=g) for a,b,c,d,e,f,g in MEISTER], karten=k, bosse=[*BOSSE, feudel.ENDBOSS], saison=SAISON,
       missionen=MISSIONEN, begleiter=BEGLEITER, begleiter_stufen=[dict(ab=a,name=n,wirkung=w) for a,n,w in STUFEN_BEGLEITER],
       abzeichen=[dict(id=a,name=b,icon=c,text=d,zaehler=e,ziel=f) for a,b,c,d,e,f in ABZEICHEN],
       laden=[dict(id=a,name=b,icon=c,price=d,text=e,beide=bool(f),titel=bool(g),start=bool(h)) for a,b,c,d,e,f,g,h in LADEN])
-    for teil in ("klassen","meister","karten","bosse","saison","missionen","begleiter","abzeichen","laden"):
+    for b in lex["bosse"]:
+        assert all(k in lex["geschichten"] for k in (f"vor:{b['id']}", f"nach:{b['id']}", *(f"mitte:{b['id']}:{n}" for n in (1, 2, 3)))), b["id"]
+    for teil in ("streiche","geheim","ereignisse","klassen","meister","karten","bosse","saison","missionen","begleiter","abzeichen","laden"):
         ids = [x["id"] for x in lex[teil]]; assert len(ids) == len(set(ids)), teil
     ziel = pathlib.Path(__file__).parent.parent / "custom_components/heldenhaus/lexikon.json"
     ziel.write_text(json.dumps(lex, ensure_ascii=False, indent=1))
-    return {x["icon"] for teil in lex.values() if isinstance(teil, list) for x in teil if "icon" in x}
+    return {x["icon"] for teil in lex.values() if isinstance(teil, list) for x in teil if isinstance(x, dict) and "icon" in x} | {feudel.ERZAEHLER["icon"], feudel.HAENDLER["icon"]}

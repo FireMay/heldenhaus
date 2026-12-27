@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -31,6 +33,7 @@ public final class MainActivity extends Activity {
     private final ExecutorService arbeit = Executors.newSingleThreadExecutor();
     private Konto konto;
     private WebView web;
+    private WebView druck;
     private Aufkleber aufkleber;
     private String gescannt;
 
@@ -86,6 +89,32 @@ public final class MainActivity extends Activity {
         }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Nicht da", null,
                 new ByteArrayInputStream(new byte[0]));
+    }
+
+    /** Legt das Jahrbuch in den Druckdialog. Dort lässt es sich auch als PDF sichern. */
+    private void drucke(String seiten, String name) {
+        druck = new WebView(this);
+        druck.getSettings().setAllowFileAccess(false);
+        druck.getSettings().setAllowContentAccess(false);
+        druck.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                return datei(r.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                if (isFinishing() || isDestroyed()) return;
+                getSystemService(PrintManager.class).print(name, v.createPrintDocumentAdapter(name),
+                        new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A5).build());
+            }
+        });
+        druck.loadDataWithBaseURL(HEIM, seiten, "text/html", "utf-8", null);
     }
 
     private void js(String s) {
@@ -178,6 +207,11 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void brumm() {
             runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS));
+        }
+
+        @JavascriptInterface
+        public void drucke(String seiten, String name) {
+            runOnUiThread(() -> MainActivity.this.drucke(seiten, name));
         }
 
         @JavascriptInterface

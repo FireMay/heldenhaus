@@ -133,21 +133,23 @@ def test_zufall():
         for _ in range(400):
             now += timedelta(minutes=lost.choice([1, 5, 40, 300])); u = lost.choice("nm"); ts = [t for t in g.state["tasks"] if not task(g, t)["archived"]]; t = lost.choice(ts); offen = [x for x in ts if g.is_open(task(g, x), now.date())]
             k = lambda teil: lost.choice(LEX[teil])["id"]
-            op = lost.choice(["done"] * 8 + ["together", "confirm", "cls", "master", "second", "power", "equip", "play", "card_sell", "trade", "trade_yes", "companion", "buy", "redeem", "bounty", "help", "boss_start", "mission_start", "open", "rest", "team_rest", "tag_set", "tag_done", "task_delete" if lost.random() < .1 else "open"])
+            op = lost.choice(["done"] * 8 + ["together", "confirm", "cls", "master", "second", "power", "equip", "play", "card_sell", "trade", "trade_yes", "companion", "buy", "redeem", "bounty", "help", "boss_start", "mission_start", "open", "rest", "team_rest", "tag_set", "tag_done", "prank", "prank_yes", "prank_no", "chest_set", "chest_give", "chest_open", "chest_stop", "dealer_buy", "boss_add", "boss_flee", "story_read", "task_delete" if lost.random() < .1 else "open"])
             if offen and op in ("done", "together", "help", "power", "bounty"): t = lost.choice(offen)
             hero = H(g, u); own = list(hero["cards"]) or ["krone"]
-            d = {"task": t, "due": task(g, t)["due"], "with": "h1" if u == "n" else "h0", "id": lost.choice([*g.state["pending"], *g.state["trades"], *[v["id"] for v in g.state["vouchers"]], "x"]), "cls": k("klassen"), "master": k("meister"),
-                 "power": lost.choice([hero["cls"], hero["second"]]), "card": lost.choice(own), "give": lost.choice(own), "want": None, "companion": k("begleiter"), "reward": lost.choice(list(g.state["rewards"])), "gold": lost.choice([5, 20, 0]), "boss": k("bosse"),
+            d = {"task": t, "due": task(g, t)["due"], "with": "h1" if u == "n" else "h0", "id": lost.choice([*g.state["pending"], *g.state["trades"], *g.state["pranks"], *[v["id"] for v in g.state["vouchers"]], "x"]), "cls": k("klassen"), "master": k("meister"),
+                 "power": lost.choice([hero["cls"], hero["second"]]), "card": lost.choice(own), "give": lost.choice(own), "want": None, "companion": k("begleiter"), "reward": lost.choice(list(g.state["rewards"])), "gold": lost.choice([5, 20, 0]), "boss": lost.choice([k("bosse"), *g.state["own_bosses"]]), "prank": lost.choice(list(hero["pranks"]) or ["witz"]), "name": "Ausflug", "goal": 60, "week": (g.dealer(now) or {}).get("week"), "item": lost.randrange(4), "ids": hero["unread"][:2], "data": {"name": f"B{lost.random()}", "icon": "i", "wo": "W", "schritte": ["a", "b", "c", "d"]},
                  "mission": lost.choice(["blitz", "raubzug", "doppelschlag"]), "tasks": offen[:2], "on": lost.random() < .3, "tag": "ab" * 16}
-            d["price"] = g.state["rewards"][d["reward"]]["price"]; g.tick(now); vorher = json.dumps(g.state, sort_keys=True)
+            d["price"] = g.state["rewards"][d["reward"]]["price"]; g.tick(now); lost.random() < .05 and g.omen(k("ereignisse"), 5, now); vorher = json.dumps(g.state, sort_keys=True)
             try: r = do(g, u, op, now, **d)
             except GameError: assert json.dumps(g.state, sort_keys=True) == vorher; continue
             geschafft += 1; assert all(h["gold"] >= 0 and h["xp"] >= 0 for h in g.state["heroes"].values()); v = g.view(u, now); json.dumps(v)
             if op in ("done", "confirm") and lost.random() < .5 and any(e["undo"] and e["id"] == r["log"] for e in v["log"]):
                 do(g, u, "undo", now, log=r["log"]); zurueck += 1; a, b = json.loads(vorher), json.loads(json.dumps(g.state)); a.pop("ops"); b.pop("ops"); a.pop("pending"); b.pop("pending")
                 for x in (a, b):
-                    for h in x["heroes"].values(): h["count"] = {q: n for q, n in h["count"].items() if n}
+                    for h in x["heroes"].values(): h["count"] = {q: n for q, n in h["count"].items() if n and q != "zurueck"}; h["badges"] = [q for q in h["badges"] if q != "g_moment"]
+                    for j in x["annals"].values(): j["areas"] = {q: n for q, n in j["areas"].items() if n}; j["quests"] = {q: n for q, n in j["quests"].items() if n}
+                    x["annals"] = {q: j for q, j in x["annals"].items() if j["areas"]}
                     if x["missions"].get("blitz"): x["missions"]["blitz"]["done"] = {q: n for q, n in x["missions"]["blitz"]["done"].items() if n}
-                    for e in x["log"]: [e.pop(q, None) for q in ("prev", "prev_heroes", "back", "hit")]
+                    for e in x["log"]: [e.pop(q, None) for q in ("prev", "prev_heroes", "back", "hit", "told")]
                 assert a == b, [(q, a[q], b[q]) for q in a if a[q] != b[q]]
     print(geschafft, zurueck); assert geschafft > 1500 and zurueck > 100
