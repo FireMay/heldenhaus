@@ -103,6 +103,8 @@ Schreibt sie gern unter [Issues](https://github.com/FireMay/heldenhaus/issues). 
 
 ## Rechtliches
 
+Der Code steht unter der [MIT-Lizenz](LICENSE). Für Symbole und Schriften gelten eigene Lizenzen:
+
 Symbole: [game-icons.net](https://game-icons.net), CC BY 3.0. Schriften: Cinzel und Spectral, SIL Open Font License.
 
 Heldenhaus ist ein privates Projekt und gehört nicht zu Home Assistant.
