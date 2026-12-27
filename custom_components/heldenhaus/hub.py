@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,9 @@ from homeassistant.util import dt as dt_util
 
 from .const import STORAGE_KEY, STORAGE_VERSION
 from .engine import Game
+
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def _starter() -> list[dict[str, Any]]:
@@ -50,7 +54,10 @@ class Hub:
     @callback
     def async_notify(self) -> None:
         for listener in list(self.listeners):
-            listener()
+            try:
+                listener()
+            except Exception:  # Anzeigefehler dürfen das Spiel nie aufhalten
+                _LOGGER.exception("Eine Anzeige konnte nicht aktualisiert werden")
 
     def view(self, uid: str) -> dict[str, Any]:
         return self.game.view(uid, dt_util.now())
@@ -58,8 +65,10 @@ class Hub:
     async def async_apply(self, uid: str, op: dict[str, Any]) -> dict[str, Any]:
         """Aktion ausführen und sofort speichern, damit nichts verloren geht."""
         result = self.game.apply(uid, op, dt_util.now())
-        self.async_notify()
-        await self.async_save_now()
+        try:
+            await self.async_save_now()
+        finally:
+            self.async_notify()
         return result
 
     async def async_open_by_name(self, name: str) -> bool | None:

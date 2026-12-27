@@ -7,6 +7,7 @@ from typing import Any
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
@@ -25,6 +26,7 @@ async def async_setup_entry(
 
     @callback
     def add_heroes() -> None:
+        known.intersection_update(hub.game.state["heroes"])
         new = [uid for uid in hub.game.state["heroes"] if uid not in known]
         known.update(new)
         if new:
@@ -104,13 +106,29 @@ class HeroLevel(HeldenhausSensor):
         super().__init__(hub, entry, f"held_{uid}")
         self.uid = uid
 
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(self.hub.async_listen(self._update))
+
+    @callback
+    def _update(self) -> None:
+        """Nach einem Neuanfang verschwindet auch der Sensor des alten Helden."""
+        if self.uid in self.hub.game.state["heroes"]:
+            self.async_write_ha_state()
+        elif self.registry_entry:
+            er.async_get(self.hass).async_remove(self.entity_id)
+
+    @property
+    def available(self) -> bool:
+        return self.uid in self.hub.game.state["heroes"]
+
     @property
     def _hero(self) -> dict[str, Any]:
         return self.hub.game.state["heroes"][self.uid]
 
     @property
     def name(self) -> str:
-        return f"Stufe {self._hero['name']}"
+        hero = self.hub.game.state["heroes"].get(self.uid)
+        return f"Stufe {hero['name']}" if hero else "Stufe"
 
     @property
     def native_value(self) -> int:

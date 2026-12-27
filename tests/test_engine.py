@@ -12,7 +12,7 @@ def do(g, uid, op, now=N, **k):
 
 def game():
     g = Game(None, START)
-    do(g, "n", "join", name="Nils", icon="a"); do(g, "m", "join", name="Melanie", icon="b")
+    do(g, "n", "join", name="Anton", icon="a"); do(g, "m", "join", name="Berta", icon="b")
     return g
 
 def add(g, **k):
@@ -115,3 +115,15 @@ def test_edit_pause_delete():
     due = task(g, t)["due"]; do(g, "m", "task_edit", task=t, data={**base, "mode": "nach", "every": 7}); assert task(g, t)["due"] == due and task(g, t)["points"] == 30
     do(g, "n", "pause", task=t, on=True); assert not g.is_open(task(g, t), N.date()); do(g, "n", "pause", N + timedelta(days=4), task=t, on=False); assert task(g, t)["due"] == "2027-01-01"
     do(g, "n", "task_delete", task=t); fail("weg", do, g, "n", "open", task=t)
+
+def test_reset():
+    g = game(); t = add(g); do(g, "n", "done", task=t, due=task(g, t)["due"])
+    do(g, "m", "reset", scope="punkte"); h = g.state["heroes"]
+    assert [x["xp"] for x in h.values()] == [0, 0] and not g.state["log"] and t in g.state["tasks"]
+    assert g.view("n", N)["reset"]["by"] == g.view("m", N)["heroes"][1]["name"]
+    do(g, "n", "unreset"); assert g.state["heroes"]["n"]["xp"] == 20 and g.view("n", N)["reset"] is None
+    do(g, "n", "reset", scope="alles"); assert not g.state["heroes"] and not g.state["tasks"]
+    fail("kein_held", do, g, "n", "task_add", data={}); fail("zu_spaet", do, g, "fremd", "unreset")
+    fail("zu_spaet", do, g, "n", "unreset", N + timedelta(days=8))
+    do(g, "m", "join", name="Neu", icon="x"); do(g, "m", "unreset"); assert len(g.state["heroes"]) == 2 and g.state["heroes"]["n"]["xp"] == 20
+    fail("ungueltig", do, g, "n", "reset", scope="x"); fail("kein_held", do, g, "fremd", "reset", scope="alles"); json.dumps(g.state)

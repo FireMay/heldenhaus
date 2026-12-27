@@ -19,6 +19,7 @@ from .const import (
     MODES,
     POINTS_MAX,
     POINTS_MIN,
+    RESET_DAYS,
     UNDO_MINUTES,
 )
 
@@ -80,7 +81,7 @@ def _int(value: Any, low: int, high: int, what: str) -> int:
 
 
 def empty_state() -> dict[str, Any]:
-    return {"heroes": {}, "tasks": {}, "log": [], "pending": {}, "ops": [], "team_rest": None}
+    return {"heroes": {}, "tasks": {}, "log": [], "pending": {}, "ops": [], "team_rest": None, "before_reset": None}
 
 
 class Game:
@@ -195,6 +196,7 @@ class Game:
             "pending": pending,
             "log": log,
             "team_rest": bool(self.state["team_rest"]),
+            "reset": self._reset_info(uid, now),
         }
 
     # -------------------------------------------------------------- Handeln
@@ -209,7 +211,10 @@ class Game:
         handler = getattr(self, f"_op_{kind}", None) if isinstance(kind, str) else None
         if handler is None:
             raise GameError("unbekannt", "Diese Aktion kenne ich nicht.")
-        if kind != "join" and uid not in self.state["heroes"]:
+        if kind == "unreset":
+            if not self._reset_info(uid, now):
+                raise GameError("zu_spaet", "Hier gibt es nichts mehr zurückzuholen.")
+        elif kind != "join" and uid not in self.state["heroes"]:
             raise GameError("kein_held", "Du hast noch keinen Helden.")
         before = copy.deepcopy(self.state)
         try:
@@ -400,6 +405,38 @@ class Game:
             hero["done"] -= 1
             hero.update(entry["prev_heroes"][key])
         self.state["log"].remove(entry)
+
+    # ------------------------------------------------------------ Neuanfang
+
+    def _reset_info(self, uid: str, now: datetime) -> dict[str, Any] | None:
+        """Wer neu angefangen hat, solange sich das noch zurückholen lässt."""
+        saved = self.state["before_reset"]
+        if not saved or uid not in saved["state"]["heroes"]:
+            return None
+        if now - datetime.fromisoformat(saved["ts"]) > timedelta(days=RESET_DAYS):
+            return None
+        return {"by": saved["by"], "ts": saved["ts"], "scope": saved["scope"]}
+
+    def _op_reset(self, uid: str, op: dict[str, Any], now: datetime) -> None:
+        """Fängt neu an. Der alte Stand bleibt eine Woche lang aufgehoben."""
+        scope = op.get("scope")
+        if scope not in ("punkte", "alles"):
+            raise GameError("ungueltig", "Bitte wählen, was zurückgesetzt wird.")
+        old = {k: v for k, v in copy.deepcopy(self.state).items() if k not in ("ops", "before_reset")}
+        saved = {"by": self.state["heroes"][uid]["name"], "ts": now.isoformat(), "scope": scope, "state": old}
+        fresh = {**empty_state(), "ops": self.state["ops"], "before_reset": saved}
+        if scope == "punkte":
+            fresh["tasks"] = {
+                k: {**t, "last_done": None, "last_by": None}
+                for k, t in self.state["tasks"].items()
+                if not t["archived"]
+            }
+            zero = {"xp": 0, "gold": 0, "done": 0, "streak": 0, "last_day": None, "rest": None, "rest_bank": 0}
+            fresh["heroes"] = {k: {**h, **zero} for k, h in self.state["heroes"].items()}
+        self.state = fresh
+
+    def _op_unreset(self, uid: str, op: dict[str, Any], now: datetime) -> None:
+        self.state = {**empty_state(), **self.state["before_reset"]["state"], "ops": self.state["ops"]}
 
     # ------------------------------------------------------------- Aufgaben
 
