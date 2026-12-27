@@ -9,13 +9,13 @@ from homeassistant.core import HomeAssistant, callback
 import voluptuous as vol
 
 from .const import DOMAIN
-from .engine import GameError
+from .fehler import GameError
 from .hub import Hub
 
 
 @callback
 def async_register(hass: HomeAssistant) -> None:
-    for command in (ws_subscribe, ws_op, ws_starter):
+    for command in (ws_subscribe, ws_op, ws_starter, ws_lexikon, ws_sage):
         websocket_api.async_register_command(hass, command)
 
 
@@ -63,3 +63,21 @@ def ws_starter(hass: HomeAssistant, connection: websocket_api.ActiveConnection, 
     if (hub := _hub(hass, connection, msg)) is None:
         return
     connection.send_result(msg["id"], list(hub.game.starter.values()))
+
+
+@websocket_api.websocket_command({vol.Required("type"): "heldenhaus/lexikon"})
+@callback
+def ws_lexikon(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Karten, Bosse, Klassen und alle übrigen festen Texte."""
+    if (hub := _hub(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], hub.game.lex)
+
+
+@websocket_api.websocket_command({vol.Required("type"): "heldenhaus/sage"})
+@callback
+def ws_sage(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Alle Kapitel der Heldensage, auch die von vor Jahren."""
+    if (hub := _hub(hass, connection, msg)) is None:
+        return
+    connection.send_result(msg["id"], hub.game.state["chapters"])

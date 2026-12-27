@@ -9,10 +9,11 @@ const eins=a=>a[Math.floor(Math.random()*a.length)];
 const N=window.Nativ;
 
 let S=lies('stand',null),warte=lies('warte',[]),tab='Quests',bereich='',ws=null,bereit=false,nr=1,versuch=0,anfragen={},auswahl=null,starter=null,startet=false,timer;
-const REITER={Quests:'tied-scroll',Pool:'cog',Held:'black-knight-helm',Chronik:'open-book'};
+const REITER={Quests:'tied-scroll',Team:'spiked-dragon-head',Laden:'shopping-bag',Held:'black-knight-helm',Pool:'cog',Chronik:'open-book'};
 const HELDEN=['black-knight-helm','elf-helmet','visored-helm','viking-head','barbarian','witch-face','warlock-hood','cowled'];
 const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const JUBEL=['Der Haushalt verneigt sich.','Irgendwo weint eine Wollmaus.','Das hat keiner gesehen. Wir schon.','Applaus aus der Besteckschublade.','Heldenhaft! Und fast freiwillig.','Der Staubdrache zuckt im Schlaf.'];
+let feier=[],schreibt=null;
 const LEER=['Alles geschafft! Das Sofa ruft deinen Namen.','Keine Quests mehr. Schnell hinsetzen, bevor eine auftaucht.','Das Haus gehört euch. Bis morgen.'];
 
 /* ---------- Verbindung ---------- */
@@ -24,9 +25,9 @@ function verbinde(){
     w.onmessage=e=>{const m=JSON.parse(e.data);
       if(m.type==='auth_required')w.send(JSON.stringify({type:'auth',access_token:t}));
       else if(m.type==='auth_invalid'){w.close()}
-      else if(m.type==='auth_ok'){versuch=0;nr=1;anfragen={};
+      else if(m.type==='auth_ok'){versuch=0;nr=1;anfragen={};lexDa=false;
         frage({type:'heldenhaus/subscribe'}).then(()=>{bereit=true;schicke()}).catch(x=>{melde(x.code==='unknown_command'||x.code==='nicht_bereit'?'Heldenhaus ist in deinem Home Assistant noch nicht eingerichtet.':x.message);w.close()})}
-      else if(m.type==='event'){S=m.event;merk('stand',S);for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne()}
+      else if(m.type==='event'){S=m.event;merk('stand',S);holeLexikon();for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne()}
       else if(m.type==='result'&&anfragen[m.id]){const[ja,nein]=anfragen[m.id];delete anfragen[m.id];m.success?ja(m.result):nein(m.error)}};
     w.onclose=()=>{if(ws!==w)return;ws=null;bereit=false;for(const[,n]of Object.values(anfragen))n({code:'getrennt',message:'Keine Verbindung.'});anfragen={};zeichne();spaeter()}
   };N.token()}
@@ -37,16 +38,21 @@ const kennung=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.rand
 /* Aktionen landen erst in einer Warteschlange. So geht auch ohne Netz nichts verloren. */
 const ausgeblendet=new Set(warte.map(o=>o.task));let laeuft=false;
 async function tu(op,extra={}){const o={op,op_id:kennung(),...extra};
-  if(op==='done'){warte.push(o);merk('warte',warte);ausgeblendet.add(o.task);if(!bereit)melde('Ohne Netz gemerkt. Ich trage es nach, sobald Home Assistant antwortet.');return schicke()}
+  if(op==='done'||op==='tag_done'){warte.push(o);merk('warte',warte);if(o.task)ausgeblendet.add(o.task);if(!bereit)melde('Ohne Netz gemerkt. Ich trage es nach, sobald Home Assistant antwortet.');return schicke()}
   try{return await frage({type:'heldenhaus/op',data:o})}catch(e){melde(e.message);throw e}}
 async function schicke(){if(laeuft||!bereit)return;laeuft=true;
   while(warte.length&&bereit){const o=warte[0];
     try{const r=await frage({type:'heldenhaus/op',data:o});warte.shift();merk('warte',warte);if(!r.duplicate)gefeiert(o,r)}
     catch(e){if(e.code==='getrennt')break;warte.shift();merk('warte',warte);ausgeblendet.delete(o.task);melde(e.message);zeichne()}}
   laeuft=false}
-function gefeiert(o,r){N.brumm();const auf=r.ups?.find(u=>u.name===ich()?.name);
-  melde(`+${r.points} Punkte, +${r.gold} Gold. ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(()=>melde('Zurückgenommen. Wir haben nichts gesehen.')).catch(()=>{}));
-  if(auf)blatt(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p></div><button class="gold gross" data-zu>Weiter im Staub</button>`)}
+function gefeiert(o,r){N.brumm();const auf=r.ups?.find(u=>u.name===ich()?.name),b=r.boss;
+  const extra=(b&&!b.dead&&b.damage?` ${b.combo?'Kombo! ':''}Boss: −${b.damage}.`:'')+(r.bounty?' Kopfgeld kassiert!':'')+(r.rescue?' Gerettet!':'');
+  melde(`${r.name?r.name+': ':''}+${r.points} Punkte, +${r.gold} Gold.${extra} ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(()=>{feier=[];melde('Zurückgenommen. Wir haben nichts gesehen.')}).catch(()=>{}));
+  if(b?.says)feiere(bossWort(b));
+  if(b?.dead)feiere(bossSieg(b));
+  if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
+  for(const x of r.badges||[])feiere(abzeichenFest(x));
+  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card))}
 
 /* ---------- Anzeige ---------- */
 let mt;function melde(t,knopf,f){clearTimeout(mt);$('#meldung').innerHTML=`<div><span>${esc(t)}</span>${knopf?`<button>${knopf}</button>`:''}</div>`;if(knopf)$('#meldung button').onclick=()=>{$('#meldung').innerHTML='';f()};mt=setTimeout(()=>$('#meldung').innerHTML='',knopf?8000:5000)}
@@ -67,8 +73,8 @@ function zeichne(){const c=JSON.parse(N.konfig()),k=$('#kopf'),r=$('#reiter'),s=
   if(startet){k.innerHTML=r.innerHTML='';return}
   k.innerHTML=S.heroes.map(h=>`<div class="he ${h.ref===S.me?'ich':''} ${h.rest?'ruht':''}">${bild(h.icon,34)}<span><b>${esc(h.name)}</b><small>${h.rest?'Schonzeit':h.gold+' Gold'}</small>${leiste(h.inside,h.need)}</span><strong aria-label="Stufe ${h.level}">${h.level}</strong></div>`).join('');
   const fragen=S.pending.filter(p=>p.to===S.me).length;
-  r.innerHTML=Object.entries(REITER).map(([n,i])=>`<button role="tab" data-tab="${n}" aria-selected="${n===tab}">${bild(i,28)}${n}${n==='Quests'&&fragen?`<u>${fragen}</u>`:''}</button>`).join('');
-  s.innerHTML=(bereit?'':`<div class="netz">Keine Verbindung. Du siehst den letzten Stand, abhaken geht trotzdem.${warte.length?` ${warte.length} warten aufs Nachtragen.`:''}</div>`)+{Quests,Pool,Held,Chronik}[tab]()}
+  r.innerHTML=Object.entries(REITER).map(([n,i])=>`<button role="tab" data-tab="${n}" aria-selected="${n===tab}">${bild(i,28)}${n}${(n==='Quests'&&fragen)||(n==='Held'&&tauschFuerMich())||(n==='Laden'&&freigabeFuerMich())?`<u>${n==='Quests'?fragen:n==='Held'?tauschFuerMich():freigabeFuerMich()}</u>`:''}</button>`).join('');
+  s.innerHTML=(bereit?'':`<div class="netz">Keine Verbindung. Du siehst den letzten Stand, abhaken geht trotzdem.${warte.length?` ${warte.length} warten aufs Nachtragen.`:''}</div>`)+(S.v===2&&!L?'<div class="start"><p class="leise">Ich blättere noch im Regelbuch …</p></div>':{Quests,Team,Laden,Pool,Held,Chronik}[tab]())}
 
 const anmeldung=c=>`<div class="start" id="anmelden"><div class="drache">${drache()}</div><h1>Heldenhaus</h1><p>Der Haushalt ruft. Er ruft schon länger.</p><form novalidate id="fadr"><label>Adresse deines Home Assistant<input type="url" id="adr" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://…" value="${esc(c.adresse||'')}"></label><p class="leise" style="margin-top:8px">Dieselbe Adresse, mit der du HA von unterwegs öffnest. Melde dich gleich mit deinem eigenen Zugang an, er bestimmt deinen Helden.</p><p class="fehler" id="afehler" role="alert"></p><button class="gold gross">Anmelden</button></form></div>`;
 const neuerHeld=()=>`<div class="start" id="neuheld"><h1>Wer bist du?</h1><p>Dieses Handy bekommt jetzt seinen Helden.</p><form novalidate id="fheld"><label>Heldenname<input type="text" id="hname" maxlength="20" autocomplete="off"></label><label>Dein Helm<div class="bilder" id="hbild">${bilder(HELDEN,HELDEN[0])}</div></label><p></p><button class="gold gross">Ins Abenteuer</button></form>${zurueckholen()}</div>`;
@@ -78,30 +84,32 @@ const drache=()=>`<svg aria-hidden="true" width="236" height="236" viewBox="0 0 
 function Quests(){
   const h=ich(),ruhe=h.rest||S.team_rest,o=sichtbar(),heute=S.log.filter(e=>e.ts.slice(0,10)===S.today).length;
   const fragen=S.pending.filter(p=>p.to===S.me).map(p=>`<div class="karte"><h3>Zusammen gemacht?</h3><p>${esc(held(p.from)?.name)} sagt, ihr habt „${esc(p.name)}“ gemeinsam erledigt.</p><div class="reihe"><button class="gold" data-ja="${p.id}">Stimmt, je +${Math.ceil(p.points/2)}</button><button data-nein="${p.id}">Ich war das nicht</button></div></div>`).join('');
-  const kopf=`<div class="drache">${drache()}</div><div class="boss"><h1>${ruhe?'Schonzeit':'Der Staubdrache schnarcht'}</h1>${ruhe?'':leiste(heute,heute+o.length)}<small>${ruhe?'Der Drache macht auch Pause. Ehrenwort.':`Heute ${heute} von ${heute+o.length} geschafft. Noch schläft er.`}</small></div>`;
+  const kopf=questKopf(ruhe,heute,o.length);
   if(ruhe)return kopf+fragen+`<button class="gross" data-tab="Held">Schonzeit ansehen</button>`;
-  return kopf+fragen+(o.map(t=>`<div class="q" data-q="${t.id}">${bild(t.icon,38)}<button class="mitte" data-mehr="${t.id}" aria-label="${esc(t.name)}, mehr"><b>${esc(t.name)}</b>${tage(t.due)<0?`<small class="spaet">${wann(t)}, gibt mehr Punkte</small>`:''}<small>${esc(spruch(t))}</small></button>${t.waiting?'<small>Wartet auf Bestätigung</small>':`<button class="gold" data-do="${t.id}" aria-label="${esc(t.name)} erledigt">+${t.now}<span>Erledigt</span></button>`}</div>`).join('')||`<div class="karte" style="text-align:center"><h3>${LEER[new Date(S.today).getDate()%3]}</h3></div>`)}
+  return kopf+fragen+(o.map(t=>`<div class="q" data-q="${t.id}">${bild(t.icon,38)}<button class="mitte" data-mehr="${t.id}" aria-label="${esc(t.name)}, mehr"><b>${esc(t.name)}</b>${tage(t.due)<0?`<small class="spaet">${wann(t)}, gibt mehr Punkte</small>`:''}${questZeichen(t)}<small>${esc(spruch(t))}</small></button>${t.waiting?'<small>Wartet auf Bestätigung</small>':`<button class="gold" data-do="${t.id}" aria-label="${esc(t.name)} erledigt">+${t.mine??t.now}<span>Erledigt</span></button>`}</div>`).join('')||`<div class="karte" style="text-align:center"><h3>${LEER[new Date(S.today).getDate()%3]}</h3></div>`)}
 
 function Pool(){const b=[...new Set(S.tasks.map(t=>t.area))].sort((a,z)=>a.localeCompare(z,'de'));if(bereich&&!b.includes(bereich))bereich='';
   const l=S.tasks.filter(t=>!bereich||t.area===bereich).sort((a,z)=>a.paused-z.paused||z.open-a.open||(a.due||'9').localeCompare(z.due||'9')||a.name.localeCompare(z.name,'de'));
   return `<button class="gold gross" data-neu>Neue Aufgabe</button><p></p><div class="filter">${['',...b].map(x=>`<button data-ber="${esc(x)}" aria-pressed="${x===bereich}">${esc(x||'Alle')}</button>`).join('')}</div>${l.map(t=>`<button class="p ${t.paused?'pausiert':''}" data-mehr="${t.id}">${bild(t.icon,30)}<span><b>${esc(t.name)}</b><small>${wann(t)}. ${rhythmus(t)}</small></span><i>${t.points}</i></button>`).join('')||'<p class="leise">Der Pool ist leer. Verdächtig sauber hier.</p>'}<button class="link" data-paket>Aufgaben aus dem Startpaket holen</button>`}
 
 function Held(){const h=ich();
-  return `<div class="held"><div class="bild">${bild(h.icon,74)}</div><h1>${esc(h.name)}</h1><p>${esc(h.title)}, Stufe ${h.level}</p>${leiste(h.inside,h.need)}<small>Noch ${h.need-h.inside} Punkte bis Stufe ${h.level+1}</small><div class="zahlen"><div><b>${h.gold}</b><small>Gold</small></div><div><b>${h.streak}</b><small>${h.streak===1?'Tag':'Tage'} in Folge</small></div><div><b>${h.done}</b><small>Quests</small></div></div></div><p class="leise">Der Laden öffnet bald. Sparen lohnt sich schon jetzt.</p>
+  return `<div class="held"><div class="bild">${bild(h.icon,74)}</div><h1>${esc(h.name)}</h1><p>${esc(h.title)}, Stufe ${h.level}</p>${leiste(h.inside,h.need)}<small>Noch ${h.need-h.inside} Punkte bis Stufe ${h.level+1}</small><div class="zahlen"><div><b>${h.gold}</b><small>Gold</small></div><div><b>${h.streak}</b><small>${h.streak===1?'Tag':'Tage'} in Folge</small></div><div><b>${h.done}</b><small>Quests</small></div></div></div>${heldWelt(h)}
   <h2>Schonzeit</h2><p class="leise">Für Krankheit und Urlaub. Deine Serie bleibt stehen, und danach wartet kein Berg.</p><div class="reihe"><button data-ruhe class="${h.rest?'gold':''}">${h.rest?'Meine beenden':'Nur für mich'}</button><button data-wir class="${S.team_rest?'gold':''}">${S.team_rest?'Für alle beenden':'Für uns alle'}</button></div>
-  <h2>Einstellungen</h2><div class="reihe"><button data-ich>Name und Helm ändern</button><button data-neuanfang>Neu anfangen</button><button data-ab>Abmelden</button></div>${zurueckholen()}<p class="leise" style="margin-top:18px">Heldenhaus ${esc(N.version())}<br>Nils Oldenburg · Nordlogic<br>Symbole: game-icons.net, CC BY 3.0. Schriften: Cinzel und Spectral, OFL.</p>`}
+  <h2>Einstellungen</h2><div class="reihe"><button data-ich>Name und Helm ändern</button><button data-neuanfang>Neu anfangen</button><button data-ab>Abmelden</button></div>${zurueckholen()}<p class="leise" style="margin-top:18px">Heldenhaus ${esc(N.version())}<br>Nils Oldenburg · Nordlogic<br>Symbole: game-icons.net, CC BY 3.0. Schriften: Cinzel und Spectral, OFL. Code: MIT-Lizenz.</p>`}
 
 const zurueckholen=()=>S.reset?`<div class="karte" style="margin-top:14px"><h3>${esc(S.reset.by)} hat neu angefangen</h3><p class="leise">Der alte Stand liegt noch eine Woche bereit. Holst du ihn zurück, geht verloren, was seitdem dazukam.</p><button data-altstand>Alten Stand zurückholen</button></div>`:'';
 function Chronik(){let tag='';const satz=['stellte sich der Aufgabe','rang nieder:','bezwang im Alleingang','erledigte ohne Murren (fast)','trat an gegen'];
-  return `<h1>Chronik</h1><p class="leise">Nichts davon ist übertrieben. Kaum etwas.</p>`+([...S.log].reverse().map(e=>{const d=e.ts.slice(0,10),n=tage(d),kopf=d===tag?'':`<h2>${n===0?'Heute':n===-1?'Gestern':new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>`;tag=d;
+  return `<h1>Chronik</h1><p class="leise">Nichts davon ist übertrieben. Kaum etwas.</p>`+sage()+([...S.log].reverse().map(e=>{const d=e.ts.slice(0,10),n=tage(d),kopf=d===tag?'':`<h2>${n===0?'Heute':n===-1?'Gestern':new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>`;tag=d;
+    if(e.kind)return `${kopf}<div class="log ereignis">${bild({boss:'crossed-swords',sieg:'trophy-cup',laden:'shopping-bag',mission:'hourglass',karte:'card-pick'}[e.kind]||'tied-scroll',24)}<span>${esc(e.said)}</span></div>`;
     const w=e.who.map(x=>held(x)?.name).filter(Boolean),i=parseInt(e.id.slice(0,4),16)%satz.length;
-    return `${kopf}<div class="log"><b>${esc(w.join(' und ')||'Ein Unbekannter')}</b> ${w.length>1?'besiegten gemeinsam':satz[i]} „${esc(e.name)}“${w.length>1?`, je +${e.points}`:`, +${e.points}`}. <span class="leise">${esc(e.said)}</span>${e.undo?` <button class="link" data-undo="${e.id}">Zurücknehmen</button>`:''}</div>`}).join('')||'<p>Noch ist diese Seite leer. Wie der Wäschekorb, nur andersherum.</p>')}
+    return `${kopf}<div class="log"><b>${esc(w.join(' und ')||'Ein Unbekannter')}</b> ${w.length>1?'besiegten gemeinsam':satz[i]} „${esc(e.name)}“${w.length>1?`, je +${e.points}`:`, +${e.points}`}. <span class="leise">${esc(e.said)}</span>${Object.entries(e.cards||{}).map(([r,c])=>` <em>${esc(held(r)?.name)} fand „${esc(karte(c)?.name)}“.</em>`).join('')}${e.undo?` <button class="link" data-undo="${e.id}">Zurücknehmen</button>`:''}</div>`}).join('')||'<p>Noch ist diese Seite leer. Wie der Wäschekorb, nur andersherum.</p>')}
 
 /* ---------- Blätter ---------- */
 function blatt(h){$('#blatt').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('#blatt').hidden=false}
-const zu=()=>{$('#blatt').hidden=true;$('#blatt').innerHTML='';auswahl=null};
+const zu=()=>{$('#blatt').hidden=true;$('#blatt').innerHTML='';auswahl=null;if(schreibt){schreibt=null;N.schreibStopp?.()}if(feier.length)blatt(feier.shift())};
+const feiere=h=>{if($('#blatt').hidden)blatt(h);else feier.push(h)};
 function mehr(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;const andere=S.heroes.filter(h=>h.ref!==S.me);
-  blatt(`<h1>${esc(t.name)}</h1><p class="leise">${wann(t)}. ${rhythmus(t)}. ${t.open?t.now:t.points} Punkte.</p><div style="display:grid;gap:10px">${t.open&&!t.waiting&&!ich().rest?andere.map(h=>`<button class="gold" data-zus="${t.id}" data-mit="${h.ref}">Zusammen mit ${esc(h.name)} gemacht</button>`).join(''):''}${t.open?'':`<button class="gold" data-hol="${t.id}">Jetzt hervorholen</button>`}<button data-edit="${t.id}">Bearbeiten</button><button data-pause="${t.id}" data-an="${t.paused?'':1}">${t.paused?'Pause beenden':'Pausieren'}</button><button class="link" data-zu>Schließen</button></div>`)}
+  blatt(`<h1>${esc(t.name)}</h1><p class="leise">${wann(t)}. ${rhythmus(t)}. ${t.open?t.now:t.points} Punkte.</p><div style="display:grid;gap:10px">${t.open&&!t.waiting&&!ich().rest?andere.map(h=>`<button class="gold" data-zus="${t.id}" data-mit="${h.ref}">Zusammen mit ${esc(h.name)} gemacht</button>`).join(''):''}${t.open?'':`<button class="gold" data-hol="${t.id}">Jetzt hervorholen</button>`}${mehrWelt(t)}<button data-edit="${t.id}">Bearbeiten</button><button data-pause="${t.id}" data-an="${t.paused?'':1}">${t.paused?'Pause beenden':'Pausieren'}</button><button class="link" data-zu>Schließen</button></div>`)}
 const ALLE=Object.keys(SYMBOLE).filter(n=>!['plain-circle','cancel','check-mark','backward-time','crown','padlock',...HELDEN.slice(0,5)].includes(n));
 function bearbeite(id){const t=id?S.tasks.find(x=>x.id===id):{name:'',area:bereich||'Wohnen',icon:'broom',points:20,mode:'nach',every:7,weekday:null,jokes:[],cheer:''};auswahl=t.icon;
   const M={fest:'Fester Rhythmus',nach:'Ab Erledigung',zufall:'Zufällig',bedarf:'Bei Bedarf, von Hand',haus:'Meldet das Haus',einmalig:'Einmalig'};
@@ -119,6 +127,7 @@ async function paket(erster){try{starter=await frage({type:'heldenhaus/starter'}
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('#blatt'))return zu();if(!b)return;const D=b.dataset,has=k=>k in D;
   if(has('fertig')){startet=false}
+  if(await weltKlick(b,D,has))return;
   if(has('zu')){zu();return zeichne()}
   if(has('tab')){tab=D.tab;zeichne();$('#sicht').scrollTop=0}
   else if(has('ber')){bereich=D.ber;zeichne()}
@@ -144,6 +153,7 @@ document.addEventListener('change',e=>{if(e.target.id==='tmod')modus()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,k=e.target.querySelector('button.gross');
   if(f==='fadr'){let a=$('#adr').value.trim();if(a&&!/^https?:/i.test(a))a='https://'+a;try{const u=new URL(a);if(u.protocol!=='https:')throw 0;$('#afehler').textContent='';N.anmelden(u.origin)}catch{$('#afehler').textContent='Das sieht nicht nach einer sicheren Adresse aus. Sie muss mit https:// beginnen.'}return}
   k.disabled=true;try{
+    if(await weltFormular(f,e.target))return;
     if(f==='fheld'){startet=!S.tasks.length;await tu('join',{name:$('#hname').value,icon:auswahl||HELDEN[0]});auswahl=null;if(startet)await paket(true);else zeichne()}
     else if(f==='fpaket'){const ids=[...e.target.querySelectorAll('input:checked')].map(x=>x.value);const r=await tu('starter',{ids});startet=false;zu();tab='Quests';zeichne();$('#sicht').scrollTop=0;melde(`${r.added} Aufgaben übernommen. Möge der Lappen mit euch sein.`)}
     else if(f==='fich'){await tu('hero',{name:$('#hname').value,icon:auswahl});zu()}
@@ -155,3 +165,4 @@ window.zurueck=()=>{if(!$('#blatt').hidden){zu();return true}if(S?.me&&tab!=='Qu
 window.angemeldet=()=>{$('#sicht').innerHTML='';zeichne();verbinde()};
 window.aufgewacht=()=>{if(!ws||ws.readyState>1){versuch=0;verbinde()}};
 zeichne();verbinde();
+{const t=N.wartend?.();if(t)aufkleber(t)}

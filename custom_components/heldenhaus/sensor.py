@@ -21,7 +21,7 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     hub: Hub = hass.data[DOMAIN]
-    async_add_entities([OpenQuests(hub, entry)])
+    async_add_entities([OpenQuests(hub, entry), BossSensor(hub, entry)])
     known: set[str] = set()
 
     @callback
@@ -59,7 +59,7 @@ class OpenQuests(HeldenhausSensor):
     _attr_name = "Offene Quests"
     _attr_icon = "mdi:script-text-outline"
     _attr_state_class = SensorStateClass.MEASUREMENT
-    _unrecorded_attributes = frozenset({"quests", "zuletzt"})
+    _unrecorded_attributes = frozenset({"quests", "zuletzt", "alle_aufgaben"})
 
     def __init__(self, hub: Hub, entry: ConfigEntry) -> None:
         super().__init__(hub, entry, "offen")
@@ -90,9 +90,46 @@ class OpenQuests(HeldenhausSensor):
                     "punkte": e["points"],
                     "wann": e["ts"],
                 }
-                for e in reversed(state["log"][-5:])
+                for e in reversed([e for e in state["log"][-60:] if e["who"]][-5:])
             ],
+            "alle_aufgaben": sorted(t["name"] for t in state["tasks"].values() if not t["archived"]),
             "schonzeit": bool(state["team_rest"]),
+        }
+
+
+class BossSensor(HeldenhausSensor):
+    """Der Boss, gegen den gerade gekämpft wird, und das letzte Kapitel."""
+
+    _attr_name = "Boss"
+    _attr_icon = "mdi:skull-crossbones-outline"
+    _unrecorded_attributes = frozenset({"spruch", "kapitel_text"})
+
+    def __init__(self, hub: Hub, entry: ConfigEntry) -> None:
+        super().__init__(hub, entry, "boss")
+
+    def _item(self) -> dict[str, Any] | None:
+        boss = self.hub.game.state["boss"]
+        return next((b for b in self.hub.game.lex["bosse"] if boss and b["id"] == boss["id"]), None)
+
+    @property
+    def native_value(self) -> str:
+        item = self._item()
+        return item["name"] if item else "Keiner"
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        game, item = self.hub.game, self._item()
+        boss, chapters = game.state["boss"], game.state["chapters"]
+        season = game.season(dt_util.now().date())
+        return {
+            "lebenspunkte": boss["hp"] if boss else None,
+            "lebenspunkte_voll": boss["max"] if boss else None,
+            "offene_teile": game._boss_steps() if boss else None,
+            "spruch": item["worte"][game._boss_stage(boss)] if item else None,
+            "besiegt": sum(d["n"] for d in game.state["boss_done"].values()),
+            "jahreszeit": season["name"] if season else None,
+            "kapitel": chapters[-1]["title"] if chapters else None,
+            "kapitel_text": " ".join(chapters[-1]["text"]) if chapters else None,
         }
 
 
@@ -140,7 +177,9 @@ class HeroLevel(HeldenhausSensor):
         level, inside, need = level_info(hero["xp"])
         return {
             "held": hero["name"],
-            "titel": title_for(level),
+            "titel": hero["title"] or title_for(level),
+            "klasse": next((c["name"] for c in self.hub.game.lex["klassen"] if c["id"] == hero["cls"]), None),
+            "karten": sum(n > 0 for n in hero["cards"].values()),
             "punkte": inside,
             "punkte_bis_aufstieg": need,
             "gold": hero["gold"],

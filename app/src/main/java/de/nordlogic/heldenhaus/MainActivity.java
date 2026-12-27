@@ -31,12 +31,16 @@ public final class MainActivity extends Activity {
     private final ExecutorService arbeit = Executors.newSingleThreadExecutor();
     private Konto konto;
     private WebView web;
+    private Aufkleber aufkleber;
+    private String gescannt;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         konto = new Konto(this);
+        aufkleber = new Aufkleber(this, this::js);
+        gescannt = b == null ? Aufkleber.aus(getIntent()) : null;
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.tief));
         WebSettings s = web.getSettings();
@@ -108,7 +112,15 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String zahl = Aufkleber.aus(i);
+        if (zahl != null) js("window.aufkleber('" + zahl + "')");
+    }
+
+    @Override
     protected void onPause() {
+        aufkleber.stopp();
         web.onPause();
         super.onPause();
     }
@@ -166,6 +178,29 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void brumm() {
             runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS));
+        }
+
+        @JavascriptInterface
+        public String nfc() {
+            return aufkleber.zustand();
+        }
+
+        @JavascriptInterface
+        public void schreibe(String zahl) {
+            runOnUiThread(() -> aufkleber.schreibe(zahl));
+        }
+
+        @JavascriptInterface
+        public void schreibStopp() {
+            runOnUiThread(() -> aufkleber.stopp());
+        }
+
+        /** Der Aufkleber, mit dem die App gerade gestartet wurde. Nur einmal abholbar. */
+        @JavascriptInterface
+        public synchronized String wartend() {
+            String z = gescannt;
+            gescannt = null;
+            return z == null ? "" : z;
         }
 
         @JavascriptInterface

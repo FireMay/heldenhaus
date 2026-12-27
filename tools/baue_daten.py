@@ -15,8 +15,11 @@ extra = """spiked-dragon-head black-knight-helm elf-helmet visored-helm viking-h
 tied-scroll open-book cog crown two-coins sleepy night-sleep crossed-swords checked-shield padlock plain-circle
 broom scroll-quill hammer-nails key screwdriver paint-brush dog-bowl cat baby-bottle toolbox gardening-shears light-bulb smartphone
 sparkles laurels flame stopwatch person-in-bed backward-time cancel check-mark house""".split()
+sys.path.insert(0, str(root / "tools"))
+import lexikon
+extra += ["life-buoy", "price-tag", "radar-sweep", "ring", *lexikon.main()]
 missing = [n for n in {*(i["icon"] for i in items), *extra} if n not in icons]
-print("fehlt:", missing)
+assert not missing, missing
 (root / "custom_components/heldenhaus/startpaket.json").write_text(json.dumps(items, ensure_ascii=False, indent=1))
 app = root / "app/src/main/assets"
 app.mkdir(parents=True, exist_ok=True)

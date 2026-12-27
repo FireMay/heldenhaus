@@ -3,25 +3,25 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date, datetime, timedelta
 import json
 import logging
 from pathlib import Path
 from typing import Any
 
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.helpers.event import async_track_time_change
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import STORAGE_KEY, STORAGE_VERSION
 from .engine import Game
 
-
 _LOGGER = logging.getLogger(__name__)
 
 
-def _starter() -> list[dict[str, Any]]:
-    return json.loads(Path(__file__).with_name("startpaket.json").read_text(encoding="utf-8"))
+def _read(name: str) -> Any:
+    return json.loads(Path(__file__).with_name(name).read_text(encoding="utf-8"))
 
 
 class Hub:
@@ -33,18 +33,28 @@ class Hub:
             hass, STORAGE_VERSION, STORAGE_KEY, private=True, atomic_writes=True
         )
         self.game: Game
+        self._day: date | None = None
         self.listeners: set[Callable[[], None]] = set()
 
     async def async_load(self) -> None:
-        starter = await self.hass.async_add_executor_job(_starter)
-        self.game = Game(await self.store.async_load(), starter)
+        starter = await self.hass.async_add_executor_job(_read, "startpaket.json")
+        lex = await self.hass.async_add_executor_job(_read, "lexikon.json")
+        self.game = Game(await self.store.async_load(), starter, lex)
 
     @callback
     def async_start(self) -> CALLBACK_TYPE:
-        """Kurz nach Mitternacht werden neue Quests fällig."""
-        return async_track_time_change(
-            self.hass, lambda _now: self.hass.loop.call_soon_threadsafe(self.async_notify), hour=0, minute=0, second=3
-        )
+        """Nach Mitternacht neue Quests zeigen, abgelaufene Missionen beenden."""
+        self._day = dt_util.now().date()
+        return async_track_time_interval(self.hass, self._async_tick, timedelta(seconds=15), cancel_on_shutdown=True)
+
+    async def _async_tick(self, _now: datetime) -> None:
+        now = dt_util.now()
+        changed = self.game.tick(now)
+        if changed or now.date() != self._day:
+            self._day = now.date()
+            self.async_notify()
+        if changed:
+            await self.async_save_now()
 
     @callback
     def async_listen(self, listener: Callable[[], None]) -> CALLBACK_TYPE:

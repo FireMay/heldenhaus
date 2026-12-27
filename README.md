@@ -10,28 +10,51 @@ Gespielt wird in einer Android-App, jeder auf seinem eigenen Handy. Euer Home As
 
 ## So sieht es aus
 
-| Quests | Zusammen gemacht | Pool |
+| Quests | Boss | Beute |
 |:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/quests.jpg" width="250" alt="Liste der offenen Quests mit Punkten und Sprüchen"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/zusammen.jpg" width="250" alt="Berta bestätigt, dass sie mit Anton gesaugt hat"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/pool.jpg" width="250" alt="Alle Aufgaben mit ihrem Rhythmus"> |
-| **Neue Aufgabe** | **Held** | **Chronik** |
-| <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/aufgabe.jpg" width="250" alt="Eine eigene Aufgabe anlegen"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/held.jpg" width="250" alt="Held mit Stufe, Gold und Serie"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/chronik.jpg" width="250" alt="Nacherzählung der erledigten Aufgaben"> |
+| <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/quests.jpg" width="250" alt="Offene Quests mit Punkten und Sprüchen, oben der Boss"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/boss.jpg" width="250" alt="Der Staubdrache mit Lebenspunkten und offenen Teilen"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/beute.jpg" width="250" alt="Eine gefundene Beutekarte"> |
+| **Laden** | **Held** | **Chronik** |
+| <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/laden.jpg" width="250" alt="Belohnungen gegen Gold"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/held.jpg" width="250" alt="Held mit Stufe, Klasse und Kraft"> | <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/chronik.jpg" width="250" alt="Ein Kapitel der Heldensage"> |
 
-## Was schon geht
+<details><summary>Das Sammelalbum</summary>
 
-- **Quests:** erledigen, Punkte und Gold sammeln, aufsteigen. Wer eine lange liegen gebliebene Aufgabe erledigt, bekommt mehr Punkte.
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/album.jpg" width="250" alt="Album mit legendären und seltenen Karten">
+
+</details>
+
+## Was drinsteckt
+
+**Aufgaben**
+
 - **Startpaket:** 40 fertige Aufgaben mit Sprüchen. Was es bei euch nicht gibt, tippt ihr weg.
 - **Pool:** Erledigte Aufgaben kommen von selbst wieder, im festen Rhythmus, ab dem letzten Erledigen, zufällig oder nur bei Bedarf. Eigene Aufgaben könnt ihr mit eigenen Sprüchen anlegen.
-- **Teamarbeit:** „Zusammen gemacht“ teilt die Punkte, sobald der andere zustimmt.
-- **Schonzeit:** Pause bei Krankheit oder Urlaub, für einen oder für alle. Die Serie bleibt stehen, und danach wartet kein Berg.
-- **Chronik:** Was ihr geschafft habt, leicht übertrieben nacherzählt. Vertippt? Eine halbe Stunde lang lässt es sich zurücknehmen.
+- **Quests vom Haus:** Automationen holen Aufgaben hervor, wenn zum Beispiel der Trockner fertig ist.
+- **NFC-Aufkleber, freiwillig:** Aufkleber an den Mülleimer kleben, entsperrtes Handy dranhalten, Quest erledigt.
 - **Ohne Netz:** Abhaken geht auch im Keller. Die App trägt es nach, sobald sie wieder Verbindung hat.
+
+**Helden**
+
+- **Fünf Klassen** mit Fachgebiet und eigener Kraft, ab Stufe 10 zehn Meisterklassen.
+- **Beute:** 60 Karten zum Sammeln, Anlegen, Ausspielen und Tauschen. Einige gibt es nur in ihrer Jahreszeit.
+- **Laden:** Gold gegen Ausschlafen, Filmwahl oder einen herrlich nutzlosen Titel. Was andere betrifft, müssen alle freigeben.
+- **Begleiter und 20 Abzeichen.**
+
+**Team**
+
+- **Zehn Bosse** mit eigener Geschichte. Jeder steht für eine große Aufgabe in fünf Teilen, zwei kommen nur im Frühling und im Sommer, zwei nur im Herbst und zu Weihnachten.
+- **Missionen:** Doppelschlag, 20 Minuten Blitzaktion und der Raubzug über die ganze Woche.
+- **Zusammen gemacht** teilt die Punkte, sobald der andere zustimmt.
+- **Kopfgeld und Rettung:** Gold auf ungeliebte Aufgaben setzen oder um Hilfe rufen.
+- **Heldensage:** Jeden Montag schreibt sich ein neues Kapitel aus dem, was ihr wirklich geschafft habt.
+
+**Fair bleibt es auch**
+
+- **Keine Strafen, keine Rangliste.** Eine faule Woche kostet nichts.
+- **Schonzeit** bei Krankheit oder Urlaub. Die Serie bleibt stehen, und danach wartet kein Berg.
+- **Vertippt?** Eine halbe Stunde lang lässt sich eine Quest meist zurücknehmen.
 - **Neu anfangen:** Punkte oder alles zurücksetzen. Den alten Stand könnt ihr eine Woche lang zurückholen.
 
-Bis zu sechs Helden können mitspielen.
-
-## Was noch kommt
-
-Heldenhaus ist noch jung. Geplant sind Heldenklassen, ein Laden für das Gold, Beutekarten zum Sammeln, Bosse mit eigener Geschichte, Missionen fürs Team, Jahreszeiten und NFC-Aufkleber zum Abhaken.
+Bis zu sechs Helden können mitspielen, allein geht es auch.
 
 ## Das braucht ihr
 
@@ -74,7 +97,7 @@ Die Karte ist freiwillig und nur zum Anschauen.
 type: custom:zuhause-heldenhaus
 ```
 
-Für eigene Karten gibt es `sensor.heldenhaus_offene_quests` und für jeden Helden einen Sensor mit Stufe, Punkten, Gold und Serie.
+Für eigene Karten gibt es `sensor.heldenhaus_offene_quests`, `sensor.heldenhaus_boss` und für jeden Helden einen Sensor mit Stufe, Klasse, Punkten, Gold und Serie. Alle Aufgabennamen stehen als Attribut am ersten Sensor.
 
 ## Das Haus vergibt Quests
 

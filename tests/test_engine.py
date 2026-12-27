@@ -1,9 +1,11 @@
 from datetime import datetime, timedelta
 import json, pathlib, itertools
 import pytest
-from custom_components.heldenhaus.engine import Game, GameError, level_info
+from custom_components.heldenhaus.engine import Game, level_info
+from custom_components.heldenhaus.fehler import GameError
 
 START = json.loads((pathlib.Path(__file__).parents[1] / "custom_components/heldenhaus/startpaket.json").read_text())
+LEX = json.loads((pathlib.Path(__file__).parents[1] / "custom_components/heldenhaus/lexikon.json").read_text())
 N = datetime.fromisoformat("2026-12-28T10:00:00+01:00")  # Montag
 c = itertools.count()
 
@@ -11,7 +13,7 @@ def do(g, uid, op, now=N, **k):
     return g.apply(uid, {"op": op, "op_id": f"x{next(c)}", **k}, now)
 
 def game():
-    g = Game(None, START)
+    g = Game(None, START, LEX)
     do(g, "n", "join", name="Anton", icon="a"); do(g, "m", "join", name="Berta", icon="b")
     return g
 

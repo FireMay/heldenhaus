@@ -1,0 +1,1676 @@
+{
+ "version": 1,
+ "klassen": [
+  {
+   "id": "krieger",
+   "name": "Krieger",
+   "icon": "crossed-swords",
+   "gebiet": "Müll, Keller, Garage, Draußen",
+   "woerter": [
+    "müll",
+    "tonne",
+    "keller",
+    "garage",
+    "draußen",
+    "holz",
+    "asche",
+    "altglas",
+    "getränke",
+    "schwer",
+    "schrott"
+   ],
+   "kraft": "Wuchtschlag",
+   "wirkung": "Dein nächster Treffer gegen den Boss zählt doppelt.",
+   "text": "Trägt alles in einem Rutsch rein. Auch wenn die Tüten reißen."
+  },
+  {
+   "id": "magier",
+   "name": "Magier",
+   "icon": "wizard-staff",
+   "gebiet": "Wäsche, Technik, Papierkram",
+   "woerter": [
+    "wäsche",
+    "technik",
+    "filter",
+    "batterie",
+    "papier",
+    "post",
+    "trommel",
+    "trockner",
+    "computer",
+    "steuer"
+   ],
+   "kraft": "Zeitzauber",
+   "wirkung": "Verschiebt eine offene Quest auf morgen, ganz ohne schlechtes Gewissen.",
+   "text": "Weiß, was die Symbole im Pulli bedeuten. Sagt es aber keinem."
+  },
+  {
+   "id": "waldlaeufer",
+   "name": "Waldläufer",
+   "icon": "bow-arrow",
+   "gebiet": "Pflanzen, Garten, Einkauf, Auto",
+   "woerter": [
+    "pflanze",
+    "garten",
+    "einkauf",
+    "rasen",
+    "laub",
+    "auto",
+    "gieß",
+    "blume",
+    "hecke",
+    "haustier"
+   ],
+   "kraft": "Spürnase",
+   "wirkung": "Deine nächste Quest bringt sicher eine Beutekarte.",
+   "text": "Findet im Supermarkt alles. Außer den Ausgang ohne Schokolade."
+  },
+  {
+   "id": "alchemist",
+   "name": "Alchemist",
+   "icon": "potion-ball",
+   "gebiet": "Bad, Küche putzen, Böden",
+   "woerter": [
+    "bad",
+    "putzen",
+    "wischen",
+    "reinigen",
+    "dusche",
+    "toilette",
+    "herd",
+    "backofen",
+    "kühlschrank",
+    "spül",
+    "fenster"
+   ],
+   "kraft": "Goldtrank",
+   "wirkung": "Bis Mitternacht bringt dir jede Quest doppeltes Gold.",
+   "text": "Mischt Essig und Zitrone und nennt es Magie."
+  },
+  {
+   "id": "barde",
+   "name": "Barde",
+   "icon": "lyre",
+   "gebiet": "Aufräumen, Kochen, Kinderzimmer",
+   "woerter": [
+    "wohnen",
+    "aufräum",
+    "kochen",
+    "spielzeug",
+    "kinder",
+    "betten",
+    "sortier",
+    "staub",
+    "vorlesen"
+   ],
+   "kraft": "Anfeuern",
+   "wirkung": "Bis Mitternacht bekommen alle Helden 25 % mehr Punkte.",
+   "text": "Räumt nicht schneller auf, aber mit deutlich mehr Gesang."
+  }
+ ],
+ "meister": [
+  {
+   "klasse": "krieger",
+   "id": "tonnenmarschall",
+   "name": "Tonnenmarschall",
+   "icon": "trophy",
+   "art": "bonus",
+   "wirkung": "Dein Fachgebiet bringt 40 statt 25 % mehr.",
+   "text": "Die Tonnen stehen stramm, wenn er vorbeigeht."
+  },
+  {
+   "klasse": "krieger",
+   "id": "kellerfuerst",
+   "name": "Kellerfürst",
+   "icon": "warhammer",
+   "art": "schaden",
+   "wirkung": "Deine Bosstreffer machen immer 50 % mehr Schaden.",
+   "text": "Kennt jede Spinne beim Vornamen."
+  },
+  {
+   "klasse": "magier",
+   "id": "sockenseher",
+   "name": "Sockenseher",
+   "icon": "crystal-ball",
+   "art": "bonus",
+   "wirkung": "Dein Fachgebiet bringt 40 statt 25 % mehr.",
+   "text": "Sieht in der Kugel, wo die zweite Socke ist. Es ist kompliziert."
+  },
+  {
+   "klasse": "magier",
+   "id": "zeitweber",
+   "name": "Zeitweber",
+   "icon": "time-trap",
+   "art": "kraft",
+   "wirkung": "Du darfst jede Kraft zweimal pro Woche einsetzen.",
+   "text": "War gestern schon fertig. Behauptet er."
+  },
+  {
+   "klasse": "waldlaeufer",
+   "id": "gartengeist",
+   "name": "Gartengeist",
+   "icon": "vine-flower",
+   "art": "bonus",
+   "wirkung": "Dein Fachgebiet bringt 40 statt 25 % mehr.",
+   "text": "Der Rasen wächst aus Respekt gerade."
+  },
+  {
+   "klasse": "waldlaeufer",
+   "id": "schatzsucher",
+   "name": "Schatzsucher",
+   "icon": "open-treasure-chest",
+   "art": "beute",
+   "wirkung": "Du findest deutlich öfter Beute.",
+   "text": "Findet sogar in der Krimskramsschublade etwas Brauchbares."
+  },
+  {
+   "klasse": "alchemist",
+   "id": "seifensieder",
+   "name": "Großer Seifensieder",
+   "icon": "soap-experiment",
+   "art": "bonus",
+   "wirkung": "Dein Fachgebiet bringt 40 statt 25 % mehr.",
+   "text": "Kalk flieht, wenn er nur die Flasche schüttelt."
+  },
+  {
+   "klasse": "alchemist",
+   "id": "goldmacher",
+   "name": "Goldmacher",
+   "icon": "gem-pendant",
+   "art": "gold",
+   "wirkung": "Jede Quest bringt 3 Gold extra.",
+   "text": "Macht aus Pfandflaschen ein Vermögen. Fast."
+  },
+  {
+   "klasse": "barde",
+   "id": "hofbarde",
+   "name": "Hofbarde",
+   "icon": "musical-notes",
+   "art": "bonus",
+   "wirkung": "Dein Fachgebiet bringt 40 statt 25 % mehr.",
+   "text": "Reimt Staubsaugen auf nichts. Singt trotzdem."
+  },
+  {
+   "klasse": "barde",
+   "id": "taktgeber",
+   "name": "Taktgeber",
+   "icon": "megaphone",
+   "art": "kraft",
+   "wirkung": "Du darfst jede Kraft zweimal pro Woche einsetzen.",
+   "text": "Klatscht auf eins und drei. Und die anderen putzen."
+  }
+ ],
+ "karten": [
+  {
+   "id": "socken",
+   "name": "Socken des Verschollenen",
+   "icon": "socks",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Wäsche",
+   "wert": 2,
+   "text": "Eine links, eine unbekannt verzogen.",
+   "saison": null
+  },
+  {
+   "id": "klammer",
+   "name": "Klammer der Standhaften",
+   "icon": "clothespin",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wäsche",
+   "wert": 5,
+   "text": "Hält seit 1987. Der Rest der Leine nicht.",
+   "saison": null
+  },
+  {
+   "id": "buegel",
+   "name": "Bügel der Unordnung",
+   "icon": "hanger",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Wäsche",
+   "wert": 2,
+   "text": "Hängt sich immer mit allen anderen ein.",
+   "saison": null
+  },
+  {
+   "id": "knopf",
+   "name": "Nadel im Heuhaufen",
+   "icon": "sewing-needle",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wäsche",
+   "wert": 5,
+   "text": "Gefunden. Mit dem Fuß.",
+   "saison": null
+  },
+  {
+   "id": "shirt",
+   "name": "Hemd ohne Eigenschaften",
+   "icon": "t-shirt",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Wäsche",
+   "wert": 2,
+   "text": "Knitterfrei, sagt das Etikett. Das Etikett lügt.",
+   "saison": null
+  },
+  {
+   "id": "seife",
+   "name": "Letztes Stück Seife",
+   "icon": "soap",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Bad",
+   "wert": 2,
+   "text": "Zu klein zum Benutzen, zu groß zum Wegwerfen.",
+   "saison": null
+  },
+  {
+   "id": "ente",
+   "name": "Ente der Tiefe",
+   "icon": "plastic-duck",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Bad",
+   "wert": 5,
+   "text": "Sie hat Dinge gesehen. In der Badewanne.",
+   "saison": null
+  },
+  {
+   "id": "puempel",
+   "name": "Pümpel der Gerechtigkeit",
+   "icon": "plunger",
+   "rang": "gewöhnlich",
+   "art": "boss",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Für Fälle, über die man nicht spricht.",
+   "saison": null
+  },
+  {
+   "id": "handtuch",
+   "name": "Handtuch des Reisenden",
+   "icon": "towel",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Bad",
+   "wert": 2,
+   "text": "Wer weiß, wo sein Handtuch ist, hat schon halb gewonnen.",
+   "saison": null
+  },
+  {
+   "id": "zahnbuerste",
+   "name": "Zahnbürste für Fugen",
+   "icon": "toothbrush",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Bad",
+   "wert": 5,
+   "text": "Früher war sie mal für etwas anderes.",
+   "saison": null
+  },
+  {
+   "id": "loeffel",
+   "name": "Der eine gute Löffel",
+   "icon": "spoon",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Küche",
+   "wert": 2,
+   "text": "Es gibt zwölf. Alle wollen diesen.",
+   "saison": null
+  },
+  {
+   "id": "tasse",
+   "name": "Tasse mit Sprung",
+   "icon": "coffee-mug",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Küche",
+   "wert": 5,
+   "text": "Wird nie weggeworfen. Hat Gefühle.",
+   "saison": null
+  },
+  {
+   "id": "schneebesen",
+   "name": "Schneebesen des Chaos",
+   "icon": "whisk",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Küche",
+   "wert": 2,
+   "text": "Blockiert zuverlässig jede Schublade.",
+   "saison": null
+  },
+  {
+   "id": "kaese",
+   "name": "Käse der Vorzeit",
+   "icon": "cheese-wedge",
+   "rang": "gewöhnlich",
+   "art": "boss",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Als Waffe zugelassen in drei Ländern.",
+   "saison": null
+  },
+  {
+   "id": "brot",
+   "name": "Brot von gestern",
+   "icon": "sliced-bread",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Küche",
+   "wert": 5,
+   "text": "Hart, aber herzlich.",
+   "saison": null
+  },
+  {
+   "id": "salz",
+   "name": "Prise Selbstvertrauen",
+   "icon": "salt-shaker",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Küche",
+   "wert": 2,
+   "text": "Da fehlt noch was. Da fehlt immer noch was.",
+   "saison": null
+  },
+  {
+   "id": "kissen",
+   "name": "Kissen der Entschlossenheit",
+   "icon": "pillow",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wohnen",
+   "wert": 5,
+   "text": "Kurz hinsetzen. Nur kurz.",
+   "saison": null
+  },
+  {
+   "id": "decke",
+   "name": "Decke der Unsichtbarkeit",
+   "icon": "blanket",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Wohnen",
+   "wert": 2,
+   "text": "Wer drunterliegt, wird nicht gefragt.",
+   "saison": null
+  },
+  {
+   "id": "kerze",
+   "name": "Kerze der guten Absicht",
+   "icon": "candle-light",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wohnen",
+   "wert": 5,
+   "text": "Riecht nach Vanille und nach Ausreden.",
+   "saison": null
+  },
+  {
+   "id": "fernbedienung",
+   "name": "Hut der Zerstreuung",
+   "icon": "party-hat",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Wohnen",
+   "wert": 2,
+   "text": "Wo war ich? Ach ja.",
+   "saison": null
+  },
+  {
+   "id": "feder",
+   "name": "Feder des Staubwedels",
+   "icon": "feather",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wohnen",
+   "wert": 5,
+   "text": "Verteilt Staub gerecht im ganzen Raum.",
+   "saison": null
+  },
+  {
+   "id": "buch",
+   "name": "Buch, das alle lesen wollten",
+   "icon": "book-cover",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Organisation",
+   "wert": 2,
+   "text": "Seite 12. Seit drei Jahren.",
+   "saison": null
+  },
+  {
+   "id": "kuli",
+   "name": "Kuli, der noch schreibt",
+   "icon": "scroll-quill",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Organisation",
+   "wert": 5,
+   "text": "Einer von vierzig. Hüte ihn.",
+   "saison": null
+  },
+  {
+   "id": "tuete",
+   "name": "Tüte voller Tüten",
+   "icon": "shopping-bag",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Organisation",
+   "wert": 2,
+   "text": "Niemand hat sie je geleert.",
+   "saison": null
+  },
+  {
+   "id": "rucksack",
+   "name": "Rucksack mit Krümeln",
+   "icon": "knapsack",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Organisation",
+   "wert": 5,
+   "text": "Unten drin: eine Rosine. Oder war es mal eine Traube?",
+   "saison": null
+  },
+  {
+   "id": "stiefel",
+   "name": "Stiefel der Pfützen",
+   "icon": "rubber-boot",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Draußen",
+   "wert": 2,
+   "text": "Innen genauso nass wie außen.",
+   "saison": null
+  },
+  {
+   "id": "harke",
+   "name": "Harke des Schicksals",
+   "icon": "rake",
+   "rang": "gewöhnlich",
+   "art": "boss",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Liegt immer genau da, wo du hintrittst.",
+   "saison": null
+  },
+  {
+   "id": "schubkarre",
+   "name": "Karre der Übertreibung",
+   "icon": "wheelbarrow",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Draußen",
+   "wert": 5,
+   "text": "Einmal fahren reicht. Sagte er vor der dritten Fahrt.",
+   "saison": null
+  },
+  {
+   "id": "kanne",
+   "name": "Kanne der Hoffnung",
+   "icon": "watering-can",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Technik und Pflanzen",
+   "wert": 2,
+   "text": "Die Palme erinnert sich noch an letztes Mal.",
+   "saison": null
+  },
+  {
+   "id": "schraubenzieher",
+   "name": "Der falsche Schraubendreher",
+   "icon": "screwdriver",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Technik und Pflanzen",
+   "wert": 5,
+   "text": "Passt nie. Kommt immer mit.",
+   "saison": null
+  },
+  {
+   "id": "birne",
+   "name": "Birne der Erkenntnis",
+   "icon": "light-bulb",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Technik und Pflanzen",
+   "wert": 2,
+   "text": "Falsche Fassung. Natürlich.",
+   "saison": null
+  },
+  {
+   "id": "stecker",
+   "name": "Kabel ohne Gerät",
+   "icon": "plug",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Technik und Pflanzen",
+   "wert": 5,
+   "text": "Wird aufgehoben. Man weiß ja nie.",
+   "saison": null
+  },
+  {
+   "id": "fruehlingsbiene",
+   "name": "Biene im Dienst",
+   "icon": "bee",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Technik und Pflanzen",
+   "wert": 5,
+   "text": "Sie arbeitet mehr als wir alle.",
+   "saison": "fruehling"
+  },
+  {
+   "id": "sonnenblume",
+   "name": "Blume mit Meinung",
+   "icon": "sunflower",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Draußen",
+   "wert": 2,
+   "text": "Dreht sich weg, wenn du Unkraut stehen lässt.",
+   "saison": "garten"
+  },
+  {
+   "id": "eichel",
+   "name": "Eichel des Vergessens",
+   "icon": "acorn",
+   "rang": "gewöhnlich",
+   "art": "gold",
+   "bereich": "Draußen",
+   "wert": 2,
+   "text": "Ein Eichhörnchen sucht sie noch.",
+   "saison": "laub"
+  },
+  {
+   "id": "schneeflocke",
+   "name": "Flocke der Gemütlichkeit",
+   "icon": "snowflake-1",
+   "rang": "gewöhnlich",
+   "art": "xp",
+   "bereich": "Wohnen",
+   "wert": 5,
+   "text": "Einzigartig. So wie deine Ausreden im Winter.",
+   "saison": "weihnacht"
+  },
+  {
+   "id": "handschuhe",
+   "name": "Handschuhe der Furchtlosigkeit",
+   "icon": "gauntlet",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Bad",
+   "wert": 10,
+   "text": "Damit greifst du überall rein. Überall.",
+   "saison": null
+  },
+  {
+   "id": "besen",
+   "name": "Besen mit eigenem Willen",
+   "icon": "magic-broom",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Wohnen",
+   "wert": 10,
+   "text": "Fegt nur, wenn keiner hinsieht.",
+   "saison": null
+  },
+  {
+   "id": "leine",
+   "name": "Leine der Unendlichkeit",
+   "icon": "clothesline",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Wäsche",
+   "wert": 10,
+   "text": "Egal wie lang: Ein T-Shirt passt nie drauf.",
+   "saison": null
+  },
+  {
+   "id": "topf",
+   "name": "Topf der tausend Suppen",
+   "icon": "cooking-pot",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Küche",
+   "wert": 10,
+   "text": "Der Boden ist angebrannt. Das ist das Aroma.",
+   "saison": null
+  },
+  {
+   "id": "haube",
+   "name": "Haube des Küchengenerals",
+   "icon": "chef-toque",
+   "rang": "selten",
+   "art": "gold",
+   "bereich": "Küche",
+   "wert": 4,
+   "text": "Verleiht Autorität. Aber kein Talent.",
+   "saison": null
+  },
+  {
+   "id": "ring",
+   "name": "Ring aus dem Abfluss",
+   "icon": "ring",
+   "rang": "selten",
+   "art": "gold",
+   "bereich": "Bad",
+   "wert": 4,
+   "text": "Er war die ganze Zeit da unten.",
+   "saison": null
+  },
+  {
+   "id": "hausschuhe",
+   "name": "Schlappen der Stille",
+   "icon": "slippers",
+   "rang": "selten",
+   "art": "gold",
+   "bereich": "Wohnen",
+   "wert": 4,
+   "text": "Lautlos am schlafenden Kind vorbei. Meistens.",
+   "saison": null
+  },
+  {
+   "id": "schild",
+   "name": "Schild gegen Widerrede",
+   "icon": "checked-shield",
+   "rang": "selten",
+   "art": "boss",
+   "bereich": "*",
+   "wert": 5,
+   "text": "„Gleich“ prallt daran einfach ab.",
+   "saison": null
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer der guten Idee",
+   "icon": "warhammer",
+   "rang": "selten",
+   "art": "boss",
+   "bereich": "*",
+   "wert": 5,
+   "text": "Nicht jedes Problem ist ein Nagel. Dieses schon.",
+   "saison": null
+  },
+  {
+   "id": "laterne",
+   "name": "Laterne des Kellergangs",
+   "icon": "lantern",
+   "rang": "selten",
+   "art": "beute",
+   "bereich": "*",
+   "wert": 8,
+   "text": "Leuchtet auch in die hintere Ecke. Leider.",
+   "saison": null
+  },
+  {
+   "id": "brille",
+   "name": "Brille des Durchblicks",
+   "icon": "spectacles",
+   "rang": "selten",
+   "art": "beute",
+   "bereich": "*",
+   "wert": 8,
+   "text": "Lag die ganze Zeit auf deinem Kopf.",
+   "saison": null
+  },
+  {
+   "id": "wecker",
+   "name": "Wecker ohne Gnade",
+   "icon": "alarm-clock",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Organisation",
+   "wert": 10,
+   "text": "Die Schlummertaste ist nur aufgemalt.",
+   "saison": null
+  },
+  {
+   "id": "messer",
+   "name": "Messer für alle Fälle",
+   "icon": "swiss-army-knife",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Technik und Pflanzen",
+   "wert": 10,
+   "text": "Siebzehn Werkzeuge. Du nutzt den Flaschenöffner.",
+   "saison": null
+  },
+  {
+   "id": "schluessel",
+   "name": "Schlüssel zu Irgendwas",
+   "icon": "key",
+   "rang": "selten",
+   "art": "gold",
+   "bereich": "Organisation",
+   "wert": 4,
+   "text": "Er passt. Nur wo?",
+   "saison": null
+  },
+  {
+   "id": "tulpe",
+   "name": "Krönchen aus Gänseblümchen",
+   "icon": "daisy",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Technik und Pflanzen",
+   "wert": 10,
+   "text": "Verwelkt nie, solange du gießt.",
+   "saison": "fruehling"
+  },
+  {
+   "id": "schere",
+   "name": "Schere des Heckenmeisters",
+   "icon": "gardening-shears",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Draußen",
+   "wert": 10,
+   "text": "Kurz bleibt die Hecke. Ungefähr einen Nachmittag.",
+   "saison": "garten"
+  },
+  {
+   "id": "ahorn",
+   "name": "Blatt des Herbstkönigs",
+   "icon": "maple-leaf",
+   "rang": "selten",
+   "art": "xp",
+   "bereich": "Draußen",
+   "wert": 10,
+   "text": "Eins von neun Millionen. Alle in eurer Einfahrt.",
+   "saison": "laub"
+  },
+  {
+   "id": "geschenk",
+   "name": "Geschenk ohne Zettel",
+   "icon": "present",
+   "rang": "selten",
+   "art": "gold",
+   "bereich": "Wohnen",
+   "wert": 4,
+   "text": "Von wem? Für wen? Schnell zumachen.",
+   "saison": "weihnacht"
+  },
+  {
+   "id": "krone",
+   "name": "Krone des Hausfriedens",
+   "icon": "crown",
+   "rang": "legendär",
+   "art": "tag_xp",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Einen Tag lang bekommen alle doppelte Punkte. Und keiner streitet.",
+   "saison": null
+  },
+  {
+   "id": "goldwisch",
+   "name": "Der Goldene Wischmopp",
+   "icon": "rainbow-star",
+   "rang": "legendär",
+   "art": "tag_gold",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Einen Tag lang bekommen alle doppeltes Gold. Glänzt vor Stolz.",
+   "saison": null
+  },
+  {
+   "id": "donnerfaust",
+   "name": "Faust des Frühjahrsputzes",
+   "icon": "glowing-hands",
+   "rang": "legendär",
+   "art": "bosshieb",
+   "bereich": "*",
+   "wert": 60,
+   "text": "Zieht dem Boss auf einen Schlag 60 Lebenspunkte ab.",
+   "saison": null
+  },
+  {
+   "id": "sanduhr",
+   "name": "Sanduhr der Schwiegermutter",
+   "icon": "hourglass",
+   "rang": "legendär",
+   "art": "kraefte",
+   "bereich": "*",
+   "wert": 0,
+   "text": "Alle Kräfte sind sofort wieder bereit. Sie kommt um drei.",
+   "saison": null
+  },
+  {
+   "id": "truhe",
+   "name": "Truhe unterm Bett",
+   "icon": "locked-chest",
+   "rang": "legendär",
+   "art": "karten",
+   "bereich": "*",
+   "wert": 2,
+   "text": "Schenkt jedem Helden sofort eine Karte. Und eine Socke von 2011.",
+   "saison": null
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa der Götter",
+   "icon": "sofa",
+   "rang": "legendär",
+   "art": "frei",
+   "bereich": "*",
+   "wert": 3,
+   "text": "Schiebt drei offene Quests auf morgen. Das Sofa hat entschieden.",
+   "saison": null
+  }
+ ],
+ "bosse": [
+  {
+   "id": "staubdrache",
+   "name": "Der Staubdrache",
+   "icon": "spiked-dragon-head",
+   "wo": "Keller aufräumen",
+   "saison": null,
+   "intro": "Er war mal ein kleines Flöckchen unter dem Regal. Dann sagte jemand: „Das machen wir nächstes Wochenende.“ Das war 14 Wochenenden her. Heute hat er Schuppen aus Flusen und atmet Luft, die schon einmal geatmet wurde.",
+   "worte": [
+    "Der Drache gähnt. Aus seinem Rachen fällt ein einzelner Skischuh.",
+    "Er hustet jetzt. Zum ersten Mal seit Jahren sieht man wieder den Kellerboden.",
+    "„Wir können doch über alles reden“, röchelt er und versteckt sich hinter einer Luftmatratze.",
+    "Nur noch ein Häufchen mit Augen. Es zittert, sobald du den Sauger ansiehst."
+   ],
+   "ende": "Der Staubdrache zerfiel zu Staub. Also genau genommen zu dem, was er vorher war. Bitte noch einmal saugen.",
+   "schritte": [
+    "Kellerboden freiräumen",
+    "Alte Kartons plattmachen",
+    "Ein Regal ausmisten",
+    "Keller durchsaugen",
+    "Den Rest wegbringen"
+   ]
+  },
+  {
+   "id": "kalkulus",
+   "name": "Sir Kalkulus",
+   "icon": "visored-helm",
+   "wo": "Bad und Dusche entkalken",
+   "saison": null,
+   "intro": "Ritter der weißen Kruste, Herr über Duschkopf und Armatur. Er behauptet, er gehöre zur Duschwand und stehe unter Denkmalschutz. Das zuständige Amt hat ihm dreimal geschrieben. Er konnte die Briefe nicht lesen, weil die Scheibe beschlagen war.",
+   "worte": [
+    "„Ein wenig Essig?“, lacht er. „Ich gurgle damit.“",
+    "Aus seiner Rüstung rieselt es. Der Duschkopf spritzt plötzlich wieder geradeaus.",
+    "Er bietet Ratenzahlung an. In Kalk.",
+    "„Das ist Patina!“, schreit er. Niemand glaubt ihm."
+   ],
+   "ende": "Sir Kalkulus kündigte fristlos und zog beim Nachbarn ein. Der hat keinen Abzieher.",
+   "schritte": [
+    "Duschkopf entkalken",
+    "Duschwand putzen",
+    "Armaturen polieren",
+    "Fugen schrubben",
+    "Abfluss befreien"
+   ]
+  },
+  {
+   "id": "sockenhydra",
+   "name": "Die Sockenhydra",
+   "icon": "hydra",
+   "wo": "Der große Wäscheberg",
+   "saison": null,
+   "intro": "Sie haust ganz hinten in der Trommel. Für jedes Paar, das ihr zusammenlegt, wachsen ihr zwei einzelne Socken nach. Forscher vermuten, dass alle fehlenden Socken der Welt in ihr wohnen. Sie nennt es Familie.",
+   "worte": [
+    "Ein Kopf fällt. Es war nur ein Kniestrumpf.",
+    "Sie zischt in acht Farben und zwei Größen.",
+    "„Wir trocknen aber nicht auf der Heizung!“, faucht der mittlere Kopf.",
+    "Übrig ist eine einzige graue Socke. Sie guckt sehr einsam."
+   ],
+   "ende": "Die Hydra ist besiegt und liegt gefaltet im Schrank. Eine Socke fehlt. Natürlich fehlt eine.",
+   "schritte": [
+    "Alle Wäsche einsammeln",
+    "Einzelne Socken verkuppeln",
+    "Den Stuhl mit der Wäsche leeren",
+    "Einen Schrank ausmisten",
+    "Aussortiertes weggeben"
+   ]
+  },
+  {
+   "id": "fettfleck",
+   "name": "Baron von Fettfleck",
+   "icon": "pizza-slice",
+   "wo": "Küche gründlich",
+   "saison": null,
+   "intro": "Er residiert auf der zweiten Schiene von unten und hält alte Käsereste für Stuck. Seine Familie wohnt seit der ersten Tiefkühlpizza hier. Wer den Ofen auf 200 Grad stellt, riecht seine Memoiren.",
+   "worte": [
+    "Der Baron lässt ausrichten, er sei nicht zu sprechen. Er sei am Kleben.",
+    "Unter der Kruste erscheint etwas. Ist das … Metall?",
+    "Er bietet euch einen Titel an: Graf von und zu Krümel.",
+    "„Dann eben in die Dunstabzugshaube!“, ruft er und rutscht ab."
+   ],
+   "ende": "Der Baron wurde mit warmem Wasser und wenig Mitleid entfernt. Seine letzten Worte waren: „Umluft wäre besser gewesen.“",
+   "schritte": [
+    "Backblech einweichen und schrubben",
+    "Backofen innen putzen",
+    "Dunstabzugsfilter reinigen",
+    "Mikrowelle auswischen",
+    "Gewürze und Vorräte ausmisten"
+   ]
+  },
+  {
+   "id": "muellionaer",
+   "name": "Der Müllionär",
+   "icon": "mimic-chest",
+   "wo": "Garage aufräumen",
+   "saison": null,
+   "intro": "Er wirft nie etwas weg, denn „das kann man noch mal brauchen“. Er besitzt elf Kabel für Geräte, die keiner mehr kennt, und drei Eimer Farbe in fast demselben Weiß. Sein Vermögen ist unermesslich und liegt euch im Weg.",
+   "worte": [
+    "Er zählt seine Schrauben. Es sind viele. Keine passt zusammen.",
+    "„Das ist noch gut!“, kreischt er und umarmt einen Gartenstuhl mit drei Beinen.",
+    "Er weint um ein Netzteil. Es war ein gutes Netzteil.",
+    "Jetzt sitzt er auf seinem letzten Karton. Darin: Kartons."
+   ],
+   "ende": "Der Müllionär ist pleite und erleichtert. Beim Sieg ließ er einen Karton voller Kartons fallen.",
+   "schritte": [
+    "Weg zum Regal freiräumen",
+    "Kabel und Kleinkram sortieren",
+    "Alte Farben und Reste aussortieren",
+    "Werkzeug aufhängen",
+    "Eine Fuhre zum Wertstoffhof"
+   ]
+  },
+  {
+   "id": "filterhexe",
+   "name": "Die Filterhexe",
+   "icon": "witch-face",
+   "wo": "Technik und Filter pflegen",
+   "saison": null,
+   "intro": "Sie atmet seit Monaten, was ihr ausatmet. Sie hat Fragen zum Knoblauch. Ihre Zaubertränke braut sie aus Flusen, Pollen und allem, was „noch bis nächsten Monat reicht“.",
+   "worte": [
+    "Sie murmelt einen Fluch. Es klingt wie „Wartungsintervall“.",
+    "Ein Schwall grauer Luft. Dann ein Schwall sauberer. Sie hasst das.",
+    "„Der ist doch erst zwei Jahre drin!“, keift sie.",
+    "Sie klammert sich an die letzte Fluse und zählt rückwärts."
+   ],
+   "ende": "Die Filterhexe wurde an die frische Luft gesetzt. Sie verträgt sie nicht. Ihr atmet seitdem merklich edler.",
+   "schritte": [
+    "Lüftungsfilter reinigen",
+    "Flusensieb und Fach am Trockner säubern",
+    "Sieb der Spülmaschine reinigen",
+    "Sieb der Waschmaschine leeren",
+    "Rauchmelder prüfen"
+   ]
+  },
+  {
+   "id": "laubhart",
+   "name": "Lord Laubhart",
+   "icon": "tree-face",
+   "wo": "Laub und Garten winterfest",
+   "saison": "laub",
+   "intro": "Jedes Jahr besiegt, jedes Jahr wieder da. Er bringt immer Blätter mit, nie Kuchen. Sein treuester Verbündeter ist der Wind, und der arbeitet auch sonntags.",
+   "worte": [
+    "Ihr harkt. Er lacht. Hinter euch rieselt es.",
+    "Ein Haufen steht! Der Wind kommt zu Besuch.",
+    "Er wirft mit Kastanien. Das ist unter seiner Würde, und er weiß es.",
+    "Ein letztes Blatt hängt noch oben. Es winkt."
+   ],
+   "ende": "Lord Laubhart wurde in Säcke gefüllt. Er schwor Rache. Er schwor das auch letztes Jahr.",
+   "schritte": [
+    "Laub auf dem Rasen harken",
+    "Einfahrt und Wege freifegen",
+    "Dachrinne oder Gullys freimachen",
+    "Gartenmöbel einräumen",
+    "Laubsäcke wegbringen"
+   ]
+  },
+  {
+   "id": "nadelgeist",
+   "name": "Der Nadelgeist",
+   "icon": "pine-tree",
+   "wo": "Weihnachten abbauen",
+   "saison": "weihnacht",
+   "intro": "Er duftet, er glitzert, er rieselt. Offiziell zieht er im Januar aus. Bis dahin steht er im Wohnzimmer, trägt Kugeln und tut so, als wäre er Deko.",
+   "worte": [
+    "Ihr nehmt die erste Kugel ab. Er seufzt. Es riecht nach Harz.",
+    "Die Lichterkette wehrt sich. Sie hat sich mit sich selbst verknotet.",
+    "Er rieselt aus Protest. In den Teppich. Mit Absicht.",
+    "Nur noch Stamm und schlechte Laune."
+   ],
+   "ende": "Der Nadelgeist wurde vor die Tür gesetzt. Seine letzten Nadeln findet ihr im Juli. Barfuß.",
+   "schritte": [
+    "Kugeln und Schmuck einpacken",
+    "Lichterketten entwirren",
+    "Weihnachtsdeko verstauen",
+    "Baum rausbringen",
+    "Nadeln saugen"
+   ]
+  },
+  {
+   "id": "pollenkoenigin",
+   "name": "Die Pollenkönigin",
+   "icon": "flower-emblem",
+   "wo": "Frühjahrsputz",
+   "saison": "fruehling",
+   "intro": "Mit dem ersten warmen Tag kommt sie durchs gekippte Fenster und legt eine gelbe Schicht auf alles, was ihr liebt. Ihre Untertanen heißen Birke, Hasel und Hatschi.",
+   "worte": [
+    "Sie niest. Alles ist wieder gelb.",
+    "Durch eine saubere Scheibe fällt Licht. Sie blinzelt beleidigt.",
+    "„Das ist Natur!“, ruft sie vom Fensterbrett.",
+    "Ein letztes Wölkchen schwebt zur Tür. Gesundheit."
+   ],
+   "ende": "Die Pollenkönigin wurde hinausgelüftet. Auf dem Auto hinterließ sie eine Unterschrift.",
+   "schritte": [
+    "Fenster im Erdgeschoss putzen",
+    "Fenster im Obergeschoss putzen",
+    "Fensterbänke auswischen",
+    "Gardinen oder Rollos säubern",
+    "Terrasse oder Balkon fegen"
+   ]
+  },
+  {
+   "id": "giersch",
+   "name": "Graf Giersch",
+   "icon": "thorny-vine",
+   "wo": "Garten auf Vordermann",
+   "saison": "garten",
+   "intro": "Er wuchs schon hier, als das Haus noch ein Bauantrag war. Wer ihn ausreißt, bekommt ihn doppelt zurück. Man kann ihn essen, sagt das Internet. Das Internet musste es ja auch nicht jäten.",
+   "worte": [
+    "Ein Stück Wurzel bleibt im Boden. Es kichert.",
+    "Er schickt Löwenzahn vor. Der arme Kerl.",
+    "„Ich war zuerst da!“, raschelt es aus dem Beet.",
+    "Nur ein Blättchen noch. Es sieht unschuldig aus. Fall nicht darauf rein."
+   ],
+   "ende": "Graf Giersch ist bezwungen. Bis Donnerstag.",
+   "schritte": [
+    "Ein Beet jäten",
+    "Hecke oder Büsche schneiden",
+    "Rasenkanten stechen",
+    "Terrassenfugen säubern",
+    "Grünschnitt wegbringen"
+   ]
+  }
+ ],
+ "saison": [
+  {
+   "id": "fruehling",
+   "name": "Frühjahrsputz",
+   "icon": "flower-emblem",
+   "von": "03-01",
+   "bis": "04-30",
+   "text": "Die Fenster zeigen jetzt, was der Winter mit ihnen gemacht hat."
+  },
+  {
+   "id": "garten",
+   "name": "Gartensaison",
+   "icon": "sunflower",
+   "von": "05-01",
+   "bis": "08-31",
+   "text": "Alles wächst. Vor allem das, was nicht soll."
+  },
+  {
+   "id": "laub",
+   "name": "Laubzeit",
+   "icon": "maple-leaf",
+   "von": "09-15",
+   "bis": "11-30",
+   "text": "Die Bäume lassen los. Ihr dürft auffangen."
+  },
+  {
+   "id": "weihnacht",
+   "name": "Weihnachtszeit",
+   "icon": "pine-tree",
+   "von": "12-01",
+   "bis": "01-31",
+   "text": "Es glitzert, es duftet und es nadelt."
+  }
+ ],
+ "missionen": [
+  {
+   "id": "doppelschlag",
+   "name": "Doppelschlag",
+   "icon": "crossed-swords",
+   "text": "Sucht zwei offene Quests aus. Erledigt heute jeder von euch eine davon, gibt es für alle 25 Punkte extra.",
+   "spruch": "Einer saugt, einer wischt. Und keiner tritt rein."
+  },
+  {
+   "id": "blitz",
+   "name": "Blitzaktion",
+   "icon": "stopwatch",
+   "text": "20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra.",
+   "spruch": "Auf die Lappen, fertig, los!"
+  },
+  {
+   "id": "raubzug",
+   "name": "Raubzug",
+   "icon": "open-treasure-chest",
+   "text": "Schafft zusammen 15 Quests bis Sonntagabend. Dann öffnet sich eine Truhe: 40 Gold und eine Karte für jeden.",
+   "spruch": "Geplündert wird nur der Wäschekorb."
+  },
+  {
+   "id": "kombo",
+   "name": "Bosskampf",
+   "icon": "spiked-dragon-head",
+   "text": "Trefft ihr den Boss am selben Tag alle, gibt es einen Kombo-Treffer mit 15 Schaden. Das läuft von selbst mit, sobald ihr einen Boss herausgefordert habt.",
+   "spruch": "Zu zweit putzt es sich gemeiner."
+  },
+  {
+   "id": "rettung",
+   "name": "Rettung",
+   "icon": "life-buoy",
+   "text": "Schaffst du eine Quest nicht, ruf über die Quest um Hilfe. Rettet dich jemand, bekommt der Retter alle Punkte und du die Hälfte dazu.",
+   "spruch": "Ein Held bittet um Hilfe. Ein Trottel wartet bis Sonntag."
+  }
+ ],
+ "begleiter": [
+  {
+   "id": "wischbert",
+   "name": "Wischbert",
+   "art": "Waschbär",
+   "icon": "raccoon-head",
+   "saetze": [
+    "Er hat schon mal vorgewaschen. Deinen Keks.",
+    "Wischbert wühlt im Biomüll. Er nennt es Inventur.",
+    "Er trägt jetzt eine Schürze. Niemand weiß, woher."
+   ]
+  },
+  {
+   "id": "sockrates",
+   "name": "Sockrates",
+   "art": "Eule",
+   "icon": "owl",
+   "saetze": [
+    "„Ich weiß, dass ich nichts weiß. Aber die Socke liegt hinterm Trockner.“",
+    "Er stellt nur Fragen. Zum Beispiel: Wer hat das hier stehen lassen?",
+    "„Ein ungeputztes Leben ist nicht lebenswert.“ Er putzt trotzdem nicht."
+   ]
+  },
+  {
+   "id": "kruemel",
+   "name": "Krümel",
+   "art": "Minidrache",
+   "icon": "wyvern",
+   "saetze": [
+    "Er frisst Krümel und hinterlässt Asche. Unterm Strich unentschieden.",
+    "Er wärmt deine Füße. Nicht absichtlich.",
+    "Er faucht den Staubsauger an. Der Staubsauger faucht zurück."
+   ]
+  },
+  {
+   "id": "turbo",
+   "name": "Turbo",
+   "art": "Schnecke",
+   "icon": "snail",
+   "saetze": [
+    "Turbo ist unterwegs. Seit Dienstag.",
+    "Er hinterlässt eine saubere Spur. Also eine Spur.",
+    "„Eile mit Weile“, sagt Turbo. Das dauert vier Minuten."
+   ]
+  },
+  {
+   "id": "stachel",
+   "name": "Frau Stachel",
+   "art": "Igel",
+   "icon": "hedgehog",
+   "saetze": [
+    "Sie sammelt Laub auf dem Rücken. Ungefragt.",
+    "Man kann sie nicht streicheln, aber respektieren.",
+    "Frau Stachel hält Winterschlaf. Nur ganz kurz. Bis März."
+   ]
+  }
+ ],
+ "begleiter_stufen": [
+  {
+   "ab": 0,
+   "name": "Neugierig",
+   "wirkung": "1 Gold extra pro Quest"
+  },
+  {
+   "ab": 30,
+   "name": "Zutraulich",
+   "wirkung": "dazu findest du öfter Beute"
+  },
+  {
+   "ab": 100,
+   "name": "Unzertrennlich",
+   "wirkung": "dazu 5 % mehr Punkte"
+  }
+ ],
+ "abzeichen": [
+  {
+   "id": "erste",
+   "name": "Aller Anfang ist Schmutz",
+   "icon": "laurels",
+   "text": "Erste Quest erledigt",
+   "zaehler": "quests",
+   "ziel": 1
+  },
+  {
+   "id": "fuenfzig",
+   "name": "Wiederholungstäter",
+   "icon": "medal",
+   "text": "50 Quests erledigt",
+   "zaehler": "quests",
+   "ziel": 50
+  },
+  {
+   "id": "zweihundert",
+   "name": "Hausgeist mit Vertrag",
+   "icon": "star-medal",
+   "text": "200 Quests erledigt",
+   "zaehler": "quests",
+   "ziel": 200
+  },
+  {
+   "id": "tausend",
+   "name": "Mythos der Fußleiste",
+   "icon": "trophy-cup",
+   "text": "1000 Quests erledigt",
+   "zaehler": "quests",
+   "ziel": 1000
+  },
+  {
+   "id": "herrsocken",
+   "name": "Herr der Socken",
+   "icon": "socks",
+   "text": "25 Quests im Bereich Wäsche",
+   "zaehler": "bereich:Wäsche",
+   "ziel": 25
+  },
+  {
+   "id": "thron",
+   "name": "Hüter des Throns",
+   "icon": "throne-king",
+   "text": "25 Quests im Bereich Bad",
+   "zaehler": "bereich:Bad",
+   "ziel": 25
+  },
+  {
+   "id": "kueche",
+   "name": "Ritter der Krümel",
+   "icon": "fork-knife-spoon",
+   "text": "40 Quests im Bereich Küche",
+   "zaehler": "bereich:Küche",
+   "ziel": 40
+  },
+  {
+   "id": "tonne",
+   "name": "Flüsterer der Tonnen",
+   "icon": "trash-can",
+   "text": "20 Quests im Bereich Draußen",
+   "zaehler": "bereich:Draußen",
+   "ziel": 20
+  },
+  {
+   "id": "woche",
+   "name": "Sieben auf einen Streich",
+   "icon": "sun",
+   "text": "7 Tage in Folge",
+   "zaehler": "serie",
+   "ziel": 7
+  },
+  {
+   "id": "monat",
+   "name": "Dreißig Tage Heldentum",
+   "icon": "calendar",
+   "text": "30 Tage in Folge",
+   "zaehler": "serie",
+   "ziel": 30
+  },
+  {
+   "id": "fruehauf",
+   "name": "Vor dem ersten Hahn",
+   "icon": "sunrise",
+   "text": "5 Quests vor 7 Uhr früh",
+   "zaehler": "frueh",
+   "ziel": 5
+  },
+  {
+   "id": "nacht",
+   "name": "Mitternachtsmopp",
+   "icon": "moon",
+   "text": "5 Quests nach 22 Uhr",
+   "zaehler": "spaet",
+   "ziel": 5
+  },
+  {
+   "id": "duo",
+   "name": "Dreamteam",
+   "icon": "shaking-hands",
+   "text": "20 Quests zusammen erledigt",
+   "zaehler": "zusammen",
+   "ziel": 20
+  },
+  {
+   "id": "retter",
+   "name": "Retter in der Not",
+   "icon": "life-buoy",
+   "text": "5 Rettungen",
+   "zaehler": "rettung",
+   "ziel": 5
+  },
+  {
+   "id": "kopfgeld",
+   "name": "Kopfgeldjäger",
+   "icon": "two-coins",
+   "text": "5 Kopfgelder eingesammelt",
+   "zaehler": "kopfgeld",
+   "ziel": 5
+  },
+  {
+   "id": "boss1",
+   "name": "Drachentöter",
+   "icon": "spiked-dragon-head",
+   "text": "Ersten Boss besiegt",
+   "zaehler": "boss",
+   "ziel": 1
+  },
+  {
+   "id": "boss5",
+   "name": "Schrecken der Schrecken",
+   "icon": "crossed-swords",
+   "text": "5 Bosse besiegt",
+   "zaehler": "boss",
+   "ziel": 5
+  },
+  {
+   "id": "karten20",
+   "name": "Sammler",
+   "icon": "card-pick",
+   "text": "20 verschiedene Karten",
+   "zaehler": "karten",
+   "ziel": 20
+  },
+  {
+   "id": "karten60",
+   "name": "Das ganze Album",
+   "icon": "card-joker",
+   "text": "Alle 60 Karten",
+   "zaehler": "karten",
+   "ziel": 60
+  },
+  {
+   "id": "einkauf",
+   "name": "Stammgast",
+   "icon": "shopping-bag",
+   "text": "5 Einkäufe im Laden",
+   "zaehler": "einkauf",
+   "ziel": 5
+  }
+ ],
+ "laden": [
+  {
+   "id": "ausschlafen",
+   "name": "Ausschlafen",
+   "icon": "person-in-bed",
+   "price": 120,
+   "text": "Gilt bis 10 Uhr. Kleinkinder erkennen diesen Gutschein leider nicht an.",
+   "beide": true,
+   "titel": false,
+   "start": true
+  },
+  {
+   "id": "film",
+   "name": "Filmwahl ohne Widerrede",
+   "icon": "film-projector",
+   "price": 60,
+   "text": "Seufzen der Gegenseite ist inklusive.",
+   "beide": true,
+   "titel": false,
+   "start": true
+  },
+  {
+   "id": "muellfrei",
+   "name": "Müll-Freibrief",
+   "icon": "trash-can",
+   "price": 80,
+   "text": "Einmal Tonne abgeben. Der andere darf nicht fragen, warum.",
+   "beide": true,
+   "titel": false,
+   "start": true
+  },
+  {
+   "id": "zocken",
+   "name": "Eine Stunde Ruhe zum Zocken",
+   "icon": "gamepad",
+   "price": 90,
+   "text": "Anklopfen zählt als Bossangriff.",
+   "beide": true,
+   "titel": false,
+   "start": true
+  },
+  {
+   "id": "lieferdienst",
+   "name": "Lieferdienst statt Kochen",
+   "icon": "hot-meal",
+   "price": 150,
+   "text": "Heute kocht der Held nur vor Freude.",
+   "beide": true,
+   "titel": false,
+   "start": true
+  },
+  {
+   "id": "titel_puempel",
+   "name": "Titel: Hüter des Pümpels",
+   "icon": "plunger",
+   "price": 30,
+   "text": "Völlig nutzlos. Wunderschön.",
+   "beide": false,
+   "titel": true,
+   "start": true
+  },
+  {
+   "id": "bad",
+   "name": "Badewanne ohne Besuch",
+   "icon": "bathtub",
+   "price": 70,
+   "text": "Eine Stunde. Die Tür bleibt zu. Auch bei „Mamaaa“ und „Papaaa“.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "massage",
+   "name": "Zehn Minuten Nackenmassage",
+   "icon": "glowing-hands",
+   "price": 100,
+   "text": "Wer nach drei Minuten fragt, ob es reicht, fängt von vorn an.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "letztes",
+   "name": "Das letzte Stück",
+   "icon": "cake-slice",
+   "price": 40,
+   "text": "Kuchen, Pizza, egal. Es gehört dir. Offiziell.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "musik",
+   "name": "Musik im Auto bestimmen",
+   "icon": "steering-wheel",
+   "price": 35,
+   "text": "Auch die peinliche. Gerade die peinliche.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "abend",
+   "name": "Freier Abend",
+   "icon": "night-sky",
+   "price": 250,
+   "text": "Raus mit Freunden, der andere hält die Burg.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "ausflug",
+   "name": "Ausflug nach Wahl",
+   "icon": "forest-camp",
+   "price": 400,
+   "text": "Du bestimmst das Ziel. Genörgelt wird erst auf der Rückfahrt.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "eis",
+   "name": "Eis für alle",
+   "icon": "ice-cream-cone",
+   "price": 50,
+   "text": "Auch im Winter. Vor allem im Winter.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "fruehstueck",
+   "name": "Frühstück ans Bett",
+   "icon": "coffee-cup",
+   "price": 130,
+   "text": "Krümel im Bett gelten als Beute.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "nichts",
+   "name": "Ein Nachmittag Nichtstun",
+   "icon": "sofa",
+   "price": 200,
+   "text": "Wer fragt, was du gerade machst, bekommt keine Antwort.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "popcorn",
+   "name": "Kinoabend zu Hause",
+   "icon": "popcorn",
+   "price": 110,
+   "text": "Mit Popcorn. Und mit Handyverbot.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "wuensch",
+   "name": "Wunschessen",
+   "icon": "chef-toque",
+   "price": 90,
+   "text": "Du sagst, was es gibt. „Ist mir egal“ ist nicht erlaubt.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "spiel",
+   "name": "Neues Spiel oder Buch",
+   "icon": "spell-book",
+   "price": 500,
+   "text": "Echte Belohnung für echte Legenden.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "recht",
+   "name": "Einmal recht haben",
+   "icon": "diploma",
+   "price": 75,
+   "text": "Gültig für genau eine Diskussion. Nicht rückwirkend.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "schoko",
+   "name": "Schokolade, nicht teilen",
+   "icon": "chocolate-bar",
+   "price": 25,
+   "text": "Der andere hat nichts gesehen.",
+   "beide": false,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "fernbedienung",
+   "name": "Einen Abend die Fernbedienung",
+   "icon": "tv",
+   "price": 45,
+   "text": "Macht verpflichtet. Zapp weise.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "joker",
+   "name": "Joker: eine Quest abgeben",
+   "icon": "card-joker",
+   "price": 60,
+   "text": "Such dir eine aus. Der andere verneigt sich und macht.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "titel_socke",
+   "name": "Titel: Sockenflüsterer",
+   "icon": "socks",
+   "price": 40,
+   "text": "Sie hören dich. Sie antworten nur nicht.",
+   "beide": false,
+   "titel": true,
+   "start": false
+  },
+  {
+   "id": "titel_sofa",
+   "name": "Titel: Graf von und zu Sofa",
+   "icon": "sofa",
+   "price": 60,
+   "text": "Mit Wappen. Das Wappen ist ein Kissen.",
+   "beide": false,
+   "titel": true,
+   "start": false
+  },
+  {
+   "id": "titel_krumm",
+   "name": "Titel: Bezwinger des Spannbettlakens",
+   "icon": "bed",
+   "price": 80,
+   "text": "Kaum jemand trägt ihn zu Recht. Du auch nicht.",
+   "beide": false,
+   "titel": true,
+   "start": false
+  },
+  {
+   "id": "titel_restw",
+   "name": "Titel: Hoheit der Resteessen",
+   "icon": "pizza-slice",
+   "price": 35,
+   "text": "Regiert drei Dosen und einen halben Auflauf.",
+   "beide": false,
+   "titel": true,
+   "start": false
+  },
+  {
+   "id": "applaus",
+   "name": "Eine Minute Applaus",
+   "icon": "trumpet",
+   "price": 20,
+   "text": "Stehend. Beide Hände. Mit Blickkontakt.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  },
+  {
+   "id": "tanz",
+   "name": "Der andere tanzt beim Wischen",
+   "icon": "musical-notes",
+   "price": 55,
+   "text": "Musik suchst du aus. Filmen ist verboten. Meistens.",
+   "beide": true,
+   "titel": false,
+   "start": false
+  }
+ ]
+}

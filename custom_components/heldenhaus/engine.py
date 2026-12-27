@@ -22,6 +22,8 @@ from .const import (
     RESET_DAYS,
     UNDO_MINUTES,
 )
+from .fehler import GameError
+from .welt import HERO, WORLD, Welt
 
 TITLES = (
     (1, "Neuling mit Lappen"),
@@ -34,15 +36,6 @@ TITLES = (
     (16, "Bändiger des Spannbettlakens"),
     (20, "Legende des Haushalts"),
 )
-
-
-class GameError(Exception):
-    """Eine Aktion ist nicht erlaubt; der Text ist für die Anzeige gedacht."""
-
-    def __init__(self, code: str, message: str) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
 
 
 def level_info(xp: int) -> tuple[int, int, int]:
@@ -81,14 +74,15 @@ def _int(value: Any, low: int, high: int, what: str) -> int:
 
 
 def empty_state() -> dict[str, Any]:
-    return {"heroes": {}, "tasks": {}, "log": [], "pending": {}, "ops": [], "team_rest": None, "before_reset": None}
+    return {"heroes": {}, "tasks": {}, "log": [], "pending": {}, "ops": [], "team_rest": None, "before_reset": None, **copy.deepcopy(WORLD)}
 
 
-class Game:
+class Game(Welt):
     """Der gemeinsame Spielstand."""
 
-    def __init__(self, state: dict[str, Any] | None, starter: list[dict[str, Any]]) -> None:
-        self.state = {**empty_state(), **(state or {})}
+    def __init__(self, state: dict[str, Any] | None, starter: list[dict[str, Any]], lex: dict[str, Any]) -> None:
+        self.lex = lex
+        self.state = self._prepare({**empty_state(), **(state or {})})
         self.starter = {item["id"]: item for item in starter}
 
     # ---------------------------------------------------------------- Lesen
@@ -149,8 +143,9 @@ class Game:
                     "gold": hero["gold"],
                     "done": hero["done"],
                     "streak": self._streak(hero, today),
-                    "title": title_for(level),
+                    "title": hero["title"] or title_for(level),
                     "rest": bool(hero["rest"]),
+                    **self._hero_view(key, today),
                 }
             )
         tasks = []
@@ -159,7 +154,11 @@ class Game:
                 continue
             tasks.append(
                 {
-                    **{k: v for k, v in task.items() if k not in ("archived", "last_by")},
+                    **{k: v for k, v in task.items() if k not in ("archived", "last_by", "bounty", "help")},
+                    "bounty": task["bounty"] and {"by": ref.get(task["bounty"]["by"]), "gold": task["bounty"]["gold"]},
+                    "help": ref.get(task["help"]),
+                    "mine": self._gain(uid, task, self.task_points(task, today), today)[0] if uid in ids else None,
+                    "fits": uid in ids and self._class_match(self.state["heroes"][uid], task),
                     "open": self.is_open(task, today),
                     "now": self.task_points(task, today),
                     "waiting": bool(self._pending_task(task["id"])),
@@ -185,6 +184,8 @@ class Game:
                 "points": e["points"],
                 "said": e["said"],
                 "undo": self._can_undo(e, uid, now),
+                "kind": e.get("kind"),
+                "cards": {ref[u]: b["card"] for u, b in e.get("back", {}).items() if b["card"] and u in ref},
             }
             for e in self.state["log"][-150:]
         ]
@@ -197,6 +198,7 @@ class Game:
             "log": log,
             "team_rest": bool(self.state["team_rest"]),
             "reset": self._reset_info(uid, now),
+            **self._world_view(uid, ref, now),
         }
 
     # -------------------------------------------------------------- Handeln
@@ -216,6 +218,7 @@ class Game:
                 raise GameError("zu_spaet", "Hier gibt es nichts mehr zurückzuholen.")
         elif kind != "join" and uid not in self.state["heroes"]:
             raise GameError("kein_held", "Du hast noch keinen Helden.")
+        self.tick(now)
         before = copy.deepcopy(self.state)
         try:
             result = handler(uid, op, now) or {}
@@ -241,6 +244,7 @@ class Game:
             "rest": None,
             "rest_bank": 0,
             "joined": now.isoformat(),
+            **copy.deepcopy(HERO),
         }
 
     def _hero_name(self, uid: str, op: dict[str, Any]) -> str:
@@ -275,47 +279,87 @@ class Game:
             raise GameError("wartet", f"„{task['name']}“ wartet schon auf eine Bestätigung.")
         return task
 
+    def _level(self, uid: str) -> int:
+        return level_info(self.state["heroes"][uid]["xp"])[0]
+
+    def _open_free(self, op: dict[str, Any]) -> dict[str, Any]:
+        """Eine offene Aufgabe, die auf keine Bestätigung wartet."""
+        task = self._task(op)
+        if not task["due"] or task["paused"] or self._pending_task(task["id"]):
+            raise GameError("erledigt", f"„{task['name']}“ ist gerade nicht offen.")
+        return task
+
     def _finish(self, who: list[str], task: dict[str, Any], points: int, said: str, now: datetime) -> dict[str, Any]:
-        today = now.date()
+        today, tail = now.date(), len(self.state["log"])
         previous = {k: task[k] for k in ("due", "last_done", "last_by", "archived")}
         share = points if len(who) == 1 else -(-points // len(who))
-        ups = []
+        levels = {uid: self._level(uid) for uid in self.state["heroes"]}
+        gold_before = {uid: self.state["heroes"][uid]["gold"] for uid in who}
         heroes_before = {}
         for uid in who:
             hero = self.state["heroes"][uid]
             heroes_before[uid] = {k: hero[k] for k in ("streak", "last_day", "rest_bank")}
-            old = level_info(hero["xp"])[0]
             streak = self._streak(hero, today)
             if hero["last_day"] != today.isoformat():
                 hero["streak"] = streak + 1
                 hero["last_day"] = today.isoformat()
                 hero["rest_bank"] = 0
-            hero["xp"] += share
-            hero["gold"] += share // 2
             hero["done"] += 1
-            new = level_info(hero["xp"])[0]
-            if new > old:
-                ups.append({"name": hero["name"], "level": new, "title": title_for(new)})
+        extra = self._reward(who, task, share, now)
         task["last_done"] = today.isoformat()
         task["last_by"] = who[0]
         self._schedule(task, today)
+        gains, hit = extra.pop("gains"), None
+        if self.state["boss"]:
+            hit = self._hit_boss({u: self._strike(u, task, gains[u]["xp"], len(who)) for u in who}, now)
+            extra["final"] = extra["final"] or hit["dead"]
+            extra["hit"] = {k: hit[k] for k in ("start", "hits", "combo", "damage")}
+        ups = []
+        for uid, hero in self.state["heroes"].items():
+            new = self._level(uid)
+            if new > levels[uid]:
+                ups.append({"name": hero["name"], "level": new, "title": title_for(new)})
+            if new >= 20 and not hero["wish"]:
+                hero["wish"] = extra["final"] = True
+                self._voucher(uid, "Der große Wunsch", "crown", "Stufe 20! Wünsch dir etwas Richtiges. Ihr verhandelt, der Staubdrache ist Zeuge.", now)
+        badges = {uid: self._badges(uid) for uid in self.state["heroes"]}
+        for uid in who:
+            extra["back"][uid]["badges"] = badges[uid]
+        first = gains[who[0]]
         entry = {
             "id": uuid.uuid4().hex,
             "ts": now.isoformat(),
             "who": who,
             "task": task["id"],
+            "area": task["area"],
             "name": task["name"],
-            "points": share,
+            "points": first["xp"] if len(who) == 1 else share,
             "said": said,
             "prev": previous,
             "prev_heroes": heroes_before,
             "after_due": task["due"],
+            **extra,
         }
         for old_entry in self.state["log"][-60:-30]:
-            old_entry.pop("prev", None)
-            old_entry.pop("prev_heroes", None)
-        self.state["log"] = [*self.state["log"], entry][-MAX_LOG:]
-        return {"points": share, "gold": share // 2, "ups": ups, "log": entry["id"]}
+            for key in ("prev", "prev_heroes", "back", "hit"):
+                old_entry.pop(key, None)
+        # Der Eintrag kommt vor das, was er ausgelöst hat (Sieg, Mission).
+        self.state["log"] = [*self.state["log"][:tail], entry, *self.state["log"][tail:]][-MAX_LOG:]
+        me = who[-1]
+        return {
+            "points": gains[me]["xp"],
+            "gold": self.state["heroes"][me]["gold"] - gold_before[me],
+            "ups": ups,
+            "log": entry["id"],
+            "card": gains[me]["card"],
+            "badges": badges[me],
+            "bounty": bool(extra["bounty"]),
+            "rescue": bool(extra["rescued"]),
+            "boss": hit and {
+                "name": hit["name"], "damage": hit["damage"], "combo": hit["combo_now"], "dead": hit["dead"],
+                "says": hit.get("says"), "end": hit.get("end"), "card": hit.get("cards", {}).get(me),
+            },
+        }
 
     def _schedule(self, task: dict[str, Any], today: date) -> None:
         """Legt fest, wann eine erledigte Aufgabe wieder auftaucht."""
@@ -328,6 +372,10 @@ class Game:
             due = _day(task["due"]) or today
             while due <= today:
                 due += timedelta(days=every)
+            if task["weekday"] is not None:  # ein verschobener Durchgang verrückt den Wochentag nicht
+                due -= timedelta(days=(due.weekday() - task["weekday"]) % 7)
+                if due <= today:
+                    due += timedelta(days=7)
         else:
             due = None
             if mode == "einmalig":
@@ -388,7 +436,7 @@ class Game:
         if now - datetime.fromisoformat(entry["ts"]) > timedelta(minutes=UNDO_MINUTES):
             return False
         task = self.state["tasks"].get(entry["task"])
-        if not task or task["due"] != entry["after_due"]:
+        if not task or task["due"] != entry["after_due"] or not self._reward_undo_ok(entry):
             return False
         later = self.state["log"][self.state["log"].index(entry) + 1 :]
         return not any(set(e["who"]) & set(entry["who"]) for e in later)
@@ -397,11 +445,15 @@ class Game:
         entry = next((e for e in self.state["log"] if e["id"] == op.get("log")), None)
         if not entry or not self._can_undo(entry, uid, now):
             raise GameError("zu_spaet", "Das lässt sich nicht mehr zurücknehmen.")
-        self.state["tasks"][entry["task"]].update(entry["prev"])
+        task = self.state["tasks"][entry["task"]]
+        task.update(entry["prev"])
+        if "back" in entry:
+            self._reward_undo(entry, task)
         for key in entry["who"]:
             hero = self.state["heroes"][key]
-            hero["xp"] -= entry["points"]
-            hero["gold"] -= entry["points"] // 2
+            if "back" not in entry:  # Eintrag aus Version 0.1
+                hero["xp"] -= entry["points"]
+                hero["gold"] -= entry["points"] // 2
             hero["done"] -= 1
             hero.update(entry["prev_heroes"][key])
         self.state["log"].remove(entry)
@@ -425,18 +477,21 @@ class Game:
         old = {k: v for k, v in copy.deepcopy(self.state).items() if k not in ("ops", "before_reset")}
         saved = {"by": self.state["heroes"][uid]["name"], "ts": now.isoformat(), "scope": scope, "state": old}
         fresh = {**empty_state(), "ops": self.state["ops"], "before_reset": saved}
+        fresh["week"] = self.state["week"]
         if scope == "punkte":
+            fresh["rewards"] = self.state["rewards"]
             fresh["tasks"] = {
-                k: {**t, "last_done": None, "last_by": None}
+                k: {**t, "last_done": None, "last_by": None, "bounty": None, "help": None}
                 for k, t in self.state["tasks"].items()
-                if not t["archived"]
+                if not t["archived"] and not t["boss"]
             }
-            zero = {"xp": 0, "gold": 0, "done": 0, "streak": 0, "last_day": None, "rest": None, "rest_bank": 0}
-            fresh["heroes"] = {k: {**h, **zero} for k, h in self.state["heroes"].items()}
-        self.state = fresh
+            fresh["tags"] = {k: v for k, v in self.state["tags"].items() if v in fresh["tasks"]}
+            zero = {"xp": 0, "gold": 0, "done": 0, "streak": 0, "last_day": None, "rest": None, "rest_bank": 0, **HERO}
+            fresh["heroes"] = {k: {**h, **copy.deepcopy(zero)} for k, h in self.state["heroes"].items()}
+        self.state = self._prepare(fresh)
 
     def _op_unreset(self, uid: str, op: dict[str, Any], now: datetime) -> None:
-        self.state = {**empty_state(), **self.state["before_reset"]["state"], "ops": self.state["ops"]}
+        self.state = self._prepare({**empty_state(), **self.state["before_reset"]["state"], "ops": self.state["ops"]})
 
     # ------------------------------------------------------------- Aufgaben
 
@@ -496,6 +551,9 @@ class Game:
             "last_done": None,
             "last_by": None,
             "source": source,
+            "bounty": None,
+            "help": None,
+            "boss": None,
             **clean,
         }
         self.state["tasks"][key] = task
@@ -512,9 +570,27 @@ class Game:
 
     def _op_task_delete(self, uid: str, op: dict[str, Any], now: datetime) -> None:
         task = self._task(op)
+        self._drop_task(task)
+
+    def _drop_task(self, task: dict[str, Any]) -> None:
         for key in [k for k, p in self.state["pending"].items() if p["task"] == task["id"]]:
             del self.state["pending"][key]
+        self._refund(task)
+        self.state["tags"] = {k: v for k, v in self.state["tags"].items() if v != task["id"]}
+        if (duo := self.state["missions"].get("doppelschlag")) and task["id"] in duo["tasks"]:
+            del self.state["missions"]["doppelschlag"]
         del self.state["tasks"][task["id"]]
+
+    def _clean_reward(self, data: Any) -> dict[str, Any]:
+        if not isinstance(data, dict):
+            raise GameError("ungueltig", "Die Belohnung ist leer.")
+        return {
+            "name": _text(data.get("name"), 60, "Der Name"),
+            "icon": _text(data.get("icon"), 40, "Das Bild"),
+            "price": _int(data.get("price"), 5, 5000, "Der Preis"),
+            "text": _text(data.get("text"), 160, "Spruch", required=False),
+            "beide": bool(data.get("beide", True)),
+        }
 
     def _op_pause(self, uid: str, op: dict[str, Any], now: datetime) -> None:
         task = self._task(op)
