@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tief">#0D0908</color>
+    <style name="Heldenhaus" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tief</item>
+        <item name="android:colorAccent">#ECBD6C</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

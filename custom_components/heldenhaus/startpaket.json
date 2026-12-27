@@ -1,0 +1,642 @@
+[
+ {
+  "id": "spuel_aus",
+  "area": "Küche",
+  "name": "Spülmaschine ausräumen",
+  "icon": "knife-fork",
+  "points": 10,
+  "mode": "bedarf",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Tetris rückwärts, aber mit Tassen.",
+   "Der eine Deckel, zu dem nie eine Dose passt, ist auch dabei.",
+   "Alles sauber. Du bist nur der Umzugshelfer."
+  ],
+  "cheer": "Jede Tasse ist zu Hause. Bis auf die am Schreibtisch."
+ },
+ {
+  "id": "spuel_ein",
+  "area": "Küche",
+  "name": "Spülmaschine einräumen",
+  "icon": "fork-knife-spoon",
+  "points": 10,
+  "mode": "fest",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Es passt immer noch ein Teller rein. Immer.",
+   "Jeder räumt sie ein. Aber nur du räumst sie richtig ein.",
+   "Der Topf wird behaupten, er müsse einweichen. Glaub ihm nicht."
+  ],
+  "cheer": "Meisterhaft gestapelt. Architekten weinen."
+ },
+ {
+  "id": "flaechen",
+  "area": "Küche",
+  "name": "Arbeitsflächen wischen",
+  "icon": "soap",
+  "points": 10,
+  "mode": "fest",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Die Krümel haben eine Kolonie gegründet.",
+   "Der klebrige Fleck war schon immer da? Heute nicht mehr.",
+   "Unter dem Toaster liegt ein zweiter Toast. In Einzelteilen."
+  ],
+  "cheer": "Man kann sich darin spiegeln. Muss man aber nicht."
+ },
+ {
+  "id": "kochen",
+  "area": "Küche",
+  "name": "Kochen",
+  "icon": "cooking-pot",
+  "points": 20,
+  "mode": "fest",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Nudeln zählen. Nudeln zählen immer.",
+   "Heute auf der Karte: was wegmuss.",
+   "Der Rauchmelder ist kein Küchenwecker."
+  ],
+  "cheer": "Es wurde gegessen und niemand hat gegoogelt. Sieg!"
+ },
+ {
+  "id": "biomuell",
+  "area": "Küche",
+  "name": "Biomüll rausbringen",
+  "icon": "trash-can",
+  "points": 10,
+  "mode": "nach",
+  "every": 3,
+  "weekday": null,
+  "jokes": [
+   "Er lebt. Handle, bevor er einen Namen bekommt.",
+   "Die Bananenschale hat schon Freunde gefunden.",
+   "Es riecht nach Abenteuer. Und nach Zwiebel."
+  ],
+  "cheer": "Der Eimer atmet auf. Ihr auch."
+ },
+ {
+  "id": "herd",
+  "area": "Küche",
+  "name": "Herd putzen",
+  "icon": "campfire",
+  "points": 20,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Archäologen datieren die unterste Schicht auf Dienstag.",
+   "Das Eingebrannte nennt sich jetzt Patina und verlangt Eintritt.",
+   "Hier starb eine Milch. Man sieht es noch."
+  ],
+  "cheer": "Er glänzt so sehr, dass ihn niemand mehr benutzen möchte."
+ },
+ {
+  "id": "kuehlschrank",
+  "area": "Küche",
+  "name": "Kühlschrank auswischen",
+  "icon": "fridge",
+  "points": 30,
+  "mode": "nach",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "Ganz hinten wohnt ein Glas, das älter ist als dein Handy.",
+   "Der Senf hat Geschwister. Viele.",
+   "Im Gemüsefach ist etwas flüssig, das fest sein sollte."
+  ],
+  "cheer": "Alles frisch. Der Joghurt von damals ruht in Frieden."
+ },
+ {
+  "id": "backofen",
+  "area": "Küche",
+  "name": "Backofen reinigen",
+  "icon": "pizza-slice",
+  "points": 50,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Baron von Fettfleck wohnt auf der zweiten Schiene.",
+   "Der Käse von damals hält sich inzwischen für Stuck.",
+   "Riecht bei 200 Grad nach Vergangenheit."
+  ],
+  "cheer": "Baron von Fettfleck ist ausgezogen. Unter Protest."
+ },
+ {
+  "id": "wama_aus",
+  "area": "Wäsche",
+  "name": "Waschmaschine ausräumen",
+  "icon": "washing-machine",
+  "points": 10,
+  "mode": "bedarf",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Fertig seit eben. Oder seit gestern. Riech mal.",
+   "Ein Taschentuch war mit drin. Viel Glück.",
+   "Rein gingen acht Socken. Wir sagen nichts."
+  ],
+  "cheer": "Sieben Socken. Die Sockenhydra lacht leise."
+ },
+ {
+  "id": "trockner",
+  "area": "Wäsche",
+  "name": "Trockner leeren",
+  "icon": "clothesline",
+  "points": 10,
+  "mode": "bedarf",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Noch zehn Minuten warm, danach nur noch Wäsche.",
+   "Der Lieblingspulli ist jetzt Kindergröße.",
+   "Wer zuerst kommt, wärmt zuerst."
+  ],
+  "cheer": "Du hast kurz das Gesicht reingedrückt. Verständlich."
+ },
+ {
+  "id": "flusen",
+  "area": "Wäsche",
+  "name": "Flusensieb reinigen",
+  "icon": "wool",
+  "points": 10,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Genug Flusen für ein zweites Haustier.",
+   "Das ist kein Filz, das war mal ein Handtuch.",
+   "Der Trockner hustet schon."
+  ],
+  "cheer": "Aus den Flusen ließe sich ein kleiner Hund stricken."
+ },
+ {
+  "id": "falten",
+  "area": "Wäsche",
+  "name": "Wäsche zusammenlegen",
+  "icon": "shirt",
+  "points": 20,
+  "mode": "nach",
+  "every": 3,
+  "weekday": null,
+  "jokes": [
+   "Das Spannbettlaken hat noch niemand besiegt. Nur geknüllt.",
+   "Der Stuhl ist kein Schrank. Der Stuhl weiß das nicht.",
+   "Für jedes Paar Socken wächst ein einzelner nach."
+  ],
+  "cheer": "Ordentliche Stapel! Bitte nicht umdrehen, nicht atmen."
+ },
+ {
+  "id": "betten",
+  "area": "Wäsche",
+  "name": "Betten beziehen",
+  "icon": "bed",
+  "points": 30,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Es ist immer die falsche Ecke. Immer.",
+   "Irgendwann steckst du selbst im Bezug. Das ist normal.",
+   "Der Bettbezug hat zwei Seiten und einen Hinterhalt."
+  ],
+  "cheer": "Heute Nacht schläfst du wie ein König. Ein erschöpfter."
+ },
+ {
+  "id": "trommel",
+  "area": "Wäsche",
+  "name": "Trommelreinigung starten",
+  "icon": "bubbles",
+  "points": 20,
+  "mode": "nach",
+  "every": 60,
+  "weekday": null,
+  "jokes": [
+   "Die Maschine wäscht heute sich selbst. Wellness.",
+   "Wer reinigt die Reinigerin? Genau, du.",
+   "Ein Knopfdruck für zwanzig Punkte. Sag es nicht weiter."
+  ],
+  "cheer": "Sie duftet, sie schweigt, sie ist zufrieden."
+ },
+ {
+  "id": "klo",
+  "area": "Bad",
+  "name": "Toilette putzen",
+  "icon": "throne-king",
+  "points": 30,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Der Thron verlangt nach Pflege. Seine Majestät bist du.",
+   "Augen zu und durch. Nein, Augen lieber auf.",
+   "Dreißig Punkte. Jeder einzelne ist verdient."
+  ],
+  "cheer": "Der Thron glänzt. Lang lebe der Thron!"
+ },
+ {
+  "id": "becken",
+  "area": "Bad",
+  "name": "Waschbecken und Spiegel",
+  "icon": "mirror-mirror",
+  "points": 20,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Spieglein, Spieglein, bist du das oder Zahnpasta?",
+   "Die Spritzer ergeben von Weitem ein Gesicht.",
+   "Dein Spiegelbild wartet hinter dem Nebel."
+  ],
+  "cheer": "Da bist du ja! Gut siehst du aus. Müde, aber gut."
+ },
+ {
+  "id": "dusche",
+  "area": "Bad",
+  "name": "Dusche putzen",
+  "icon": "shower",
+  "points": 30,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Sir Kalkulus wohnt hier. Miete zahlt er keine.",
+   "Du putzt die Dusche und duschst dabei. Zwei zum Preis von einem.",
+   "Sechs Shampooflaschen, fünf davon leer. Klassiker."
+  ],
+  "cheer": "Sir Kalkulus kündigt fristlos."
+ },
+ {
+  "id": "handtuecher",
+  "area": "Bad",
+  "name": "Handtücher wechseln",
+  "icon": "towel",
+  "points": 10,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Sie stehen schon von allein.",
+   "Ab hier trocknet das Handtuch nicht mehr, es verteilt.",
+   "Weich war gestern. Heute ist Schleifpapier."
+  ],
+  "cheer": "Flauschig! Bitte nicht mit den Händen von eben anfassen."
+ },
+ {
+  "id": "gaestebad",
+  "area": "Bad",
+  "name": "Gästebad putzen",
+  "icon": "bathtub",
+  "points": 30,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Gäste kommen nie, wenn es sauber ist. Teste es.",
+   "Das kälteste Königreich des Hauses verlangt nach dir.",
+   "Hier liegt die gute Seife. Unberührt seit Jahren."
+  ],
+  "cheer": "Jetzt dürfte sogar die Verwandtschaft kommen. Dürfte."
+ },
+ {
+  "id": "aufraeumen",
+  "area": "Wohnen",
+  "name": "Aufräumrunde",
+  "icon": "broom",
+  "points": 10,
+  "mode": "fest",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Zehn Minuten. Danach darfst du wieder so tun, als wäre es immer so.",
+   "Alles hat seinen Platz. Meistens ist es der falsche.",
+   "Trag jeden Gegenstand nur einmal. Viel Spaß dabei."
+  ],
+  "cheer": "Das Sofa ist wieder als Sofa zu erkennen."
+ },
+ {
+  "id": "saugen",
+  "area": "Wohnen",
+  "name": "Staubsaugen",
+  "icon": "vacuum-cleaner",
+  "points": 20,
+  "mode": "nach",
+  "every": 3,
+  "weekday": null,
+  "jokes": [
+   "Führ das Ungeheuer Gassi. Es frisst alles.",
+   "Das Kabel reicht genau bis kurz vor die Ecke.",
+   "Die Wollmäuse haben eine Gewerkschaft gegründet."
+  ],
+  "cheer": "Irgendwas hat geklackert. Wir fragen nicht."
+ },
+ {
+  "id": "wischen",
+  "area": "Wohnen",
+  "name": "Boden wischen",
+  "icon": "full-metal-bucket",
+  "points": 30,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Wisch dich nicht in die Ecke. Wieder.",
+   "Der Boden ist Lava. Feuchte, saubere Lava.",
+   "Es läuft gleich jemand drüber. Es läuft immer jemand drüber."
+  ],
+  "cheer": "Betreten verboten! Mindestens bis zum nächsten Hunger."
+ },
+ {
+  "id": "staub",
+  "area": "Wohnen",
+  "name": "Staub wischen",
+  "icon": "dust-cloud",
+  "points": 20,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Man könnte „Putz mich“ hineinschreiben. Hat auch schon jemand.",
+   "Der Fernseher ist gar nicht grau.",
+   "Der Staubdrache hat hier Verwandtschaft."
+  ],
+  "cheer": "Alles glänzt. Der Staub zieht zwei Regale weiter."
+ },
+ {
+  "id": "spielzeug",
+  "area": "Wohnen",
+  "name": "Spielzeug sortieren",
+  "icon": "cubes",
+  "points": 20,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Jeder Baustein findet nachts deinen Fuß.",
+   "Das Puzzle hat 24 Teile. Heute sind es 19.",
+   "Alles, was Geräusche macht, ganz nach unten."
+  ],
+  "cheer": "Der Weg zum Lichtschalter ist wieder barfuß begehbar."
+ },
+ {
+  "id": "fenster",
+  "area": "Wohnen",
+  "name": "Fenster putzen",
+  "icon": "window",
+  "points": 50,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Erst danach siehst du die Streifen.",
+   "Morgen regnet es. Das ist ein Naturgesetz.",
+   "Da draußen gibt es wirklich Nachbarn."
+  ],
+  "cheer": "Glasklar! Vögel, bitte Abstand halten."
+ },
+ {
+  "id": "asche",
+  "area": "Wohnen",
+  "name": "Ofenasche ausleeren",
+  "icon": "dust-cloud",
+  "points": 20,
+  "mode": "bedarf",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Nicht niesen. Unter keinen Umständen niesen.",
+   "Aus Asche wird Phönix. Oder ein grauer Teppich.",
+   "Erst prüfen, ob sie kalt ist. Wirklich kalt."
+  ],
+  "cheer": "Der Ofen hat wieder Appetit."
+ },
+ {
+  "id": "holz",
+  "area": "Wohnen",
+  "name": "Brennholz holen",
+  "icon": "wood-pile",
+  "points": 20,
+  "mode": "bedarf",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Holz wärmt zweimal. Beim Tragen fängt es an.",
+   "Einmal gehen, zu viel tragen, Würde behalten.",
+   "Die Spinne im Stapel zieht mit ein."
+  ],
+  "cheer": "Ein Arm voll Wärme. Und ein Splitter als Andenken."
+ },
+ {
+  "id": "tonne_raus",
+  "area": "Draußen",
+  "name": "Mülltonne rausstellen",
+  "icon": "trash-can",
+  "points": 20,
+  "mode": "bedarf",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Sie rollt nicht von allein. Wir haben gewartet.",
+   "Schau, welche Farbe die Nachbarn haben. Alle machen das.",
+   "Heute Abend. Nicht morgen früh im Schlafanzug."
+  ],
+  "cheer": "Die Tonne nickt dir würdevoll zu."
+ },
+ {
+  "id": "tonne_rein",
+  "area": "Draußen",
+  "name": "Mülltonne zurückholen",
+  "icon": "return-arrow",
+  "points": 10,
+  "mode": "bedarf",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Leicht wie eine Feder und doppelt so laut.",
+   "Sie steht da draußen und friert.",
+   "Die Nachbarn haben ihre schon rein. Nur so als Info."
+  ],
+  "cheer": "Heimgekehrt! Leer, aber glücklich."
+ },
+ {
+  "id": "rasen",
+  "area": "Draußen",
+  "name": "Rasen mähen",
+  "icon": "high-grass",
+  "points": 40,
+  "mode": "bedarf",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Noch ist es ein Rasen. Bald ein Biotop.",
+   "Der Igel bittet um Vorwarnung.",
+   "Bahnen ziehen wie im Stadion, nur ohne Applaus."
+  ],
+  "cheer": "Es riecht nach Sommer und nach Fleiß."
+ },
+ {
+  "id": "laub",
+  "area": "Draußen",
+  "name": "Laub harken",
+  "icon": "maple-leaf",
+  "points": 40,
+  "mode": "bedarf",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Lord Laubhart schickt Grüße. Etwa zehntausend.",
+   "Der Wind ist nicht auf deiner Seite.",
+   "Einmal reinspringen ist Pflicht und zählt als Arbeit."
+  ],
+  "cheer": "Ein schöner Haufen! Jetzt schnell, bevor Wind kommt."
+ },
+ {
+  "id": "auto",
+  "area": "Draußen",
+  "name": "Auto aussaugen",
+  "icon": "city-car",
+  "points": 30,
+  "mode": "nach",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "Unter dem Kindersitz liegt eine vollständige Mahlzeit.",
+   "Zwei Münzen, ein Bonbon, drei Kassenzettel. Schatzkammer!",
+   "Die Brezelkrümel haben den Wagen übernommen."
+  ],
+  "cheer": "Es fährt sich gleich zwei PS schneller."
+ },
+ {
+  "id": "garage",
+  "area": "Draußen",
+  "name": "Garage aufräumen",
+  "icon": "mimic-chest",
+  "points": 50,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Der Müllionär sagt: Das kann man noch mal brauchen.",
+   "Es ist ein Karton voller Kartons. Wirklich.",
+   "Irgendwo hier drin steht angeblich Platz für ein Auto."
+  ],
+  "cheer": "Der Müllionär weint. Du hast ein Kabel weggeworfen."
+ },
+ {
+  "id": "giessen",
+  "area": "Technik und Pflanzen",
+  "name": "Pflanzen gießen",
+  "icon": "plant-watering",
+  "points": 10,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Der Geldbaum hat bisher nichts geliefert. Gieß ihn trotzdem.",
+   "Sie sagen nichts, aber sie schauen.",
+   "Nicht ertränken. Lieben, nicht ertränken."
+  ],
+  "cheer": "Der Geldbaum bedankt sich. In Blättern, nicht in Scheinen."
+ },
+ {
+  "id": "filter",
+  "area": "Technik und Pflanzen",
+  "name": "Lüftungsfilter reinigen",
+  "icon": "witch-face",
+  "points": 40,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Die Filterhexe hat Fragen zum Knoblauch.",
+   "Wer „Das reicht noch“ sagt, wird verflucht.",
+   "Er war mal weiß. Ehrenwort."
+  ],
+  "cheer": "Die Hexe ist besänftigt. Ihr atmet wieder zu zweit."
+ },
+ {
+  "id": "batterien",
+  "area": "Technik und Pflanzen",
+  "name": "Batterien tauschen",
+  "icon": "battery-pack-alt",
+  "points": 10,
+  "mode": "bedarf",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "In der Schublade liegen zwölf. Welche voll sind, weiß keiner.",
+   "Fenstersensor ruft leise um Hilfe.",
+   "Plus zu Plus. Oder war es andersrum?"
+  ],
+  "cheer": "Volle Kraft! Und eine leere mehr in der Schublade."
+ },
+ {
+  "id": "einkauf",
+  "area": "Organisation",
+  "name": "Wocheneinkauf",
+  "icon": "shopping-cart",
+  "points": 30,
+  "mode": "fest",
+  "every": 7,
+  "weekday": 5,
+  "jokes": [
+   "Geh nicht hungrig. Du wirst hungrig gehen.",
+   "Du hast alles, nur nicht das, weshalb du losgefahren bist.",
+   "An der anderen Kasse geht es schneller. Immer."
+  ],
+  "cheer": "Beute gesichert! Der Kassenzettel ist länger als du."
+ },
+ {
+  "id": "liste",
+  "area": "Organisation",
+  "name": "Einkaufsliste schreiben",
+  "icon": "scroll-quill",
+  "points": 10,
+  "mode": "fest",
+  "every": 7,
+  "weekday": 4,
+  "jokes": [
+   "Wer „irgendwas Leckeres“ aufschreibt, bekommt Kohlrabi.",
+   "Einmal in den Kühlschrank schauen, dreimal seufzen.",
+   "Milch. Es ist immer Milch."
+  ],
+  "cheer": "Die Liste steht. Jetzt nur nicht zu Hause vergessen."
+ },
+ {
+  "id": "papierkram",
+  "area": "Organisation",
+  "name": "Post und Papierkram",
+  "icon": "envelope",
+  "points": 20,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Der langweiligste Dungeon der Welt.",
+   "Der Stapel nennt sich selbst „Ablage“.",
+   "Der Brief mit dem Fenster wird nicht netter, wenn er liegt."
+  ],
+  "cheer": "Abgeheftet! Finden wirst du es trotzdem nie wieder."
+ },
+ {
+  "id": "keller",
+  "area": "Organisation",
+  "name": "Keller aufräumen",
+  "icon": "spiked-dragon-head",
+  "points": 50,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Der Staubdrache schnarcht. Noch.",
+   "„Das machen wir nächstes Wochenende“, sagte jemand vor langer Zeit.",
+   "Nimm eine Taschenlampe mit. Und Proviant."
+  ],
+  "cheer": "Der Staubdrache dreht sich um und schnarcht weiter. Vorerst."
+ }
+]

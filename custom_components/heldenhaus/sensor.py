@@ -1,0 +1,132 @@
+"""Sensoren für das Dashboard, nur zum Anschauen."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.components.sensor import SensorEntity, SensorStateClass
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.util import dt as dt_util
+
+from .const import DOMAIN
+from .engine import level_info, title_for
+from .hub import Hub
+
+
+async def async_setup_entry(
+    hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
+) -> None:
+    hub: Hub = hass.data[DOMAIN]
+    async_add_entities([OpenQuests(hub, entry)])
+    known: set[str] = set()
+
+    @callback
+    def add_heroes() -> None:
+        new = [uid for uid in hub.game.state["heroes"] if uid not in known]
+        known.update(new)
+        if new:
+            async_add_entities([HeroLevel(hub, entry, uid) for uid in new])
+
+    add_heroes()
+    entry.async_on_unload(hub.async_listen(add_heroes))
+
+
+class HeldenhausSensor(SensorEntity):
+    """Gemeinsame Grundlage."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+
+    def __init__(self, hub: Hub, entry: ConfigEntry, key: str) -> None:
+        self.hub = hub
+        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)}, name="Heldenhaus", entry_type=DeviceEntryType.SERVICE
+        )
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(self.hub.async_listen(self.async_write_ha_state))
+
+
+class OpenQuests(HeldenhausSensor):
+    """Zahl der offenen Quests, die Liste steht in den Attributen."""
+
+    _attr_name = "Offene Quests"
+    _attr_icon = "mdi:script-text-outline"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _unrecorded_attributes = frozenset({"quests", "zuletzt"})
+
+    def __init__(self, hub: Hub, entry: ConfigEntry) -> None:
+        super().__init__(hub, entry, "offen")
+
+    def _open(self) -> list[dict[str, Any]]:
+        today = dt_util.now().date()
+        game = self.hub.game
+        return [
+            {"name": t["name"], "punkte": game.task_points(t, today), "bereich": t["area"]}
+            for t in sorted(game.state["tasks"].values(), key=lambda t: t["due"] or "")
+            if game.is_open(t, today)
+        ]
+
+    @property
+    def native_value(self) -> int:
+        return len(self._open())
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        state = self.hub.game.state
+        heroes = state["heroes"]
+        return {
+            "quests": self._open()[:20],
+            "zuletzt": [
+                {
+                    "wer": " und ".join(heroes[w]["name"] for w in e["who"] if w in heroes),
+                    "was": e["name"],
+                    "punkte": e["points"],
+                    "wann": e["ts"],
+                }
+                for e in reversed(state["log"][-5:])
+            ],
+            "schonzeit": bool(state["team_rest"]),
+        }
+
+
+class HeroLevel(HeldenhausSensor):
+    """Stufe eines Helden."""
+
+    _attr_icon = "mdi:shield-sword-outline"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, hub: Hub, entry: ConfigEntry, uid: str) -> None:
+        super().__init__(hub, entry, f"held_{uid}")
+        self.uid = uid
+
+    @property
+    def _hero(self) -> dict[str, Any]:
+        return self.hub.game.state["heroes"][self.uid]
+
+    @property
+    def name(self) -> str:
+        return f"Stufe {self._hero['name']}"
+
+    @property
+    def native_value(self) -> int:
+        return level_info(self._hero["xp"])[0]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        hero = self._hero
+        level, inside, need = level_info(hero["xp"])
+        return {
+            "held": hero["name"],
+            "titel": title_for(level),
+            "punkte": inside,
+            "punkte_bis_aufstieg": need,
+            "gold": hero["gold"],
+            "erledigt": hero["done"],
+            "serie": self.hub.game._streak(hero, dt_util.now().date()),
+            "schonzeit": bool(hero["rest"]),
+        }

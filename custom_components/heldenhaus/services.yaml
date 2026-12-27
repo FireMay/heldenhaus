@@ -1,0 +1,7 @@
+quest_oeffnen:
+  fields:
+    name:
+      required: true
+      example: Trockner leeren
+      selector:
+        text:

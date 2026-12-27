@@ -1,0 +1,32 @@
+name: App bauen
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Schlüssel bereitlegen
+        env:
+          SCHLUESSEL: ${{ secrets.HELDENHAUS_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$SCHLUESSEL" || { echo "::error::Secret HELDENHAUS_KEYSTORE_BASE64 fehlt"; exit 1; }
+          echo "$SCHLUESSEL" | base64 -d > "$RUNNER_TEMP/heldenhaus.jks"
+          echo "HELDENHAUS_KEYSTORE=$RUNNER_TEMP/heldenhaus.jks" >> "$GITHUB_ENV"
+      - name: Bauen
+        env:
+          HELDENHAUS_PASSWORT: ${{ secrets.HELDENHAUS_PASSWORT }}
+        run: gradle :app:assembleRelease && cp app/build/outputs/apk/release/app-release.apk Heldenhaus.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Heldenhaus, path: Heldenhaus.apk }
+      - if: startsWith(github.ref, 'refs/tags/')
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "$GITHUB_REF_NAME" Heldenhaus.apk --generate-notes

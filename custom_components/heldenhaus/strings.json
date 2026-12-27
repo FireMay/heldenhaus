@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heldenhaus",
+        "description": "Der gemeinsame Spielstand wird hier in Home Assistant gespeichert. Gespielt wird in der App."
+      }
+    }
+  },
+  "services": {
+    "quest_oeffnen": {
+      "name": "Quest öffnen",
+      "description": "Holt eine Aufgabe sofort in die Liste der offenen Quests.",
+      "fields": { "name": { "name": "Name", "description": "Genauer Name der Aufgabe." } }
+    }
+  }
+}

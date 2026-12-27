@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'de.nordlogic.heldenhaus'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'de.nordlogic.heldenhaus'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+    signingConfigs {
+        release {
+            def file = System.getenv('HELDENHAUS_KEYSTORE')
+            if (file) {
+                storeFile new File(file)
+                storePassword System.getenv('HELDENHAUS_PASSWORT')
+                keyAlias 'heldenhaus'
+                keyPassword System.getenv('HELDENHAUS_PASSWORT')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('HELDENHAUS_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+}

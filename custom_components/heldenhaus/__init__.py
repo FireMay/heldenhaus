@@ -1,0 +1,58 @@
+"""Heldenhaus: der Haushalt als Rollenspiel."""
+
+from __future__ import annotations
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
+import voluptuous as vol
+
+from .const import DOMAIN
+from .hub import Hub
+from .ws import async_register
+
+PLATFORMS = [Platform.SENSOR]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Schnittstelle für die App und die Aktion für Automationen anmelden."""
+    async_register(hass)
+
+    async def open_quest(call: ServiceCall) -> ServiceResponse:
+        hub: Hub | None = hass.data.get(DOMAIN)
+        if hub is None:
+            raise ServiceValidationError("Heldenhaus ist nicht eingerichtet.")
+        found = await hub.async_open_by_name(call.data["name"])
+        if found is None:
+            raise ServiceValidationError(f"Aufgabe „{call.data['name']}“ nicht gefunden.")
+        return {"hervorgeholt": found}
+
+    hass.services.async_register(
+        DOMAIN,
+        "quest_oeffnen",
+        open_quest,
+        schema=vol.Schema({vol.Required("name"): cv.string}),
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Spielstand laden."""
+    hub = Hub(hass)
+    await hub.async_load()
+    hass.data[DOMAIN] = hub
+    entry.async_on_unload(hub.async_start())
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Spielstand sichern und abmelden."""
+    if unloaded := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        await hass.data.pop(DOMAIN).async_save_now()
+    return unloaded
