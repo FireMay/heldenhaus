@@ -3,12 +3,12 @@
   "name": "Heldenhaus",
   "codeowners": ["@FireMay"],
   "config_flow": true,
-  "dependencies": ["websocket_api"],
+  "dependencies": ["http", "websocket_api"],
   "documentation": "https://github.com/FireMay/heldenhaus",
   "integration_type": "hub",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/FireMay/heldenhaus/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.5.1"
+  "version": "0.5.2"
 }

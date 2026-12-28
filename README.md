@@ -124,7 +124,15 @@ Die Karte ist freiwillig und nur zum Anschauen.
 type: custom:zuhause-heldenhaus
 ```
 
-Für eigene Karten gibt es `sensor.heldenhaus_offene_quests`, `sensor.heldenhaus_boss` und für jeden Helden einen Sensor mit Stufe, Klasse, Punkten, Gold und Serie. Alle Aufgabennamen stehen als Attribut am ersten Sensor.
+**Die Landkarte** bringt die Integration schon mit. Als Ressource die Adresse `/heldenhaus_karte/heldenhaus-landkarte.js` eintragen (JavaScript-Modul), dann diese Karte anlegen:
+
+```yaml
+type: custom:heldenhaus-landkarte
+```
+
+![Die Landkarte im Dashboard](https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/landkarte-dashboard.jpg)
+
+Für eigene Karten gibt es `sensor.heldenhaus_offene_quests`, `sensor.heldenhaus_boss`, `sensor.heldenhaus_befreite_lander` und für jeden Helden einen Sensor mit Stufe, Klasse, Punkten, Gold und Serie. Alle Aufgabennamen stehen als Attribut am ersten Sensor.
 
 ## Das Haus vergibt Quests
 

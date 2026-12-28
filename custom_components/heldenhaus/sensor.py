@@ -21,7 +21,7 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     hub: Hub = hass.data[DOMAIN]
-    async_add_entities([OpenQuests(hub, entry), BossSensor(hub, entry)])
+    async_add_entities([OpenQuests(hub, entry), BossSensor(hub, entry), FreeLands(hub, entry)])
     known: set[str] = set()
 
     @callback
@@ -132,6 +132,43 @@ class BossSensor(HeldenhausSensor):
             "kapitel": chapters[-1]["title"] if chapters else None,
             "kapitel_text": " ".join(chapters[-1]["text"]) if chapters else None,
         }
+
+
+class FreeLands(HeldenhausSensor):
+    """Wie viele Länder der Landkarte befreit sind; die Karte selbst liest die Attribute."""
+
+    _attr_name = "Befreite Länder"
+    _attr_icon = "mdi:map-legend"
+    _unrecorded_attributes = frozenset({"bosse", "eigene", "kampf"})
+
+    def __init__(self, hub: Hub, entry: ConfigEntry) -> None:
+        super().__init__(hub, entry, "laender")
+
+    @property
+    def native_value(self) -> int:
+        game = self.hub.game
+        return sum(b["id"] in game.state["boss_done"] for b in game.lex["bosse"] if not b.get("end"))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        game, boss = self.hub.game, self.hub.game.state["boss"]
+        lex = {b["id"]: b for b in game.lex["bosse"]}
+        starts = {s["id"]: s["von"] for s in game.lex["saison"]}
+        return {
+            "bosse": [
+                {**{k: b[k] for k in ("id", "won", "free", "season")}, "name": lex[b["id"]]["name"], "icon": lex[b["id"]]["icon"], "ab": starts.get(b["season"])}
+                for b in game.boss_list(dt_util.now().date())
+            ],
+            "eigene": [
+                {"id": b["id"], "name": b["name"], "icon": b["icon"], "won": game.state["boss_done"].get(b["id"], {}).get("n", 0)}
+                for b in list(game.state["own_bosses"].values())[-6:]
+            ],
+            "kampf": {"id": boss["id"], "hp": boss["hp"], "max": boss["max"], "spruch": self._words(boss)} if boss else None,
+        }
+
+    def _words(self, boss: dict[str, Any]) -> str:
+        item = self.hub.game._boss_item(boss["id"])
+        return item["worte"][self.hub.game._boss_stage(boss)]
 
 
 class HeroLevel(HeldenhausSensor):

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
@@ -23,6 +26,10 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Schnittstelle für die App und die Aktion für Automationen anmelden."""
     async_register(hass)
+    # Die Landkarte fürs Dashboard, als Ressource /heldenhaus_karte/heldenhaus-landkarte.js einzutragen
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig("/heldenhaus_karte", str(Path(__file__).parent / "www"), False)]
+    )
 
     async def open_quest(call: ServiceCall) -> ServiceResponse:
         hub: Hub | None = hass.data.get(DOMAIN)
