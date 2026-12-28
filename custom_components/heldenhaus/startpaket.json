@@ -13,7 +13,9 @@
    "Der eine Deckel, zu dem nie eine Dose passt, ist auch dabei.",
    "Alles sauber. Du bist nur der Umzugshelfer."
   ],
-  "cheer": "Jede Tasse ist zu Hause. Bis auf die am Schreibtisch."
+  "cheer": "Jede Tasse ist zu Hause. Bis auf die am Schreibtisch.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "spuel_ein",
@@ -29,7 +31,9 @@
    "Jeder räumt sie ein. Aber nur du räumst sie richtig ein.",
    "Der Topf wird behaupten, er müsse einweichen. Glaub ihm nicht."
   ],
-  "cheer": "Meisterhaft gestapelt. Architekten weinen."
+  "cheer": "Meisterhaft gestapelt. Architekten weinen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "flaechen",
@@ -45,7 +49,9 @@
    "Der klebrige Fleck war schon immer da? Heute nicht mehr.",
    "Unter dem Toaster liegt ein zweiter Toast. In Einzelteilen."
   ],
-  "cheer": "Man kann sich darin spiegeln. Muss man aber nicht."
+  "cheer": "Man kann sich darin spiegeln. Muss man aber nicht.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "kochen",
@@ -61,7 +67,9 @@
    "Heute auf der Karte: was wegmuss.",
    "Der Rauchmelder ist kein Küchenwecker."
   ],
-  "cheer": "Es wurde gegessen und niemand hat gegoogelt. Sieg!"
+  "cheer": "Es wurde gegessen und niemand hat gegoogelt. Sieg!",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "biomuell",
@@ -77,7 +85,9 @@
    "Die Bananenschale hat schon Freunde gefunden.",
    "Es riecht nach Abenteuer. Und nach Zwiebel."
   ],
-  "cheer": "Der Eimer atmet auf. Ihr auch."
+  "cheer": "Der Eimer atmet auf. Ihr auch.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "herd",
@@ -93,7 +103,9 @@
    "Das Eingebrannte nennt sich jetzt Patina und verlangt Eintritt.",
    "Hier starb eine Milch. Man sieht es noch."
   ],
-  "cheer": "Er glänzt so sehr, dass ihn niemand mehr benutzen möchte."
+  "cheer": "Er glänzt so sehr, dass ihn niemand mehr benutzen möchte.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "kuehlschrank",
@@ -109,7 +121,9 @@
    "Der Senf hat Geschwister. Viele.",
    "Im Gemüsefach ist etwas flüssig, das fest sein sollte."
   ],
-  "cheer": "Alles frisch. Der Joghurt von damals ruht in Frieden."
+  "cheer": "Alles frisch. Der Joghurt von damals ruht in Frieden.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "backofen",
@@ -125,7 +139,9 @@
    "Der Käse von damals hält sich inzwischen für Stuck.",
    "Riecht bei 200 Grad nach Vergangenheit."
   ],
-  "cheer": "Baron von Fettfleck ist ausgezogen. Unter Protest."
+  "cheer": "Baron von Fettfleck ist ausgezogen. Unter Protest.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "wama_aus",
@@ -141,7 +157,9 @@
    "Ein Taschentuch war mit drin. Viel Glück.",
    "Rein gingen acht Socken. Wir sagen nichts."
   ],
-  "cheer": "Sieben Socken. Die Sockenhydra lacht leise."
+  "cheer": "Sieben Socken. Die Sockenhydra lacht leise.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "trockner",
@@ -157,7 +175,9 @@
    "Der Lieblingspulli ist jetzt Kindergröße.",
    "Wer zuerst kommt, wärmt zuerst."
   ],
-  "cheer": "Du hast kurz das Gesicht reingedrückt. Verständlich."
+  "cheer": "Du hast kurz das Gesicht reingedrückt. Verständlich.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "flusen",
@@ -173,7 +193,9 @@
    "Das ist kein Filz, das war mal ein Handtuch.",
    "Der Trockner hustet schon."
   ],
-  "cheer": "Aus den Flusen ließe sich ein kleiner Hund stricken."
+  "cheer": "Aus den Flusen ließe sich ein kleiner Hund stricken.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "falten",
@@ -189,7 +211,9 @@
    "Der Stuhl ist kein Schrank. Der Stuhl weiß das nicht.",
    "Für jedes Paar Socken wächst ein einzelner nach."
   ],
-  "cheer": "Ordentliche Stapel! Bitte nicht umdrehen, nicht atmen."
+  "cheer": "Ordentliche Stapel! Bitte nicht umdrehen, nicht atmen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "betten",
@@ -205,7 +229,9 @@
    "Irgendwann steckst du selbst im Bezug. Das ist normal.",
    "Der Bettbezug hat zwei Seiten und einen Hinterhalt."
   ],
-  "cheer": "Heute Nacht schläfst du wie ein König. Ein erschöpfter."
+  "cheer": "Heute Nacht schläfst du wie ein König. Ein erschöpfter.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "trommel",
@@ -221,7 +247,9 @@
    "Wer reinigt die Reinigerin? Genau, du.",
    "Ein Knopfdruck für zwanzig Punkte. Sag es nicht weiter."
   ],
-  "cheer": "Sie duftet, sie schweigt, sie ist zufrieden."
+  "cheer": "Sie duftet, sie schweigt, sie ist zufrieden.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "klo",
@@ -237,7 +265,9 @@
    "Augen zu und durch. Nein, Augen lieber auf.",
    "Dreißig Punkte. Jeder einzelne ist verdient."
   ],
-  "cheer": "Der Thron glänzt. Lang lebe der Thron!"
+  "cheer": "Der Thron glänzt. Lang lebe der Thron!",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "becken",
@@ -253,7 +283,9 @@
    "Die Spritzer ergeben von Weitem ein Gesicht.",
    "Dein Spiegelbild wartet hinter dem Nebel."
   ],
-  "cheer": "Da bist du ja! Gut siehst du aus. Müde, aber gut."
+  "cheer": "Da bist du ja! Gut siehst du aus. Müde, aber gut.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "dusche",
@@ -269,7 +301,9 @@
    "Du putzt die Dusche und duschst dabei. Zwei zum Preis von einem.",
    "Sechs Shampooflaschen, fünf davon leer. Klassiker."
   ],
-  "cheer": "Sir Kalkulus kündigt fristlos."
+  "cheer": "Sir Kalkulus kündigt fristlos.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "handtuecher",
@@ -285,7 +319,9 @@
    "Ab hier trocknet das Handtuch nicht mehr, es verteilt.",
    "Weich war gestern. Heute ist Schleifpapier."
   ],
-  "cheer": "Flauschig! Bitte nicht mit den Händen von eben anfassen."
+  "cheer": "Flauschig! Bitte nicht mit den Händen von eben anfassen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "gaestebad",
@@ -301,7 +337,9 @@
    "Das kälteste Königreich des Hauses verlangt nach dir.",
    "Hier liegt die gute Seife. Unberührt seit Jahren."
   ],
-  "cheer": "Jetzt dürfte sogar die Verwandtschaft kommen. Dürfte."
+  "cheer": "Jetzt dürfte sogar die Verwandtschaft kommen. Dürfte.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "aufraeumen",
@@ -317,7 +355,9 @@
    "Alles hat seinen Platz. Meistens ist es der falsche.",
    "Trag jeden Gegenstand nur einmal. Viel Spaß dabei."
   ],
-  "cheer": "Das Sofa ist wieder als Sofa zu erkennen."
+  "cheer": "Das Sofa ist wieder als Sofa zu erkennen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "saugen",
@@ -333,7 +373,9 @@
    "Das Kabel reicht genau bis kurz vor die Ecke.",
    "Die Wollmäuse haben eine Gewerkschaft gegründet."
   ],
-  "cheer": "Irgendwas hat geklackert. Wir fragen nicht."
+  "cheer": "Irgendwas hat geklackert. Wir fragen nicht.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "wischen",
@@ -349,7 +391,9 @@
    "Der Boden ist Lava. Feuchte, saubere Lava.",
    "Es läuft gleich jemand drüber. Es läuft immer jemand drüber."
   ],
-  "cheer": "Betreten verboten! Mindestens bis zum nächsten Hunger."
+  "cheer": "Betreten verboten! Mindestens bis zum nächsten Hunger.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "staub",
@@ -365,7 +409,9 @@
    "Der Fernseher ist gar nicht grau.",
    "Der Staubdrache hat hier Verwandtschaft."
   ],
-  "cheer": "Alles glänzt. Der Staub zieht zwei Regale weiter."
+  "cheer": "Alles glänzt. Der Staub zieht zwei Regale weiter.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "spielzeug",
@@ -381,7 +427,9 @@
    "Das Puzzle hat 24 Teile. Heute sind es 19.",
    "Alles, was Geräusche macht, ganz nach unten."
   ],
-  "cheer": "Der Weg zum Lichtschalter ist wieder barfuß begehbar."
+  "cheer": "Der Weg zum Lichtschalter ist wieder barfuß begehbar.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "fenster",
@@ -397,7 +445,9 @@
    "Morgen regnet es. Das ist ein Naturgesetz.",
    "Da draußen gibt es wirklich Nachbarn."
   ],
-  "cheer": "Glasklar! Vögel, bitte Abstand halten."
+  "cheer": "Glasklar! Vögel, bitte Abstand halten.",
+  "zimmer": null,
+  "team": true
  },
  {
   "id": "asche",
@@ -413,7 +463,9 @@
    "Aus Asche wird Phönix. Oder ein grauer Teppich.",
    "Erst prüfen, ob sie kalt ist. Wirklich kalt."
   ],
-  "cheer": "Der Ofen hat wieder Appetit."
+  "cheer": "Der Ofen hat wieder Appetit.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "holz",
@@ -429,7 +481,9 @@
    "Einmal gehen, zu viel tragen, Würde behalten.",
    "Die Spinne im Stapel zieht mit ein."
   ],
-  "cheer": "Ein Arm voll Wärme. Und ein Splitter als Andenken."
+  "cheer": "Ein Arm voll Wärme. Und ein Splitter als Andenken.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "tonne_raus",
@@ -445,7 +499,9 @@
    "Schau, welche Farbe die Nachbarn haben. Alle machen das.",
    "Heute Abend. Nicht morgen früh im Schlafanzug."
   ],
-  "cheer": "Die Tonne nickt dir würdevoll zu."
+  "cheer": "Die Tonne nickt dir würdevoll zu.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "tonne_rein",
@@ -461,7 +517,9 @@
    "Sie steht da draußen und friert.",
    "Die Nachbarn haben ihre schon rein. Nur so als Info."
   ],
-  "cheer": "Heimgekehrt! Leer, aber glücklich."
+  "cheer": "Heimgekehrt! Leer, aber glücklich.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "rasen",
@@ -477,7 +535,9 @@
    "Der Igel bittet um Vorwarnung.",
    "Bahnen ziehen wie im Stadion, nur ohne Applaus."
   ],
-  "cheer": "Es riecht nach Sommer und nach Fleiß."
+  "cheer": "Es riecht nach Sommer und nach Fleiß.",
+  "zimmer": "garten",
+  "team": false
  },
  {
   "id": "laub",
@@ -493,7 +553,9 @@
    "Der Wind ist nicht auf deiner Seite.",
    "Einmal reinspringen ist Pflicht und zählt als Arbeit."
   ],
-  "cheer": "Ein schöner Haufen! Jetzt schnell, bevor Wind kommt."
+  "cheer": "Ein schöner Haufen! Jetzt schnell, bevor Wind kommt.",
+  "zimmer": "garten",
+  "team": false
  },
  {
   "id": "auto",
@@ -509,7 +571,9 @@
    "Zwei Münzen, ein Bonbon, drei Kassenzettel. Schatzkammer!",
    "Die Brezelkrümel haben den Wagen übernommen."
   ],
-  "cheer": "Es fährt sich gleich zwei PS schneller."
+  "cheer": "Es fährt sich gleich zwei PS schneller.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "garage",
@@ -525,7 +589,9 @@
    "Es ist ein Karton voller Kartons. Wirklich.",
    "Irgendwo hier drin steht angeblich Platz für ein Auto."
   ],
-  "cheer": "Der Müllionär weint. Du hast ein Kabel weggeworfen."
+  "cheer": "Der Müllionär weint. Du hast ein Kabel weggeworfen.",
+  "zimmer": "garage",
+  "team": true
  },
  {
   "id": "giessen",
@@ -541,7 +607,9 @@
    "Sie sagen nichts, aber sie schauen.",
    "Nicht ertränken. Lieben, nicht ertränken."
   ],
-  "cheer": "Der Geldbaum bedankt sich. In Blättern, nicht in Scheinen."
+  "cheer": "Der Geldbaum bedankt sich. In Blättern, nicht in Scheinen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "filter",
@@ -557,7 +625,9 @@
    "Wer „Das reicht noch“ sagt, wird verflucht.",
    "Er war mal weiß. Ehrenwort."
   ],
-  "cheer": "Die Hexe ist besänftigt. Ihr atmet wieder zu zweit."
+  "cheer": "Die Hexe ist besänftigt. Ihr atmet wieder zu zweit.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "batterien",
@@ -573,7 +643,9 @@
    "Fenstersensor ruft leise um Hilfe.",
    "Plus zu Plus. Oder war es andersrum?"
   ],
-  "cheer": "Volle Kraft! Und eine leere mehr in der Schublade."
+  "cheer": "Volle Kraft! Und eine leere mehr in der Schublade.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "einkauf",
@@ -589,7 +661,9 @@
    "Du hast alles, nur nicht das, weshalb du losgefahren bist.",
    "An der anderen Kasse geht es schneller. Immer."
   ],
-  "cheer": "Beute gesichert! Der Kassenzettel ist länger als du."
+  "cheer": "Beute gesichert! Der Kassenzettel ist länger als du.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "liste",
@@ -605,7 +679,9 @@
    "Einmal in den Kühlschrank schauen, dreimal seufzen.",
    "Milch. Es ist immer Milch."
   ],
-  "cheer": "Die Liste steht. Jetzt nur nicht zu Hause vergessen."
+  "cheer": "Die Liste steht. Jetzt nur nicht zu Hause vergessen.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "papierkram",
@@ -621,7 +697,9 @@
    "Der Stapel nennt sich selbst „Ablage“.",
    "Der Brief mit dem Fenster wird nicht netter, wenn er liegt."
   ],
-  "cheer": "Abgeheftet! Finden wirst du es trotzdem nie wieder."
+  "cheer": "Abgeheftet! Finden wirst du es trotzdem nie wieder.",
+  "zimmer": null,
+  "team": false
  },
  {
   "id": "keller",
@@ -637,6 +715,170 @@
    "„Das machen wir nächstes Wochenende“, sagte jemand vor langer Zeit.",
    "Nimm eine Taschenlampe mit. Und Proviant."
   ],
-  "cheer": "Der Staubdrache dreht sich um und schnarcht weiter. Vorerst."
+  "cheer": "Der Staubdrache dreht sich um und schnarcht weiter. Vorerst.",
+  "zimmer": "keller",
+  "team": true
+ },
+ {
+  "id": "betten_machen",
+  "area": "Schlafzimmer",
+  "name": "Betten machen",
+  "icon": "bed",
+  "points": 10,
+  "mode": "fest",
+  "every": 1,
+  "weekday": null,
+  "jokes": [
+   "Heute Abend liegt wieder jemand drin. Trotzdem.",
+   "Decke glatt, Kissen drauf, niemand hat etwas gesehen.",
+   "Graf Schnarchula hätte es gern noch fünf Minuten warm."
+  ],
+  "cheer": "Wie im Hotel! Nur ohne Schokolade auf dem Kissen.",
+  "zimmer": null,
+  "team": false
+ },
+ {
+  "id": "unterbett",
+  "area": "Schlafzimmer",
+  "name": "Unter dem Bett saugen",
+  "icon": "vacuum-cleaner",
+  "points": 20,
+  "mode": "nach",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "Da unten lebt etwas. Es hat schon Möbel.",
+   "Du findest eine Socke, einen Ohrring und deine Jugend.",
+   "Der Sauger passt drunter. Du leider nicht."
+  ],
+  "cheer": "Die Wollmäuse sind ausgezogen. Ohne Kaution.",
+  "zimmer": null,
+  "team": false
+ },
+ {
+  "id": "matratzen",
+  "area": "Schlafzimmer",
+  "name": "Matratzen wenden",
+  "icon": "person-in-bed",
+  "points": 40,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Allein ist das kein Haushalt, das ist Ringen.",
+   "Die Matratze wiegt doppelt so viel wie gestern Nacht.",
+   "Beim Wenden bitte niemanden einrollen."
+  ],
+  "cheer": "Gewendet! Die Kuhle ist jetzt unten und schmollt.",
+  "zimmer": null,
+  "team": true
+ },
+ {
+  "id": "kinderzimmer",
+  "area": "Kinderzimmer",
+  "name": "Kinderzimmer aufräumen",
+  "icon": "sand-castle",
+  "points": 20,
+  "mode": "nach",
+  "every": 2,
+  "weekday": null,
+  "jokes": [
+   "Irgendwo darunter ist ein Teppich. Alte Karten beweisen es.",
+   "Vorsicht, Bausteine. Vorsicht, noch mehr Bausteine.",
+   "Das Kuscheltier hat dich beobachtet und urteilt."
+  ],
+  "cheer": "Man sieht den Boden! Mach schnell ein Foto.",
+  "zimmer": "kind",
+  "team": false
+ },
+ {
+  "id": "kuscheltiere",
+  "area": "Kinderzimmer",
+  "name": "Kuscheltiere waschen",
+  "icon": "voodoo-doll",
+  "points": 30,
+  "mode": "nach",
+  "every": 60,
+  "weekday": null,
+  "jokes": [
+   "Der Teddy fährt Karussell und findet es würdelos.",
+   "Bitte vorher fragen, wer heute Nacht ohne wen schlafen kann.",
+   "Der Hase war mal weiß. Es gibt Zeugen."
+  ],
+  "cheer": "Alle sauber und flauschig! Der Teddy spricht wieder mit dir.",
+  "zimmer": "kind",
+  "team": false
+ },
+ {
+  "id": "zu_klein",
+  "area": "Kinderzimmer",
+  "name": "Zu kleine Sachen aussortieren",
+  "icon": "shirt",
+  "points": 40,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Gestern passte das noch. Gestern war vor vier Monaten.",
+   "Du wirst bei einem Strampler kurz sentimental. Das zählt als Pause.",
+   "Der eine Schuh ist neu. Der andere ist weg."
+  ],
+  "cheer": "Platz im Schrank! Er hält ungefähr bis zum nächsten Schlussverkauf.",
+  "zimmer": "kind",
+  "team": false
+ },
+ {
+  "id": "winter_fegen",
+  "area": "Wintergarten",
+  "name": "Wintergarten fegen",
+  "icon": "broom",
+  "points": 20,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Drei Blätter, zwei Käfer und ein Rätsel.",
+   "Es ist drinnen, benimmt sich aber wie draußen.",
+   "Der Besen hätte gern Sonnencreme."
+  ],
+  "cheer": "Gefegt! Jetzt kurz hinsetzen und so tun, als wäre Urlaub.",
+  "zimmer": "winter",
+  "team": false
+ },
+ {
+  "id": "winter_scheiben",
+  "area": "Wintergarten",
+  "name": "Wintergarten-Scheiben putzen",
+  "icon": "window",
+  "points": 50,
+  "mode": "nach",
+  "every": 90,
+  "weekday": null,
+  "jokes": [
+   "Einer putzt innen, einer putzt außen, und beide zeigen auf den Fleck.",
+   "Der Streifen ist immer auf der anderen Seite. Immer.",
+   "Der Fürst von Schlierenstein hat hier sehr lange gearbeitet."
+  ],
+  "cheer": "Glasklar! Bitte klebt etwas auf, bevor jemand dagegenläuft.",
+  "zimmer": "winter",
+  "team": true
+ },
+ {
+  "id": "spinnweben",
+  "area": "Wintergarten",
+  "name": "Spinnweben entfernen",
+  "icon": "spider-alt",
+  "points": 20,
+  "mode": "nach",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "Sie hat drei Tage daran gebaut. Sag ihr wenigstens Danke.",
+   "Mit dem Gesicht geht es am schnellsten, aber nicht am schönsten.",
+   "Oben in der Ecke wohnt jemand mit acht Beinen und Mietvertrag."
+  ],
+  "cheer": "Alle Netze sind weg. Das WLAN geht trotzdem noch.",
+  "zimmer": "winter",
+  "team": false
  }
 ]

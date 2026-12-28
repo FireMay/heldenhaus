@@ -7,7 +7,7 @@ import feudel
 KLASSEN = [
  dict(id="krieger", name="Krieger", icon="crossed-swords", gebiet="Müll, Keller, Garage, Draußen", woerter=["müll","tonne","keller","garage","draußen","holz","asche","altglas","getränke","schwer","schrott"],
   kraft="Wuchtschlag", wirkung="Dein nächster Treffer gegen den Boss zählt doppelt.", text="Trägt alles in einem Rutsch rein. Auch wenn die Tüten reißen."),
- dict(id="magier", name="Magier", icon="wizard-staff", gebiet="Wäsche, Technik, Papierkram", woerter=["wäsche","technik","filter","batterie","papier","post","trommel","trockner","computer","steuer"],
+ dict(id="magier", name="Magier", icon="wizard-staff", gebiet="Wäsche, Technik, Papierkram", woerter=["wäsche","technik","filter","schlafzimmer","matratze","batterie","papier","post","trommel","trockner","computer","steuer"],
   kraft="Zeitzauber", wirkung="Verschiebt eine offene Quest auf morgen, ganz ohne schlechtes Gewissen.", text="Weiß, was die Symbole im Pulli bedeuten. Sagt es aber keinem."),
  dict(id="waldlaeufer", name="Waldläufer", icon="bow-arrow", gebiet="Pflanzen, Garten, Einkauf, Auto", woerter=["pflanze","garten","einkauf","rasen","laub","auto","gieß","blume","hecke","haustier"],
   kraft="Spürnase", wirkung="Deine nächste Quest bringt sicher eine Beutekarte.", text="Findet im Supermarkt alles. Außer den Ausgang ohne Schokolade."),
@@ -146,6 +146,21 @@ BOSSE = [
   worte=["Ein Stück Wurzel bleibt im Boden. Es kichert.","Er schickt Löwenzahn vor. Der arme Kerl.","„Ich war zuerst da!“, raschelt es aus dem Beet.","Nur ein Blättchen noch. Es sieht unschuldig aus. Fall nicht darauf rein."],
   ende="Graf Giersch ist bezwungen. Bis Donnerstag.",
   schritte=["Ein Beet jäten","Hecke oder Büsche schneiden","Rasenkanten stechen","Terrassenfugen säubern","Grünschnitt wegbringen"]),
+ dict(id="schnarchula", name="Graf Schnarchula", icon="vampire-dracula", wo="Schlafzimmer auf Vordermann", saison=None,
+  intro="Er schläft am Tag unter dem Bett und nachts darauf. Vor Knoblauch fürchtet er sich nicht, vor frischer Bettwäsche umso mehr. Sein Umhang ist ein Spannbettlaken, und er hat es noch nie ordentlich zusammengelegt.",
+  worte=["Er schnarcht so laut, dass die Nachttischlampe flackert.","Ihr habt das Fenster geöffnet! Er zischt und zieht sich die Decke über den Kopf.","„Nur noch fünf Minuten“, murmelt er. Das sagt er seit 1897.","Unter dem Bett ist gesaugt. Er weiß nicht mehr, wohin mit seinen Pantoffeln."],
+  ende="Graf Schnarchula zerfiel beim Duft frischer Bettwäsche zu Schäfchen. Zählt sie bitte nicht, sonst schlaft ihr ein.",
+  schritte=["Betten frisch beziehen","Matratzen absaugen und wenden","Unter dem Bett saugen","Nachttische ausräumen und abwischen","Kleiderschrank aussortieren"]),
+ dict(id="kuddelmuddel", name="Käpt’n Kuddelmuddel", icon="pirate-captain", wo="Kinderzimmer aufräumen", saison=None,
+  intro="Der Schrecken der sieben Teppiche. Er hat seinen Schatz so gut versteckt, dass er im ganzen Zimmer verteilt liegt. Nachts legt er Bausteine aus und wartet auf nackte Füße.",
+  worte=["„Alle Mann an die Bauklötze!“, brüllt er. Es kommt nur ein Plüschhase.","Ein Stück Fußboden taucht auf! Der Ausguck ruft: „Land in Sicht!“","Er wirft mit Puzzleteilen. Eines fehlt danach. Es fehlt immer eines.","Sein Schiff läuft auf Grund. Der Grund ist sauber, und das kennt er nicht."],
+  ende="Käpt’n Kuddelmuddel strich die Flagge und räumte sie sogar weg. Er kommt wieder, sobald jemand die Kiste mit den Bausteinen umdreht. Also gleich.",
+  schritte=["Alles Spielzeug einsammeln","Bausteine und Puzzles sortieren","Bücher ins Regal räumen","Kuscheltiere waschen","Zu kleine Sachen aussortieren"]),
+ dict(id="schlierenstein", name="Fürst von Schlierenstein", icon="mirror-mirror", wo="Wintergarten auf Hochglanz", saison=None,
+  intro="Er behauptet, die Scheiben seien nicht schmutzig, sondern handsigniert. Bei Sonnenschein sieht man das ganze Ausmaß seines Werks. Deshalb hasst er schönes Wetter und liebt Vorhänge.",
+  worte=["Er haucht an die Scheibe und malt ein Herz hinein. Es ist ihm sehr wichtig.","Ein Sonnenstrahl kommt durch! Der Fürst hält sich ein Kissen vor die Augen.","„Das war ein Original!“, ruft er dem Fensterleder hinterher.","Er klammert sich an den letzten Streifen ganz oben links. Da kommt ja sonst nie einer dran."],
+  ende="Der Fürst von Schlierenstein wurde in einem Zug abgezogen, von oben nach unten und ohne abzusetzen. Zwei Vögel sind seitdem höflich um das Haus herumgeflogen.",
+  schritte=["Scheiben innen putzen","Scheiben außen putzen","Vorhänge ausschütteln oder waschen","Pflanzen pflegen und Verwelktes entfernen","Boden wischen und Spinnweben entfernen"]),
 ]
 SAISON = [
  dict(id="fruehling", name="Frühjahrsputz", icon="flower-emblem", von="03-01", bis="04-30", text="Die Fenster zeigen jetzt, was der Winter mit ihnen gemacht hat."),
@@ -227,8 +242,14 @@ LADEN = [
 LAND = dict(
  staubdrache=("Staubgruft", "Keller", "Organisation"), kalkulus=("Kalkküste", "Bad", "Bad"), sockenhydra=("Sockensumpf", "Waschküche", "Wäsche"),
  fettfleck=("Fettmark", "Küche", "Küche"), muellionaer=("Rumpelberge", "Garage", "Draußen"), filterhexe=("Hexenkuppe", "Dachboden", "Technik und Pflanzen"),
- laubhart=("Laubinsel", "Garten", "Draußen"), nadelgeist=("Nadelforst", "Wohnzimmer", "Wohnen"), pollenkoenigin=("Pollental", "Schlafzimmer", "Wohnen"),
+ laubhart=("Laubinsel", "Garten", "Draußen"), nadelgeist=("Nadelforst", "Wohnzimmer", "Wohnen"), pollenkoenigin=("Pollental", "Fenster", "Wohnen"), schnarchula=("Schnarchgau", "Schlafzimmer", "Schlafzimmer"),
+ kuddelmuddel=("Kuddelbucht", "Kinderzimmer", "Kinderzimmer"), schlierenstein=("Schlieren|stein", "Wintergarten", "Wintergarten"),
  giersch=("Gierschwald", "Beete", "Draußen"), unordnung=("Schublade 3", "Ganz hinten", None))
+
+# Räume, nach denen die App fragt. Alles andere hat jedes Haus. „wasch“ ändert nur den Namen auf der Karte.
+ZIMMER = [("keller", "Keller", "stone-tower"), ("dach", "Dachboden", "witch-face"), ("garage", "Garage", "city-car"), ("wasch", "Waschküche", "clothesline"),
+ ("kind", "Kinderzimmer", "sand-castle"), ("winter", "Wintergarten", "window"), ("garten", "Garten", "oak")]
+BRAUCHT = dict(staubdrache="keller", filterhexe="dach", muellionaer="garage", kuddelmuddel="kind", schlierenstein="winter", laubhart="garten", giersch="garten")
 
 def main(icons=None):
     k = [dict(id=c[1], name=c[2], icon=c[3], rang={"g":"gewöhnlich","s":"selten","l":"legendär"}[c[0]], art=c[4], bereich=c[5], wert=c[6], text=c[7], saison=c[8] if len(c) > 8 else None) for c in KARTEN]
@@ -238,8 +259,10 @@ def main(icons=None):
       missionen=MISSIONEN, begleiter=BEGLEITER, begleiter_stufen=[dict(ab=a,name=n,wirkung=w) for a,n,w in STUFEN_BEGLEITER],
       abzeichen=[dict(id=a,name=b,icon=c,text=d,zaehler=e,ziel=f) for a,b,c,d,e,f in ABZEICHEN],
       laden=[dict(id=a,name=b,icon=c,price=d,text=e,beide=bool(f),titel=bool(g),start=bool(h)) for a,b,c,d,e,f,g,h in LADEN])
+    lex["zimmer"] = [dict(id=a, name=b, icon=c) for a, b, c in ZIMMER]
     for b in lex["bosse"]:
         b["bereich"] = LAND[b["id"]][2]
+        b["zimmer"] = BRAUCHT.get(b["id"])
         assert all(k in lex["geschichten"] for k in (f"vor:{b['id']}", f"nach:{b['id']}", *(f"mitte:{b['id']}:{n}" for n in (1, 2, 3)))), b["id"]
     assert {b["id"] for b in lex["bauten"]} == {b["id"] for b in lex["bosse"] if not b.get("end")} and {a["id"] for a in lex["angriffe"]} == {"eigen", *(b["id"] for b in lex["bosse"])}
     for teil in ("bauten","angriffe","streiche","geheim","ereignisse","klassen","meister","karten","bosse","saison","missionen","begleiter","abzeichen","laden"):

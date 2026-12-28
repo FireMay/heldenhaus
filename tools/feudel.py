@@ -110,6 +110,30 @@ boss("giersch", ("Der Graf ohne Grenzen", [
   ("Verhandlungen", ["Der Graf bietet euch Frieden an und dazu die Hälfte des Beetes. Es ist die Hälfte, die euch sowieso schon gehört. Die andere gehört euch übrigens auch. Er nennt das einen Kompromiss."]),
   ("Ein Stück Wurzel", ["Ihr habt ihn fast! Aber achtet auf das kleine weiße Stück Wurzel dort vorn. Seht ihr, wie unschuldig es pfeift? Kein ehrliches Gemüse pfeift."])],
  ("Wurzelwerk", ["Im letzten Loch steckte eine Flasche mit einer Karte. Alle seine Gänge sind darauf eingezeichnet, und alle führen an denselben Ort: durch die Haustür, über den Flur und geradewegs in die dritte Schublade.", "In die dritte Schublade, Kinder! Lasst die bloß noch zu. Wobei, das ist leicht gesagt. Zu bekommt man sie ja schon lange nicht mehr."]))
+boss("schnarchula", ("Der Graf, der nie ausgeschlafen ist", [
+  "Graf Schnarchula stammt aus einem sehr alten Geschlecht. Es ist so alt, weil dort seit vierhundert Jahren niemand rechtzeitig aufgestanden ist.",
+  "Er beißt übrigens nicht. Er hat es einmal versucht und ist dabei eingenickt. Sein Opfer hat ihn dann zugedeckt und ist leise gegangen.",
+  "Trotzdem ist er gefährlich, denn er steckt an. Wer sich nur kurz zu ihm aufs Bett setzt, wacht drei Stunden später mit einem Kissenabdruck im Gesicht auf. Macht also das Fenster auf, und setzt euch nicht!"]),
+ [("Der Sarg", ["Ich habe ihn gefragt, warum er keinen Sarg hat wie jeder anständige Vampir. Er sagt, er habe einen probegelegen, aber die Matratze sei zu hart gewesen. Er ist Seitenschläfer."]),
+  ("Verwandtenbesuch", ["Heute waren die Hausstaubmilben da, das ist die Familie mütterlicherseits. Es kamen zwei Millionen. Für Kaffee und Kuchen hat trotzdem ein einziger Krümel gereicht."]),
+  ("Er ist wach", ["Ihr habt es geschafft: Er ist wach! Jetzt sitzt er auf der Bettkante, starrt die Wand an und sagt kein Wort. Lasst ihm einen Moment. Montags geht es uns allen so."])],
+ ("Unter dem Kopfkissen", ["Unter seinem Kopfkissen lag ein Gutschein: „Einmal ausschlafen, gültig für immer. Aufräumen könnt ihr auch morgen. Eure G. U.“", "Das ist ihr gemeinster Trick, Kinder. Gegen Schmutz hilft Seife, aber gegen ein warmes Bett hilft gar nichts."]))
+boss("kuddelmuddel", ("Der Schrecken der sieben Teppiche", [
+  "Käpt’n Kuddelmuddel ist über alle sieben Meere gesegelt. Es waren Badewannen, aber die Wellen waren echt.",
+  "Eigentlich ist er ein guter Kerl. Er spielt mit allem, er spielt mit jedem, und er räumt aus Prinzip nichts weg, weil das Spiel ja noch nicht zu Ende ist. Es läuft seit 2019.",
+  "Nehmt euch nachts vor den Bausteinen in Acht. Ich habe erwachsene Männer im Dunkeln Lieder singen hören, die sie vorher gar nicht kannten."]),
+ [("Die Schatzkarte", ["Der Käpt’n hat eine Schatzkarte gemalt, mit einem großen Kreuz darauf. Er hat sie auf die Tapete gemalt. Der Schatz ist vermutlich der Radiergummi."]),
+  ("Meuterei", ["An Bord gibt es eine Meuterei! Die Kuscheltiere verlangen ein Bad und feste Schlafplätze. Der Teddy führt die Verhandlungen. Er hat nur noch ein Auge, aber einen sehr festen Blick."]),
+  ("Land in Sicht", ["Man sieht den Teppich! Der Käpt’n ist ganz aufgeregt. Er hatte vergessen, dass eine Straße mit Zebrastreifen darauf ist, und hat sofort ein Auto geholt. Bleibt bitte stark."])],
+ ("Die Flaschenpost", ["In einer Trinkflasche unter dem Bett steckte eine Nachricht. Sie war klebrig, aber lesbar: „Lass ruhig alles liegen, Käpt’n. Wer spielt, der muss nicht aufräumen. Deine Tante G. U.“", "Sie gibt sich jetzt schon als Tante aus! Und noch etwas, Kinder: Falls ihr hinten in der Flasche etwas Lebendiges seht, dann war das einmal Milch."]))
+boss("schlierenstein", ("Der Künstler am Glas", [
+  "Der Fürst von Schlierenstein hält sich für den größten Glasmaler unserer Zeit. Er arbeitet ausschließlich mit den Fingern, und vorher isst er immer ein Butterbrot.",
+  "Seine Karriere begann mit einer einzigen Nase an einer einzigen Scheibe. Heute umfasst sein Werk jede Wand des Wintergartens, und zwar beidseitig. Die Vögel haben die Außenseite beigesteuert. Er nennt es eine Gemeinschaftsausstellung.",
+  "Mit der Pollenkönigin hat er sich übrigens überworfen. Sie hat eines seiner Bilder gelb übermalt. Er spricht seitdem von Vandalismus, und sie spricht von einer Verbesserung."]),
+ [("Die Vernissage", ["Heute hat der Fürst zur Ausstellung geladen. Es kamen eine Spinne und zwei tote Fliegen. Die Fliegen waren schon da. Die Spinne fand es sehr ansprechend, vor allem die Fliegen."]),
+  ("Das Selbstbildnis", ["Er hat ein Selbstbildnis gemalt, indem er mit dem Gesicht gegen die Scheibe gelaufen ist. Er behauptet, es sei Absicht gewesen. Das Glas war an dieser Stelle frisch geputzt, und er hat es schlicht nicht gesehen."]),
+  ("Durchblick", ["Man kann wieder hinausschauen! Der Fürst steht davor und ist ganz still geworden. „Da ist ja ein Garten“, hat er gesagt. Ich glaube, er hat ihn all die Jahre für ein Gemälde gehalten."])],
+ ("Die Widmung", ["Ganz oben links, wo nie jemand hinkommt, stand eine Widmung im Staub: „Für meinen liebsten Künstler. Lass niemanden mit einem Lappen an dein Werk. In Verehrung, G. U.“", "Niemanden mit einem Lappen! Kinder, ich nehme so etwas normalerweise nicht persönlich. Aber heute mache ich eine Ausnahme."]))
 boss("unordnung", ("Die dritte Schublade", [
   "So, Kinder. Jetzt sitzt ihr wieder genau dort, wo wir angefangen haben. Nur habt ihr dieses Mal vorher gewischt. Ich bin sehr stolz auf euch.",
   "Ihr wisst inzwischen, wo sie wohnt. Sie sitzt in der dritten Schublade zwischen den Gummibändern, den leeren Batterien und dem Schlüssel, zu dem es keine Tür gibt. Man nennt sie die Große Unordnung.",

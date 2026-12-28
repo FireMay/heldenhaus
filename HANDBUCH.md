@@ -53,6 +53,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Liegen geblieben:** Jeder Tag Verspätung macht eine Quest um 10 % wertvoller, bis höchstens 50 %. Strafen gibt es keine.
 - **Vertippt?** Eine halbe Stunde lang lässt sie sich zurücknehmen, gleich in der Meldung unten oder später in der Chronik. Nicht mehr geht es, wenn sie einen Boss besiegt oder eine Mission beendet hat oder das Gold daraus schon ausgegeben ist.
 - **Zusammen gemacht:** Quest antippen und den Mitstreiter wählen. Stimmt er zu, bekommt jeder die Hälfte der Punkte.
+- **Team-Quests:** Für alles, was man besser zu zweit macht, zum Beispiel Fenster putzen. Hak beim Bearbeiten „Machen wir zusammen“ an. Erledigt ihr sie gemeinsam, bekommt jeder die vollen Punkte.
 - **Kopfgeld:** Keine Lust auf eine Quest? Leg 5 bis 200 Gold drauf. Wer sie erledigt, bekommt es. Machst du sie doch selbst, bekommst du dein Gold zurück.
 - **Rettung:** Schaffst du etwas nicht, ruf über die Quest um Hilfe. Der Retter bekommt alle Punkte, du die Hälfte dazu.
 - **Ohne Netz:** Abhaken geht auch im Keller. Die App trägt es nach, sobald sie wieder Verbindung hat.
@@ -144,7 +145,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Kombo:** Trefft ihr ihn am selben Tag alle, gibt es 15 Schaden extra.
 - **Wann er fällt:** Erst wenn alle Teile erledigt sind. Vorher klammert er sich an die letzten 10 Lebenspunkte. Teile, die es bei euch nicht gibt, könnt ihr löschen.
 - **Belohnung:** Für jeden 50 Punkte, 60 Gold und mindestens eine seltene Karte. Nach 60 Tagen könnt ihr denselben Boss wieder herausfordern.
-- **Jahreszeiten:** Vier der zehn Bosse kommen nur zu ihrer Zeit: im Frühling, im Sommer, im Herbst und nach Weihnachten.
+- **Jahreszeiten:** Vier Bosse kommen nur zu ihrer Zeit: im Frühling, im Sommer, im Herbst und nach Weihnachten.
 - **Eigene Bosse:** Macht aus einem echten Projekt einen Gegner. Ihr bestimmt Name, Bild, Geschichte und drei bis zehn Teile. Je mehr Teile, desto zäher.
 - **Boss-Briefe:** Ignoriert ihr einen Boss drei Tage lang, schreibt er. Meistens beleidigt.
 
@@ -159,11 +160,12 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/karte.jpg" width="250" alt="Die Landkarte">
 
 - **Das besetzte Haus:** Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern.
+- **Eure Räume:** Beim Einrichten fragt die App, was ihr habt: Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten oder Garten. Fehlt ein Raum, fehlt auch sein Boss. Umbauen geht jederzeit unter „Held“.
 - **Die Farben:** Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit.
 - **Befreien:** Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“.
 - **Dunkle Wolken:** Nach 60 Tagen darf ein Boss es noch einmal versuchen. Das Land bleibt trotzdem eures, auch wenn ihr ihn warten lasst.
 - **Neue Inseln:** Baut ihr einen eigenen Boss, taucht er als Insel im Meer auf. Die Karte zeigt die sechs neuesten.
-- **Das ganze Haus:** Sind alle zehn Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr.
+- **Das ganze Haus:** Sind alle eure Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr.
 - **Das Land mit dem Fragezeichen:** Dazu sagt Opa Feudel nichts.
 
 [Zurück zum Inhalt](#inhalt)
@@ -188,6 +190,9 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Baumhaus:** Garten: Einmal pro Woche heckt ihr dort etwas aus: eine Streichkarte für jeden.
 - **Kaminzimmer:** Wohnzimmer: Quests, die ihr zusammen erledigt, bringen jedem 5 Punkte extra.
 - **Himmelbett:** Schlafzimmer: Deine erste Quest am Tag bringt 5 Punkte extra.
+- **Bienenhaus:** Fenster: Überfällige Quests bringen 5 Punkte extra.
+- **Piratenschiff:** Kinderzimmer: Einmal pro Woche stecht ihr in See: Die nächste Quest bringt jedem sicher Beute.
+- **Orangerie:** Wintergarten: Einmal pro Woche darfst du eine Quest auf morgen verschieben.
 - **Kräutergarten:** Beete: Einmal pro Woche kocht ihr Kräutertee: 25 % mehr Punkte für alle bis Mitternacht.
 - **Kommt der Boss zurück?** Das Bauwerk bleibt stehen. So viel Anstand haben sie.
 

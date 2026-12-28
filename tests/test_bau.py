@@ -1,7 +1,7 @@
 import json
 from datetime import timedelta
 import pytest
-from test_engine import LEX, N, START, add, do, game
+from test_engine import LEX, N, START, add, do, game, task
 from test_welt import H, done
 from custom_components.heldenhaus.engine import Game
 from custom_components.heldenhaus.fehler import GameError
@@ -62,3 +62,24 @@ def test_angriff():
 def test_alter_stand():
     g = game(); s = json.loads(json.dumps(g.state)); [s.pop(k) for k in ("fund", "builds", "specials", "spoon", "attack")]
     g = Game(s, START, LEX); json.dumps(g.view("n", N)); done(g, "n", add(g))
+
+def test_raeume():
+    g = game(); ids = lambda: {b["id"] for b in g.view("n", N)["bosses"]}; assert g.view("n", N)["rooms"] is None and len(ids()) == 13
+    fail("ungueltig", g, "n", "rooms", rooms=["turm"]); do(g, "n", "rooms", rooms=["wasch"]); assert ids() == {"kalkulus", "sockenhydra", "fettfleck", "nadelgeist", "pollenkoenigin", "schnarchula"}
+    fail("ruht", g, "n", "boss_start", boss="staubdrache"); do(g, "n", "rooms", rooms=["keller", "kind"]); do(g, "n", "boss_start", boss="staubdrache"); fail("besetzt", g, "n", "rooms", rooms=["kind"])
+    do(g, "n", "boss_flee"); frei(g, **{k: 0 for k in ids() - {"kuddelmuddel"}}); r = do(g, "n", "rooms", rooms=["keller"]); assert r["house"] and g.state["house_free"]
+    assert not do(g, "n", "rooms", rooms=[z["id"] for z in LEX["zimmer"]])["house"] and g.view("n", N)["rooms"][0] == "keller"
+    g = game(); assert not do(g, "n", "rooms", rooms=[])["house"] and len(g.lands()) == 6
+
+def test_team_quest():
+    g = game(); t = add(g, area="X", team=True); do(g, "n", "together", task=t, due=task(g, t)["due"], **{"with": "h1"}); r = do(g, "m", "confirm", id=list(g.state["pending"])[0])
+    assert H(g, "n")["xp"] == H(g, "m")["xp"] == 20 and r["points"] == 20
+    t = add(g, area="X"); do(g, "n", "together", task=t, due=task(g, t)["due"], **{"with": "h1"}); do(g, "m", "confirm", id=list(g.state["pending"])[0]); assert H(g, "n")["xp"] == 30
+    d = {**{k: task(g, t)[k] for k in ("name", "area", "icon", "points", "mode", "every", "weekday", "jokes", "cheer")}, "team": True}; do(g, "n", "task_edit", task=t, data=d); assert task(g, t)["team"]
+    d.pop("team"); do(g, "n", "task_edit", task=t, data=d); assert task(g, t)["team"]  # ältere App kennt das Feld nicht
+    do(g, "n", "starter", ids=["fenster", "saugen"]); s = json.loads(json.dumps(g.state)); [x.pop("team") for x in s["tasks"].values()]; g = Game(s, START, LEX); assert {x["source"]: x["team"] for x in g.state["tasks"].values() if x["source"]} == {"fenster": True, "saugen": False}
+
+def test_neue_besonderheiten():
+    g = game(); frei(g, schlierenstein=3, kuddelmuddel=3, pollenkoenigin=3); t = add(g, area="X"); do(g, "n", "special", land="schlierenstein", task=t); assert task(g, t)["due"] == (N.date() + timedelta(days=1)).isoformat()
+    fail("verbraucht", g, "n", "special", land="schlierenstein", task=add(g)); do(g, "m", "special", land="schlierenstein", task=add(g)); do(g, "n", "special", land="kuddelmuddel"); assert H(g, "m")["nose"]
+    q = {"area": "X", "boss": None, "due": N.date().isoformat()}; a = g._gain("n", q, 20, N)[0]; assert g._gain("n", {**q, "due": "2026-12-01"}, 20, N)[0] == a + 5

@@ -100,7 +100,7 @@ def test_team_rest():
     assert task(g, a)["due"] == "2027-01-07"; assert datetime.fromisoformat(task(g, b)["due"]).weekday() == 5
 
 def test_starter():
-    g = game(); r = do(g, "n", "starter", ids=[i["id"] for i in START] + ["quatsch", 5]); assert r["added"] == 40
+    g = game(); r = do(g, "n", "starter", ids=[i["id"] for i in START] + ["quatsch", 5]); assert r["added"] == len(START)
     assert do(g, "m", "starter", ids=["klo"])["added"] == 0
     n = sum(x["open"] for x in g.view("n", N)["tasks"]); print("offen am ersten Tag", n); assert 4 <= n <= 12
     json.dumps(g.state)

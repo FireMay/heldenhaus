@@ -28,7 +28,7 @@ HERO = {
 WORLD = {
     "rewards": None, "vouchers": [], "boss": None, "boss_done": {}, "missions": {}, "mission_last": {},
     "chapters": [], "week": None, "trades": {}, "tags": {}, "xp_day": None, "team_gold_day": None, "cheer_day": None,
-    "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None, "house_free": None,
+    "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None, "house_free": None, "rooms": None,
     "fund": 0, "builds": {}, "specials": {}, "spoon": {"land": None, "n": 0, "next": None}, "attack": None,
 }
 HP_PER_STEP, BOSS_STEP, BOSS_REST, COMBO = 60, 40, 10, 15
@@ -37,6 +37,7 @@ RARITY = (("gewöhnlich", 70), ("selten", 25), ("legendär", 5))
 SELL = {"gewöhnlich": 5, "selten": 15, "legendär": 50}
 WAIT_DAYS = 30
 HOUSE_TITLE = "Hausmacht"
+TEAM_TASKS = ("fenster", "garage", "keller")  # Startpaket-Aufgaben, die schon vor Version 0.7 da waren
 
 
 def monday(day: date) -> date:
@@ -61,6 +62,7 @@ class Welt(Bau, Geschichte):
         for task in state["tasks"].values():
             for key in ("bounty", "help", "boss"):
                 task.setdefault(key, None)
+            task.setdefault("team", task["source"] in TEAM_TASKS)
         if state["rewards"] is None:
             state["rewards"] = {r["id"]: self._reward_from(r) for r in self.lex["laden"] if r["start"]}
         self.state = state
@@ -143,6 +145,8 @@ class Welt(Bau, Geschichte):
         if day in (hero["gold_day"], self.state["team_gold_day"]):
             gold *= 2
         fresh = 5 if self._built("ausgeschlafen") and self._first_today(uid, now) else 0
+        if task.get("due") and task["due"] < day and self._built("fleiss"):
+            fresh += 5
         return (share * factor + 50) // 100 + fresh, gold
 
     def _land_gold(self) -> dict[str, int]:
@@ -621,6 +625,8 @@ class Welt(Bau, Geschichte):
         for item in self.lex["bosse"]:
             if item.get("end") and not self._final_open():
                 continue  # Der Endboss bleibt geheim. Auch ältere Apps kennen ihn nicht.
+            if not self._has_room(item["zimmer"]):
+                continue
             done = self.state["boss_done"].get(item["id"])
             free = not item["saison"] or bool(season and season["id"] == item["saison"])
             if item["id"] == "nadelgeist" and today.month == 12 and today.day < 27:
@@ -722,15 +728,42 @@ class Welt(Bau, Geschichte):
         known = self._different_bosses()
         if new and not item.get("own") and not item.get("end") and known <= len(self.lex["geheimnis"]):
             self._tell(self.lex["geheimnis"][known - 1], now)
-        if not self.state["house_free"] and all(b["id"] in self.state["boss_done"] for b in self.lex["bosse"] if not b.get("end")):
-            self.state["house_free"] = today
+        if self._house_done(now):
             result["house"] = True
-            for hero in self.state["heroes"].values():
-                if HOUSE_TITLE not in hero["titles"]:
-                    hero["titles"].append(HOUSE_TITLE)
-            self._event("sieg", "Das Haus ist frei", "In jedem Zimmer weht die Fahne der Helden. Die in der Küche ist ein Geschirrtuch.", now)
-            self._tell("haus_frei", now)
         return result
+
+    def _house_done(self, now: datetime) -> bool:
+        """Sind alle Länder frei, die es in diesem Haus gibt? Gefeiert wird nur einmal."""
+        if self.state["house_free"] or not all(b["id"] in self.state["boss_done"] for b in self.lands()):
+            return False
+        self.state["house_free"] = now.date().isoformat()
+        for hero in self.state["heroes"].values():
+            if HOUSE_TITLE not in hero["titles"]:
+                hero["titles"].append(HOUSE_TITLE)
+        self._event("sieg", "Das Haus ist frei", "In jedem Zimmer weht die Fahne der Helden. Die in der Küche ist ein Geschirrtuch.", now)
+        self._tell("haus_frei", now)
+        return True
+
+    # --------------------------------------------------------------- Räume
+
+    def _has_room(self, room: str | None) -> bool:
+        """Solange niemand gefragt wurde, gibt es alle Räume."""
+        return room is None or self.state["rooms"] is None or room in self.state["rooms"]
+
+    def lands(self) -> list[dict[str, Any]]:
+        """Die Bosse aller Länder auf der Karte dieses Hauses, ohne den Endboss."""
+        return [b for b in self.lex["bosse"] if not b.get("end") and self._has_room(b["zimmer"])]
+
+    def _op_rooms(self, uid: str, op: dict[str, Any], now: datetime) -> dict[str, Any]:
+        rooms, known = op.get("rooms"), [r["id"] for r in self.lex["zimmer"]]
+        if not isinstance(rooms, list) or any(r not in known for r in rooms):
+            raise GameError("ungueltig", "Diesen Raum gibt es nicht einmal auf dem Bauplan.")
+        boss = self.state["boss"]
+        needs = self._boss_item(boss["id"]).get("zimmer") if boss else None
+        if needs and needs not in rooms:
+            raise GameError("besetzt", "In diesem Raum wird gerade gekämpft. Erst den Boss besiegen, dann umbauen.")
+        self.state["rooms"] = [r for r in known if r in rooms]
+        return {"house": bool(self.state["boss_done"]) and self._house_done(now)}
 
     @staticmethod
     def _boss_stage(boss: dict[str, Any]) -> int:
@@ -901,6 +934,7 @@ class Welt(Bau, Geschichte):
             },
             "bosses": self.boss_list(today),
             "house": {"gold": self._land_gold(), "free": state["house_free"]},
+            "rooms": state["rooms"],
             "missions": {
                 k: {**m, **({"done": {ref[u]: n for u, n in m["done"].items() if u in ref}} if k == "blitz" else {}),
                     **({"done": {t: [ref[u] for u in w if u in ref] for t, w in m["done"].items()}} if k == "doppelschlag" else {})}

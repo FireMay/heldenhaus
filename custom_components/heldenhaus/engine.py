@@ -294,7 +294,8 @@ class Game(Welt):
         today, tail = now.date(), len(self.state["log"])
         known = {s["id"] for s in self.state["story"]}
         previous = {k: task[k] for k in ("due", "last_done", "last_by", "archived")}
-        share = points if len(who) == 1 else -(-points // len(who))
+        # Team-Quests sind für zwei gedacht: Jeder bekommt die vollen Punkte
+        share = points if len(who) == 1 or task["team"] else -(-points // len(who))
         levels = {uid: self._level(uid) for uid in self.state["heroes"]}
         gold_before = {uid: self.state["heroes"][uid]["gold"] for uid in who}
         heroes_before = {}
@@ -493,6 +494,7 @@ class Game(Welt):
         if scope == "punkte":
             fresh["rewards"] = self.state["rewards"]
             fresh["own_bosses"] = self.state["own_bosses"]
+            fresh["rooms"] = self.state["rooms"]
             fresh["tasks"] = {
                 k: {**t, "last_done": None, "last_by": None, "bounty": None, "help": None}
                 for k, t in self.state["tasks"].items()
@@ -535,6 +537,7 @@ class Game(Welt):
             "weekday": weekday,
             "jokes": [j for j in (_text(j, 160, "Spruch", False) for j in jokes[:5]) if j],
             "cheer": _text(data.get("cheer"), 160, "Spruch", required=False),
+            "team": bool(data.get("team", old["team"] if old else False)),
         }
         rhythm = ("mode", "every", "weekday")
         if old and all(old[k] == task[k] for k in rhythm):
@@ -567,6 +570,7 @@ class Game(Welt):
             "bounty": None,
             "help": None,
             "boss": None,
+            "team": False,
             **clean,
         }
         self.state["tasks"][key] = task

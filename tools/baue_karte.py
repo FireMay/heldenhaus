@@ -6,7 +6,7 @@ out = src.replace("__DRACHE__", json.dumps(sym["spiked-dragon-head"]))
 (r / "karte/zuhause-heldenhaus.js").write_text(out); print(len(out))
 # Landkarte: nimmt die Zeichenroutinen der App und liefert sie mit der Integration aus
 land = (r / "app/src/main/assets/land.js").read_text()
-land = land[land.index("const landI="):land.index("function kartenblick")]
+land = land[land.index("/* Räume dieses Hauses."):land.index("function kartenblick")]
 karte = (r / "app/src/main/assets/karte.js").read_text().split("\n", 1)[1].strip()
 lex = json.loads((r / "custom_components/heldenhaus/lexikon.json").read_text())
 laender = json.loads(karte[karte.index("=") + 1:].rstrip(";"))["laender"]

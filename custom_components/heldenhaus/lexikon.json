@@ -370,6 +370,105 @@
     "In die dritte Schublade, Kinder! Lasst die bloß noch zu. Wobei, das ist leicht gesagt. Zu bekommt man sie ja schon lange nicht mehr."
    ]
   },
+  "vor:schnarchula": {
+   "title": "Der Graf, der nie ausgeschlafen ist",
+   "text": [
+    "Graf Schnarchula stammt aus einem sehr alten Geschlecht. Es ist so alt, weil dort seit vierhundert Jahren niemand rechtzeitig aufgestanden ist.",
+    "Er beißt übrigens nicht. Er hat es einmal versucht und ist dabei eingenickt. Sein Opfer hat ihn dann zugedeckt und ist leise gegangen.",
+    "Trotzdem ist er gefährlich, denn er steckt an. Wer sich nur kurz zu ihm aufs Bett setzt, wacht drei Stunden später mit einem Kissenabdruck im Gesicht auf. Macht also das Fenster auf, und setzt euch nicht!"
+   ]
+  },
+  "mitte:schnarchula:1": {
+   "title": "Der Sarg",
+   "text": [
+    "Ich habe ihn gefragt, warum er keinen Sarg hat wie jeder anständige Vampir. Er sagt, er habe einen probegelegen, aber die Matratze sei zu hart gewesen. Er ist Seitenschläfer."
+   ]
+  },
+  "mitte:schnarchula:2": {
+   "title": "Verwandtenbesuch",
+   "text": [
+    "Heute waren die Hausstaubmilben da, das ist die Familie mütterlicherseits. Es kamen zwei Millionen. Für Kaffee und Kuchen hat trotzdem ein einziger Krümel gereicht."
+   ]
+  },
+  "mitte:schnarchula:3": {
+   "title": "Er ist wach",
+   "text": [
+    "Ihr habt es geschafft: Er ist wach! Jetzt sitzt er auf der Bettkante, starrt die Wand an und sagt kein Wort. Lasst ihm einen Moment. Montags geht es uns allen so."
+   ]
+  },
+  "nach:schnarchula": {
+   "title": "Unter dem Kopfkissen",
+   "text": [
+    "Unter seinem Kopfkissen lag ein Gutschein: „Einmal ausschlafen, gültig für immer. Aufräumen könnt ihr auch morgen. Eure G. U.“",
+    "Das ist ihr gemeinster Trick, Kinder. Gegen Schmutz hilft Seife, aber gegen ein warmes Bett hilft gar nichts."
+   ]
+  },
+  "vor:kuddelmuddel": {
+   "title": "Der Schrecken der sieben Teppiche",
+   "text": [
+    "Käpt’n Kuddelmuddel ist über alle sieben Meere gesegelt. Es waren Badewannen, aber die Wellen waren echt.",
+    "Eigentlich ist er ein guter Kerl. Er spielt mit allem, er spielt mit jedem, und er räumt aus Prinzip nichts weg, weil das Spiel ja noch nicht zu Ende ist. Es läuft seit 2019.",
+    "Nehmt euch nachts vor den Bausteinen in Acht. Ich habe erwachsene Männer im Dunkeln Lieder singen hören, die sie vorher gar nicht kannten."
+   ]
+  },
+  "mitte:kuddelmuddel:1": {
+   "title": "Die Schatzkarte",
+   "text": [
+    "Der Käpt’n hat eine Schatzkarte gemalt, mit einem großen Kreuz darauf. Er hat sie auf die Tapete gemalt. Der Schatz ist vermutlich der Radiergummi."
+   ]
+  },
+  "mitte:kuddelmuddel:2": {
+   "title": "Meuterei",
+   "text": [
+    "An Bord gibt es eine Meuterei! Die Kuscheltiere verlangen ein Bad und feste Schlafplätze. Der Teddy führt die Verhandlungen. Er hat nur noch ein Auge, aber einen sehr festen Blick."
+   ]
+  },
+  "mitte:kuddelmuddel:3": {
+   "title": "Land in Sicht",
+   "text": [
+    "Man sieht den Teppich! Der Käpt’n ist ganz aufgeregt. Er hatte vergessen, dass eine Straße mit Zebrastreifen darauf ist, und hat sofort ein Auto geholt. Bleibt bitte stark."
+   ]
+  },
+  "nach:kuddelmuddel": {
+   "title": "Die Flaschenpost",
+   "text": [
+    "In einer Trinkflasche unter dem Bett steckte eine Nachricht. Sie war klebrig, aber lesbar: „Lass ruhig alles liegen, Käpt’n. Wer spielt, der muss nicht aufräumen. Deine Tante G. U.“",
+    "Sie gibt sich jetzt schon als Tante aus! Und noch etwas, Kinder: Falls ihr hinten in der Flasche etwas Lebendiges seht, dann war das einmal Milch."
+   ]
+  },
+  "vor:schlierenstein": {
+   "title": "Der Künstler am Glas",
+   "text": [
+    "Der Fürst von Schlierenstein hält sich für den größten Glasmaler unserer Zeit. Er arbeitet ausschließlich mit den Fingern, und vorher isst er immer ein Butterbrot.",
+    "Seine Karriere begann mit einer einzigen Nase an einer einzigen Scheibe. Heute umfasst sein Werk jede Wand des Wintergartens, und zwar beidseitig. Die Vögel haben die Außenseite beigesteuert. Er nennt es eine Gemeinschaftsausstellung.",
+    "Mit der Pollenkönigin hat er sich übrigens überworfen. Sie hat eines seiner Bilder gelb übermalt. Er spricht seitdem von Vandalismus, und sie spricht von einer Verbesserung."
+   ]
+  },
+  "mitte:schlierenstein:1": {
+   "title": "Die Vernissage",
+   "text": [
+    "Heute hat der Fürst zur Ausstellung geladen. Es kamen eine Spinne und zwei tote Fliegen. Die Fliegen waren schon da. Die Spinne fand es sehr ansprechend, vor allem die Fliegen."
+   ]
+  },
+  "mitte:schlierenstein:2": {
+   "title": "Das Selbstbildnis",
+   "text": [
+    "Er hat ein Selbstbildnis gemalt, indem er mit dem Gesicht gegen die Scheibe gelaufen ist. Er behauptet, es sei Absicht gewesen. Das Glas war an dieser Stelle frisch geputzt, und er hat es schlicht nicht gesehen."
+   ]
+  },
+  "mitte:schlierenstein:3": {
+   "title": "Durchblick",
+   "text": [
+    "Man kann wieder hinausschauen! Der Fürst steht davor und ist ganz still geworden. „Da ist ja ein Garten“, hat er gesagt. Ich glaube, er hat ihn all die Jahre für ein Gemälde gehalten."
+   ]
+  },
+  "nach:schlierenstein": {
+   "title": "Die Widmung",
+   "text": [
+    "Ganz oben links, wo nie jemand hinkommt, stand eine Widmung im Staub: „Für meinen liebsten Künstler. Lass niemanden mit einem Lappen an dein Werk. In Verehrung, G. U.“",
+    "Niemanden mit einem Lappen! Kinder, ich nehme so etwas normalerweise nicht persönlich. Aber heute mache ich eine Ausnahme."
+   ]
+  },
   "vor:unordnung": {
    "title": "Die dritte Schublade",
    "text": [
@@ -1069,7 +1168,7 @@
    "knopf": null
   },
   {
-   "id": "pollenkoenigin",
+   "id": "schnarchula",
    "name": "Himmelbett",
    "icon": "bed",
    "stufen": [
@@ -1080,6 +1179,45 @@
    "art": "ausgeschlafen",
    "wirkung": "Deine erste Quest am Tag bringt 5 Punkte extra.",
    "knopf": null
+  },
+  {
+   "id": "pollenkoenigin",
+   "name": "Bienenhaus",
+   "icon": "beehive",
+   "stufen": [
+    "Eine Holzkiste mit einem Schild: „Bienen bitte hier entlang“. Bisher kam eine Hummel.",
+    "Es summt! Die Hummel wurde zur Geschäftsführerin befördert.",
+    "Ein ganzes Volk mit Königin, Honig und Pausenregelung. Fleißiger wird es in diesem Haus nicht mehr."
+   ],
+   "art": "fleiss",
+   "wirkung": "Überfällige Quests bringen 5 Punkte extra.",
+   "knopf": null
+  },
+  {
+   "id": "kuddelmuddel",
+   "name": "Piratenschiff",
+   "icon": "galleon",
+   "stufen": [
+    "Ein Wäschekorb mit Besenstiel als Mast. Er schwimmt nicht, aber er fährt überallhin.",
+    "Jetzt mit Segel und Steuerrad! Der Anker ist ein Teddy, und er nimmt es gelassen.",
+    "Drei Masten, zwölf Kanonen und ein Süßigkeitenschrank mit Zahlenschloss. Die Zahl kennt jeder."
+   ],
+   "art": "schatzsuche",
+   "wirkung": "Einmal pro Woche stecht ihr in See: Die nächste Quest bringt jedem sicher Beute.",
+   "knopf": "Auf Schatzsuche gehen"
+  },
+  {
+   "id": "schlierenstein",
+   "name": "Orangerie",
+   "icon": "fruit-tree",
+   "stufen": [
+    "Ein Zitronenbaum aus dem Baumarkt. Er trägt eine Frucht, und an der hängt noch das Preisschild.",
+    "Drei Bäume und eine Bank. Auf der Bank sitzt meistens jemand, der nur kurz gießen wollte.",
+    "Eine Orangerie wie bei Hofe. Es duftet nach Blüten, und die Zeit vergeht hier merklich langsamer."
+   ],
+   "art": "aufschub",
+   "wirkung": "Einmal pro Woche darfst du eine Quest auf morgen verschieben.",
+   "knopf": "Eine Quest verschieben"
   },
   {
    "id": "giersch",
@@ -1188,6 +1326,39 @@
    "fertig": "Das Gelb ist weg! Ihre Majestät ist verschnupft. Endlich einmal sie."
   },
   {
+   "id": "schnarchula",
+   "farbe": "#3a3346",
+   "icons": [
+    "bat",
+    "pillow"
+   ],
+   "titel": "Graf Schnarchula hat das Licht ausgemacht!",
+   "text": "Es ist stockfinster, und irgendwo unter der Decke schnarcht es.",
+   "fertig": "Es werde Licht! Der Graf dreht sich um und bittet um fünf Minuten."
+  },
+  {
+   "id": "kuddelmuddel",
+   "farbe": "#b5563c",
+   "icons": [
+    "o-brick",
+    "t-brick",
+    "l-brick"
+   ],
+   "titel": "Der Käpt’n hat die Kiste umgekippt!",
+   "text": "Eure Quests liegen unter ungefähr neunhundert Bausteinen.",
+   "fertig": "Alles wieder in der Kiste! Einen Baustein findet ihr heute Nacht. Mit dem Fuß."
+  },
+  {
+   "id": "schlierenstein",
+   "farbe": "#93a5a8",
+   "icons": [
+    "finger-print"
+   ],
+   "titel": "Der Fürst hat sich verewigt!",
+   "text": "Er war mit fettigen Fingern an euren Quests und nennt es sein Spätwerk.",
+   "fertig": "Streifenfrei! Der Fürst weint um sein Spätwerk. Es tropft, bitte noch einmal nachwischen."
+  },
+  {
    "id": "giersch",
    "farbe": "#3f5a25",
    "icons": [
@@ -1252,6 +1423,8 @@
     "wäsche",
     "technik",
     "filter",
+    "schlafzimmer",
+    "matratze",
     "batterie",
     "papier",
     "post",
@@ -2104,7 +2277,8 @@
     "Keller durchsaugen",
     "Den Rest wegbringen"
    ],
-   "bereich": "Organisation"
+   "bereich": "Organisation",
+   "zimmer": "keller"
   },
   {
    "id": "kalkulus",
@@ -2127,7 +2301,8 @@
     "Fugen schrubben",
     "Abfluss befreien"
    ],
-   "bereich": "Bad"
+   "bereich": "Bad",
+   "zimmer": null
   },
   {
    "id": "sockenhydra",
@@ -2150,7 +2325,8 @@
     "Einen Schrank ausmisten",
     "Aussortiertes weggeben"
    ],
-   "bereich": "Wäsche"
+   "bereich": "Wäsche",
+   "zimmer": null
   },
   {
    "id": "fettfleck",
@@ -2173,7 +2349,8 @@
     "Mikrowelle auswischen",
     "Gewürze und Vorräte ausmisten"
    ],
-   "bereich": "Küche"
+   "bereich": "Küche",
+   "zimmer": null
   },
   {
    "id": "muellionaer",
@@ -2196,7 +2373,8 @@
     "Werkzeug aufhängen",
     "Eine Fuhre zum Wertstoffhof"
    ],
-   "bereich": "Draußen"
+   "bereich": "Draußen",
+   "zimmer": "garage"
   },
   {
    "id": "filterhexe",
@@ -2219,7 +2397,8 @@
     "Sieb der Waschmaschine leeren",
     "Rauchmelder prüfen"
    ],
-   "bereich": "Technik und Pflanzen"
+   "bereich": "Technik und Pflanzen",
+   "zimmer": "dach"
   },
   {
    "id": "laubhart",
@@ -2242,7 +2421,8 @@
     "Gartenmöbel einräumen",
     "Laubsäcke wegbringen"
    ],
-   "bereich": "Draußen"
+   "bereich": "Draußen",
+   "zimmer": "garten"
   },
   {
    "id": "nadelgeist",
@@ -2265,7 +2445,8 @@
     "Baum rausbringen",
     "Nadeln saugen"
    ],
-   "bereich": "Wohnen"
+   "bereich": "Wohnen",
+   "zimmer": null
   },
   {
    "id": "pollenkoenigin",
@@ -2288,7 +2469,8 @@
     "Gardinen oder Rollos säubern",
     "Terrasse oder Balkon fegen"
    ],
-   "bereich": "Wohnen"
+   "bereich": "Wohnen",
+   "zimmer": null
   },
   {
    "id": "giersch",
@@ -2311,7 +2493,80 @@
     "Terrassenfugen säubern",
     "Grünschnitt wegbringen"
    ],
-   "bereich": "Draußen"
+   "bereich": "Draußen",
+   "zimmer": "garten"
+  },
+  {
+   "id": "schnarchula",
+   "name": "Graf Schnarchula",
+   "icon": "vampire-dracula",
+   "wo": "Schlafzimmer auf Vordermann",
+   "saison": null,
+   "intro": "Er schläft am Tag unter dem Bett und nachts darauf. Vor Knoblauch fürchtet er sich nicht, vor frischer Bettwäsche umso mehr. Sein Umhang ist ein Spannbettlaken, und er hat es noch nie ordentlich zusammengelegt.",
+   "worte": [
+    "Er schnarcht so laut, dass die Nachttischlampe flackert.",
+    "Ihr habt das Fenster geöffnet! Er zischt und zieht sich die Decke über den Kopf.",
+    "„Nur noch fünf Minuten“, murmelt er. Das sagt er seit 1897.",
+    "Unter dem Bett ist gesaugt. Er weiß nicht mehr, wohin mit seinen Pantoffeln."
+   ],
+   "ende": "Graf Schnarchula zerfiel beim Duft frischer Bettwäsche zu Schäfchen. Zählt sie bitte nicht, sonst schlaft ihr ein.",
+   "schritte": [
+    "Betten frisch beziehen",
+    "Matratzen absaugen und wenden",
+    "Unter dem Bett saugen",
+    "Nachttische ausräumen und abwischen",
+    "Kleiderschrank aussortieren"
+   ],
+   "bereich": "Schlafzimmer",
+   "zimmer": null
+  },
+  {
+   "id": "kuddelmuddel",
+   "name": "Käpt’n Kuddelmuddel",
+   "icon": "pirate-captain",
+   "wo": "Kinderzimmer aufräumen",
+   "saison": null,
+   "intro": "Der Schrecken der sieben Teppiche. Er hat seinen Schatz so gut versteckt, dass er im ganzen Zimmer verteilt liegt. Nachts legt er Bausteine aus und wartet auf nackte Füße.",
+   "worte": [
+    "„Alle Mann an die Bauklötze!“, brüllt er. Es kommt nur ein Plüschhase.",
+    "Ein Stück Fußboden taucht auf! Der Ausguck ruft: „Land in Sicht!“",
+    "Er wirft mit Puzzleteilen. Eines fehlt danach. Es fehlt immer eines.",
+    "Sein Schiff läuft auf Grund. Der Grund ist sauber, und das kennt er nicht."
+   ],
+   "ende": "Käpt’n Kuddelmuddel strich die Flagge und räumte sie sogar weg. Er kommt wieder, sobald jemand die Kiste mit den Bausteinen umdreht. Also gleich.",
+   "schritte": [
+    "Alles Spielzeug einsammeln",
+    "Bausteine und Puzzles sortieren",
+    "Bücher ins Regal räumen",
+    "Kuscheltiere waschen",
+    "Zu kleine Sachen aussortieren"
+   ],
+   "bereich": "Kinderzimmer",
+   "zimmer": "kind"
+  },
+  {
+   "id": "schlierenstein",
+   "name": "Fürst von Schlierenstein",
+   "icon": "mirror-mirror",
+   "wo": "Wintergarten auf Hochglanz",
+   "saison": null,
+   "intro": "Er behauptet, die Scheiben seien nicht schmutzig, sondern handsigniert. Bei Sonnenschein sieht man das ganze Ausmaß seines Werks. Deshalb hasst er schönes Wetter und liebt Vorhänge.",
+   "worte": [
+    "Er haucht an die Scheibe und malt ein Herz hinein. Es ist ihm sehr wichtig.",
+    "Ein Sonnenstrahl kommt durch! Der Fürst hält sich ein Kissen vor die Augen.",
+    "„Das war ein Original!“, ruft er dem Fensterleder hinterher.",
+    "Er klammert sich an den letzten Streifen ganz oben links. Da kommt ja sonst nie einer dran."
+   ],
+   "ende": "Der Fürst von Schlierenstein wurde in einem Zug abgezogen, von oben nach unten und ohne abzusetzen. Zwei Vögel sind seitdem höflich um das Haus herumgeflogen.",
+   "schritte": [
+    "Scheiben innen putzen",
+    "Scheiben außen putzen",
+    "Vorhänge ausschütteln oder waschen",
+    "Pflanzen pflegen und Verwelktes entfernen",
+    "Boden wischen und Spinnweben entfernen"
+   ],
+   "bereich": "Wintergarten",
+   "zimmer": "winter"
   },
   {
    "id": "unordnung",
@@ -2337,7 +2592,8 @@
     "Die oberste Ablage abstauben, an die keiner drankommt",
     "Eine Runde durchs ganze Haus, mit Musik"
    ],
-   "bereich": null
+   "bereich": null,
+   "zimmer": null
   }
  ],
  "saison": [
@@ -2927,6 +3183,43 @@
    "beide": true,
    "titel": false,
    "start": false
+  }
+ ],
+ "zimmer": [
+  {
+   "id": "keller",
+   "name": "Keller",
+   "icon": "stone-tower"
+  },
+  {
+   "id": "dach",
+   "name": "Dachboden",
+   "icon": "witch-face"
+  },
+  {
+   "id": "garage",
+   "name": "Garage",
+   "icon": "city-car"
+  },
+  {
+   "id": "wasch",
+   "name": "Waschküche",
+   "icon": "clothesline"
+  },
+  {
+   "id": "kind",
+   "name": "Kinderzimmer",
+   "icon": "sand-castle"
+  },
+  {
+   "id": "winter",
+   "name": "Wintergarten",
+   "icon": "window"
+  },
+  {
+   "id": "garten",
+   "name": "Garten",
+   "icon": "oak"
   }
  ]
 }

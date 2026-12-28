@@ -85,6 +85,8 @@ Bis zu sechs Helden können mitspielen, allein geht es auch.
 
 Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Besiegt ihr ihn, wird das Land frei, und Quests von dort bringen mehr Gold. Eigene Bosse tauchen als Inseln im Meer auf.
 
+- **Eure Räume:** Beim Einrichten fragt die App, ob ihr Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten oder Garten habt. Karte, Bosse und Aufgaben richten sich danach.
+- **Team-Quests:** Für alles, was man besser zu zweit macht. Jeder bekommt die vollen Punkte.
 - **Bauplätze:** Auf befreiten Ländern baut ihr aus einer gemeinsamen Kasse in drei Stufen, vom Wirtshaus bis zur Sternwarte. Jedes Bauwerk bringt etwas anderes.
 - **Verirrte Teelöffel:** Dreizehn sind verschwunden. Alle paar Tage taucht einer auf der Karte auf.
 - **Gelangweilte Bosse:** Lasst ihr einen zu lange warten, macht er eure Quests schmutzig. Mit dem Finger wischen hilft.

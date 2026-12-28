@@ -15,6 +15,8 @@ const baukasse=()=>kannBauen()&&befreit()?`<div class="hin">${bild('coins-pile',
 const richtfest=(id,n)=>{const b=bauI(id);return `<div class="fest"><h2>${n>1?'Ausgebaut!':'Richtfest!'}</h2>${landkarte(id)}<h1 data-fx="stempel">${esc(b.name)} <span class="st3">${sterne(n)}</span></h1><p>${esc(b.stufen[n-1])}</p><p class="leise">${esc(nutzen(b,n-1))}</p></div><button class="gold gross" data-zu>Band durchschneiden</button>`};
 function boerse(){const h=ich(),l=L.karten.filter(c=>h.cards[c.id]>1);
   blatt(`<h1>Sockenbörse</h1><p class="leise">${l.length?'Welche doppelte Karte gibst du her? Du bekommst eine zufällige andere vom selben Rang.':'Du hast gerade keine doppelte Karte. Der Makler zuckt mit den Schultern.'}</p><div class="album">${l.map(c=>`<button data-eintausch="${c.id}">${kartenbild(c,54,h.cards[c.id])}</button>`).join('')}</div><button class="link" data-zu>Schließen</button>`)}
+function aufschub(){const l=sichtbar().filter(t=>t.open&&!t.waiting);
+  blatt(`<h1>Orangerie</h1><p class="leise">${l.length?'Welche Quest darf bis morgen in der Sonne liegen?':'Heute ist nichts mehr offen. Setz dich trotzdem kurz auf die Bank.'}</p>${l.map(t=>`<button class="p" data-spaeter="${t.id}">${bild(t.icon,30)}<span><b>${esc(t.name)}</b></span><i></i></button>`).join('')}<button class="link" data-zu>Schließen</button>`)}
 /* Hinweise über den Quests */
 function bauHinweise(){if(!kannBauen())return[];const z=[],s=S.bau.spoon,l=s.land&&landI(s.land);
   if(l)z.push(['spoon',`<b>Da glänzt etwas!</b> Auf der Karte liegt ein verirrter Teelöffel (${esc(l.name)}). Die nächste Quest im Bereich ${esc(l.bereich)} hebt ihn auf. ${s.n} von ${s.all} habt ihr schon.`]);
@@ -24,8 +26,10 @@ const loeffelFest=n=>`<div class="fest"><h2>Teelöffel gefunden!</h2><div class=
 function bauKlick(b,D,has){const gut=(p,t,f)=>p.then(r=>{if(t)melde(typeof t==='function'?t(r):t);ordenFeier(r);f?.(r)}).catch(()=>{});
   if(has('einzahlen')){b.disabled=true;gut(tu('fund_give',{gold:+D.einzahlen}),r=>`${r.gold} Gold klimpern in die Baukasse.`,()=>setTimeout(()=>{if(!$('#blatt').hidden&&$('#blatt .bk')&&D.land2)geschichte(D.land2)},250));return true}
   if(has('baue')){b.disabled=true;gut(tu('build',{land:D.baue}),null,r=>setTimeout(()=>{zu();feiere(richtfest(r.land,r.level))},250));return true}
-  if(has('besonders')){if(bauI(D.besonders).art==='tausch'){boerse();return true}b.disabled=true;gut(tu('special',{land:D.besonders}),r=>r.said,()=>zu());return true}
+  if(has('besonders')){const art=bauI(D.besonders).art;if(art==='tausch'){boerse();return true}if(art==='aufschub'){aufschub();return true}b.disabled=true;gut(tu('special',{land:D.besonders}),r=>r.said,()=>zu());return true}
   if(has('eintausch')){const land=L.bauten.find(x=>x.art==='tausch').id;gut(tu('special',{land,card:D.eintausch}),null,r=>{zu();feiere(beuteFest(r.card))});return true}
+  if(has('spaeter')){const land=L.bauten.find(x=>x.art==='aufschub').id;gut(tu('special',{land,task:D.spaeter}),r=>r.said,()=>zu());return true}
+  if(has('raeume')){hausFrage(false);return true}
   if(has('sauber')){geputzt();return true}
   return false}
 
@@ -49,3 +53,13 @@ function schmutz(){const a=S?.bau?.attack,soll=a&&L?.angriffe&&!startet&&tab==='
 function geputzt(){if(!dreck||dreck.weg)return;const d=dreck;d.weg=true;localStorage.geputzt=d.id;N.brumm();const r=d.el.getBoundingClientRect();wolke(r.left+r.width/2,r.top+r.height/2,{n:70,kraft:10,breit:120});d.el.classList.add('fort');melde(d.fertig);setTimeout(()=>{d.el.remove();if(dreck===d)dreck=null},still()?0:420)}
 addEventListener('resize',()=>{dreck?.el.remove();dreck=null;schmutz()});
 new MutationObserver(()=>schmutz()).observe(document.querySelector('#blatt'),{attributes:true,attributeFilter:['hidden']});
+
+/* ---------- Wie sieht euer Haus aus? ---------- */
+let gefragt=false;
+const vorschauHaus=()=>{const b=$('#hausbild');if(b)b.innerHTML=KARTE&&L?landkarte():''};
+function hausFrage(erster){const l=L?.zimmer;if(!l){if(erster)paket(true);else melde('Dafür braucht Home Assistant erst das neueste Heldenhaus.');return}
+  const da=S.rooms||[];const h=`<h1>Wie sieht euer Haus aus?</h1><p class="leise">Tipp an, was ihr habt. Küche, Bad, Wohnzimmer und Schlafzimmer sind immer dabei. Ändern könnt ihr es später unter „Held“.</p><form novalidate id="fhaus"><div class="raumwahl">${l.map(z=>`<label class="wahl"><input type="checkbox" value="${z.id}" ${da.includes(z.id)?'checked':''}>${bild(z.icon,28)}<span>${esc(z.name)}</span></label>`).join('')}</div><div id="hausbild" class="kt" aria-hidden="true"></div><p class="fehler" id="tfehler" role="alert"></p><button class="gold gross">${erster?'So sieht es aus':'Speichern'}</button></form>${erster?'':'<button class="link" data-zu>Abbrechen</button>'}`;
+  if(erster){$('#kopf').innerHTML=$('#reiter').innerHTML='';$('#sicht').innerHTML=h;$('#sicht').scrollTop=0}else blatt(h);plan=[...da];vorschauHaus()}
+document.addEventListener('change',e=>{if(e.target.closest('#fhaus')){plan=[...document.querySelectorAll('#fhaus input:checked')].map(x=>x.value);vorschauHaus()}});
+/* Wer schon spielt, wird nach dem Update genau einmal gefragt */
+function hausNachfrage(){if(gefragt||S.rooms!==null||!S.me||startet||!L?.zimmer||!$("#blatt").hidden)return;gefragt=true;hausFrage(false)}

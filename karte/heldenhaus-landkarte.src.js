@@ -22,7 +22,7 @@ class Karte extends HTMLElement{
   zeichne(){if(!this.shadowRoot){this.attachShadow({mode:'open'});const w=e=>{const l=e.target.closest?.('[data-land]');if(!l||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();this._w=this._w===l.dataset.land?null:l.dataset.land;this.zeichne();this.shadowRoot.querySelector(`[data-land="${CSS.escape(l.dataset.land)}"]`)?.focus({preventScroll:true})};this.shadowRoot.addEventListener('click',w);this.shadowRoot.addEventListener('keydown',w)}
     const a=this._o?.attributes;
     if(!a?.bosse){this.shadowRoot.innerHTML=`<style>${STIL}</style><ha-card><div class="g"><div class="t"><h1>Das besetzte Haus</h1><p>Die Karte ist gerade nicht lesbar. Heldenhaus antwortet nicht.</p></div></div></ha-card>`;return}
-    S={bosses:a.bosse,own:a.eigene||[],boss:a.kampf,bau:{builds:a.bauten||{},spoon:a.loeffel||{}}};
+    S={rooms:a.zimmer||null,bosses:a.bosse,own:a.eigene||[],boss:a.kampf,bau:{builds:a.bauten||{},spoon:a.loeffel||{}}};
     const n=+this._o.state,g=HAUS().length,wahl=this._w||a.kampf?.id;
     this.shadowRoot.innerHTML=`<style>${STIL}</style><ha-card><div class="g"><div>${landkarte()}</div><div class="t"><h1>${n===g?'Das befreite Haus':'Das besetzte Haus'}</h1><p>${n===g?'Alle Länder sind frei. Für den Moment.':`${n} von ${g} Ländern befreit`}</p><div class="b f"><i style="width:${n/g*100}%"></i></div><div class="i" aria-live="polite">${this.info(wahl,a)}</div></div></div></ha-card>`;
     if(this._w)this.shadowRoot.querySelector(`[data-land="${CSS.escape(this._w)}"]`)?.classList.add('an')}

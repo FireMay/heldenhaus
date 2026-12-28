@@ -81,7 +81,11 @@ public final class Widget extends AppWidgetProvider {
             s.put("boss", da ? boss.optString("state") : "").put("hp", a.optInt("lebenspunkte"))
                     .put("max", a.optInt("lebenspunkte_voll"));
         }
-        if (laender != null && zahl(laender) >= 0) s.put("frei", zahl(laender));
+        if (laender != null && zahl(laender) >= 0) {
+            s.put("frei", zahl(laender));
+            int alle = laender.getJSONObject("attributes").optInt("laender");
+            if (alle > 0) s.put("alle", alle);
+        }
         return s.toString();
     }
 
@@ -133,7 +137,7 @@ public final class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.w_boss, ruhe ? "Schonzeit" : boss.isEmpty() ? offen == 0 ? "Alles geschafft!" : "Der Drache schnarcht" : boss);
         v.setViewVisibility(R.id.w_leben, boss.isEmpty() ? View.GONE : View.VISIBLE);
         v.setProgressBar(R.id.w_leben, max, hp, false);
-        String frei = s.optInt("frei") + " von 10 Ländern frei";
+        String frei = s.optInt("frei") + " von " + s.optInt("alle", 13) + " Ländern frei";
         v.setTextViewText(R.id.w_unten, boss.isEmpty() ? frei : hp + " von " + max + " Leben, " + frei);
         return v;
     }

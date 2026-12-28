@@ -6,10 +6,11 @@ import base64, json, math, pathlib, random, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw
 from bau import BAUTEN
-from lexikon import LAND
+from lexikon import BRAUCHT, LAND
 
-V = dict(A=(390,92),C1=(520,212),C2=(518,128),C3=(584,128),C4=(586,276),L1=(62,372),Lb=(124,386),R1=(718,372),Rb=(656,386),M1=(300,380),M2=(484,376),
- L2=(120,590),N1=(330,584),N2=(476,592),R2=(664,588),L3=(116,800),P1=(282,806),P2=(530,800),R3=(668,804),L4=(150,1000),Q=(500,1012),R4=(636,994))
+V = dict(A=(390,92),C1=(500,203),C2=(498,120),C3=(556,120),C4=(558,262),L1=(112,372),Lb=(170,386),R1=(668,372),Rb=(610,386),M1=(322,380),M2=(470,376),
+ L2=(166,590),N1=(318,584),N2=(470,592),R2=(614,588),L3=(164,800),P1=(312,806),P2=(462,800),R3=(616,804),L4=(192,1000),Q=(470,1012),R4=(590,994),
+ W1=(165,634),W2=(615,640),G1=(20,664),G2=(26,808),X1=(758,668),X2=(752,808),F1=(132,344),F2=(648,344),S1=(500,340),S2=(500,286),S3=(556,286),S4=(556,340))
 fertig = {}
 
 def linie(a, b):
@@ -35,12 +36,15 @@ def insel(cx, cy, rx, ry, s):
     return [(cx + rx*f(w)*math.cos(w), cy + ry*f(w)*math.sin(w)) for w in (i*6.283/90 for i in range(90))]
 
 FORM = dict(
- filterhexe=(weg("A C1 C2 C3 C4 R1 Rb M2 M1 Lb L1"), (386,262), ""), kalkulus=(weg("Lb M1 N1 L2"), (216,470), "castle"),
- pollenkoenigin=(weg("M1 M2 N2 N1"), (402,470), "flower-pot"), sockenhydra=(weg("M2 Rb R2 N2"), (570,470), ""),
- fettfleck=(weg("L2 N1 P1 L3"), (208,684), ""), nadelgeist=(weg("N1 N2 P2 P1"), (396,684), "house"),
- muellionaer=(weg("N2 R2 R3 P2"), (590,684), ""), staubdrache=(weg("L3 P1 P2 Q L4"), (318,886), "stone-tower"),
- unordnung=(weg("P2 R3 R4 Q"), (584,890), "crown"), laubhart=(insel(112,196,84,74,"l"), (112,180), ""), giersch=(insel(686,208,72,70,"gg"), (688,192), ""))
-WAPPEN = dict(filterhexe="stone-tower", sockenhydra="clothesline", fettfleck="cooking-pot", muellionaer="city-car", staubdrache="stone-tower", laubhart="oak", giersch="shiny-apple", kalkulus="castle", pollenkoenigin="person-in-bed", nadelgeist="house", unordnung="crown")
+ filterhexe=(weg("A C1 C2 C3 C4 R1 Rb M2 M1 Lb L1"), (386,262)), kalkulus=(weg("Lb M1 N1 L2"), (242,470)), schnarchula=(weg("M1 M2 N2 N1"), (394,470)),
+ kuddelmuddel=(weg("M2 Rb R2 N2"), (540,470)), fettfleck=(weg("L2 N1 P1 L3 W1"), (240,684)), nadelgeist=(weg("N1 N2 P2 P1"), (390,684)),
+ sockenhydra=(weg("N2 R2 W2 R3 P2"), (540,684)), muellionaer=(weg("G1 W1 L3 G2"), (93,728)), schlierenstein=(weg("W2 X1 X2 R3"), (687,722)),
+ staubdrache=(weg("L3 P1 P2 Q L4"), (322,886)), unordnung=(weg("P2 R3 R4 Q"), (534,886)), laubhart=(insel(94,192,76,72,"l"), (94,178)),
+ giersch=(insel(688,204,74,72,"gg"), (690,190)), pollenkoenigin=(insel(92,934,76,68,"po"), (92,922)))
+# Andere Form, wenn ein Raum fehlt: ohne Kinderzimmer wird das Schlafzimmer größer, ohne Keller wird aus dem Fragezeichen eine Insel
+ANDERS = dict(schnarchula=(weg("M1 M2 Rb R2 N2 N1"), (468,470)), unordnung=(insel(390,926,92,70,"u"), (390,914)))
+FLACHDACH = weg("F1 S1 S2 S3 S4 F2 Rb M2 M1 Lb")
+WAPPEN = dict(filterhexe="castle", sockenhydra="clothesline", fettfleck="cooking-pot", muellionaer="city-car", staubdrache="stone-tower", laubhart="oak", giersch="shiny-apple", kalkulus="castle", pollenkoenigin="bee", nadelgeist="house", schnarchula="pillow", kuddelmuddel="sand-castle", schlierenstein="window", unordnung="crown")
 STEMPEL = ("pine-tree", "oak", "dead-wood", "peaks")
 
 def deko(n, form, mitte):
@@ -64,7 +68,14 @@ def relief():
 
 if __name__ == "__main__":
     icons = json.load(open(sys.argv[1]))["icons"]; assert set(FORM) == set(LAND) == set(WAPPEN)
-    laender = [dict(id=k, name=LAND[k][0], raum=LAND[k][1], bereich=LAND[k][2], x=m[0], y=m[1], w=WAPPEN[k], k=int(k in ("laubhart", "giersch")), b=list(BAUTEN[k][:2]) if k in BAUTEN else None, p="M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in f) + "Z", d=[] if k == "unordnung" else deko(n, f, m)) for n, (k, (f, m, _)) in enumerate(FORM.items())]
-    aus = dict(laender=laender, stempel=[icons[s]["body"] for s in STEMPEL], relief=relief())
+    pfad = lambda f: "M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in f) + "Z"
+    klein = ("laubhart", "giersch", "pollenkoenigin", "muellionaer", "schlierenstein")
+    laender = []
+    for n, (k, (f, m)) in enumerate(FORM.items()):
+        land = dict(id=k, name=LAND[k][0].replace("|", ""), raum=LAND[k][1], bereich=LAND[k][2], zimmer=BRAUCHT.get(k), x=m[0], y=m[1], w=WAPPEN[k], k=int(k in klein), b=list(BAUTEN[k][:2]) if k in BAUTEN else None, p=pfad(f), d=[] if k == "unordnung" else deko(n, f, m))
+        if "|" in LAND[k][0]: land["zeilen"] = [LAND[k][0].split("|")[0] + "-", LAND[k][0].split("|")[1]]
+        if k in ANDERS: land["anders"] = dict(p=pfad(ANDERS[k][0]), x=ANDERS[k][1][0], y=ANDERS[k][1][1], d=[] if k == "unordnung" else deko(n, *ANDERS[k]))
+        laender.append(land)
+    aus = dict(laender=laender, flach=pfad(FLACHDACH), stempel=[icons[s]["body"] for s in STEMPEL], relief=relief())
     ziel = pathlib.Path(__file__).parent.parent / "app/src/main/assets/karte.js"
     ziel.write_text("/* Erzeugt von tools/karte_haus.py */\nconst KARTE=" + json.dumps(aus, ensure_ascii=False, separators=(",", ":")) + ";\n"); print(ziel.stat().st_size // 1024, "KB")

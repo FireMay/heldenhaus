@@ -12,6 +12,7 @@ from .fehler import GameError
 BUILD_PRICES = (100, 250, 500)
 SPOONS, SPOON_GOLD, SPOON_STAY = 13, 5, 5
 SPOON_TITLE = "Silberne Spürnase"
+PERSONAL = ("tausch", "aufschub")  # diese Besonderheiten hat jeder Held für sich
 ATTACK_AFTER, ATTACK_HOURS = timedelta(days=2), timedelta(hours=24)
 
 
@@ -71,7 +72,7 @@ class Bau:
         return {"land": land, "level": level + 1}
 
     def _special_free(self, uid: str, item: dict[str, Any], today: date) -> bool:
-        key = f"{item['id']}:{uid}" if item["art"] == "tausch" else item["id"]
+        key = f"{item['id']}:{uid}" if item["art"] in PERSONAL else item["id"]
         return self.state["specials"].get(key) != _monday(today)
 
     def _op_special(self, uid: str, op: dict[str, Any], now: datetime) -> dict[str, Any]:
@@ -101,6 +102,16 @@ class Bau:
             heroes[uid]["cards"][new] = heroes[uid]["cards"].get(new, 0) + 1
             result = {"card": new, "badges": self._badges(uid)}
             said = f"{name} hat an der Sockenbörse eine Karte eingetauscht. Der Kurs stand günstig."
+        elif art == "aufschub":
+            task = self._open_free(op)
+            if not self.is_open(task, today):
+                raise GameError("erledigt", "Verschieben lässt sich nur, was gerade offen ist.")
+            self._postpone(task, today)
+            said = f"{name} hat „{task['name']}“ in der Orangerie bis morgen vergessen."
+        elif art == "schatzsuche":
+            for hero in heroes.values():
+                hero["nose"] = True
+            said = f"{name} hat die Segel gesetzt. Die nächste Quest bringt jedem sicher Beute."
         elif art == "streiche":
             for key in heroes:
                 self._give_prank(key, random.Random())
@@ -110,7 +121,7 @@ class Bau:
                 raise GameError("schon_da", "Heute seid ihr schon angefeuert. Der Tee wäre verschwendet.")
             self.state["cheer_day"] = today.isoformat()
             said = f"{name} hat Kräutertee gekocht. 25 % mehr Punkte für alle bis Mitternacht."
-        self.state["specials"][f"{item['id']}:{uid}" if art == "tausch" else item["id"]] = _monday(today)
+        self.state["specials"][f"{item['id']}:{uid}" if art in PERSONAL else item["id"]] = _monday(today)
         self._event("bau", item["name"], said, now)
         return {"said": said, **result}
 
@@ -119,7 +130,7 @@ class Bau:
     def _spoon_lands(self) -> list[str]:
         """Nur Länder, für deren Bereich es überhaupt Aufgaben gibt."""
         areas = {t["area"] for t in self.state["tasks"].values() if not t["archived"] and not t["paused"] and not t["boss"]}
-        return [b["id"] for b in self.lex["bosse"] if b["bereich"] in areas and b["id"] != self.state["spoon"]["land"]]
+        return [b["id"] for b in self.lands() if b["bereich"] in areas and b["id"] != self.state["spoon"]["land"]]
 
     def _tick_spoon(self, now: datetime) -> bool:
         spoon, today = self.state["spoon"], now.date()
