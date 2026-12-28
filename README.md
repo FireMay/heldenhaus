@@ -79,6 +79,10 @@ Bis zu sechs Helden können mitspielen, allein geht es auch.
 - eine https-Adresse, unter der die Handys euer Home Assistant erreichen
 - pro Person ein Handy ab Android 8 und einen eigenen Benutzer in Home Assistant
 
+## Wie es gespielt wird
+
+Alles wird im **[Handbuch](HANDBUCH.md)** erklärt: Quests, Klassen, Beute, Bosse, Laden und was zu tun ist, wenn etwas hakt. Dasselbe Handbuch steckt in der App hinter dem Fragezeichen.
+
 ## Installieren
 
 ### 1. Home Assistant vorbereiten

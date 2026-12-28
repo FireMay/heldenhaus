@@ -16,8 +16,10 @@ tied-scroll open-book cog crown two-coins sleepy night-sleep crossed-swords chec
 broom scroll-quill hammer-nails key screwdriver paint-brush dog-bowl cat baby-bottle toolbox gardening-shears light-bulb smartphone
 sparkles laurels flame stopwatch person-in-bed backward-time cancel check-mark house""".split()
 sys.path.insert(0, str(root / "tools"))
+import handbuch
 import lexikon
 extra += """ogre minotaur cyclops goblin octopus beast-eye rock-golem troll imp gargoyle slime shambling-mound paint-roller brick-wall ladder bat ghost vampire-dracula sea-serpent spider-alt carnivorous-plant envelope locked-chest book-cover open-treasure-chest""".split()
+extra += [k[2] for k in handbuch.K] + ["magic-broom"]
 extra += ["life-buoy", "price-tag", "radar-sweep", "ring", *lexikon.main()]
 missing = [n for n in {*(i["icon"] for i in items), *extra} if n not in icons]
 assert not missing, missing
@@ -26,3 +28,4 @@ app = root / "app/src/main/assets"
 app.mkdir(parents=True, exist_ok=True)
 names = sorted({*(i["icon"] for i in items), *extra} - set(missing))
 (app / "symbole.js").write_text("// Symbole: game-icons.net, CC BY 3.0\nwindow.SYMBOLE=" + json.dumps({n: icons[n]["body"] for n in names}) + ";\n")
+handbuch.main(json.loads((root / "app/src/main/assets/symbole.js").read_text().split("window.SYMBOLE=")[1].rstrip(";\n")))

@@ -31,9 +31,9 @@ function tauschen(id,mit){const x=held(mit),l=L.karten.filter(c=>x.cards[c.id]);
 const uhr=ende=>{const s=Math.max(0,Math.round((new Date(ende)-Date.now())/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 setInterval(()=>document.querySelectorAll('[data-ende]').forEach(x=>x.textContent=uhr(x.dataset.ende)),1000);
 function questKopf(ruhe,heute,offen){
-  const b=S.boss&&bossI(S.boss.id);
-  if(ruhe||!b)return `<div class="drache">${drache()}</div><div class="boss"><h1>${ruhe?'Schonzeit':'Der Staubdrache schnarcht'}</h1>${ruhe?'':leiste(heute,heute+offen)}<small>${ruhe?'Der Drache macht auch Pause. Ehrenwort.':`Heute ${heute} von ${heute+offen} geschafft. Noch schläft er.`}</small>${!ruhe&&S.v===2?'<br><button class="link" data-tab="Team">Einen Boss herausfordern</button>':''}</div>${ruhe?'':hinweise()}`;
-  return `<button class="bosskopf" data-tab="Team" aria-label="${esc(b.name)} ansehen"><span class="drache">${b.id==='staubdrache'?drache():gross(b.icon)}</span><h1>${esc(b.name)}</h1>${leiste(S.boss.hp,S.boss.max,'rot')}<small>${S.boss.hp} von ${S.boss.max} Lebenspunkten. ${esc(b.worte[S.boss.stage])}</small></button>${hinweise()}`}
+  const b=S.boss&&bossI(S.boss.id);if(b)bossBild=b.icon;
+  if(ruhe||!b)return `<div class="drache schlaeft">${drache()}${ruhe?'':'<i>Z</i><i>Z</i><i>Z</i>'}</div><div class="boss"><h1>${ruhe?'Schonzeit':'Der Staubdrache schnarcht'}</h1>${ruhe?'':leiste(heute,heute+offen)}<small>${ruhe?'Der Drache macht auch Pause. Ehrenwort.':`Heute ${heute} von ${heute+offen} geschafft. Noch schläft er.`}</small>${!ruhe&&S.v===2?'<br><button class="link" data-tab="Team">Einen Boss herausfordern</button>':''}</div>${ruhe?'':hinweise()}`;
+  return `<button class="bosskopf ${S.boss.hp<=S.boss.max/4?'wackelt':''}" data-tab="Team" aria-label="${esc(b.name)} ansehen"><span class="drache">${b.id==='staubdrache'?drache():gross(b.icon)}</span><h1>${esc(b.name)}</h1>${leiste(S.boss.hp,S.boss.max,'rot')}<small>${S.boss.hp} von ${S.boss.max} Lebenspunkten. ${esc(b.worte[S.boss.stage])}</small></button>${hinweise()}`}
 const gross=(n,z=190)=>`<svg aria-hidden="true" width="${z}" height="${z}" viewBox="0 0 512 512"><defs><linearGradient id="bg1" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset=".35" stop-color="#e0591f"/><stop offset="1" stop-color="#4a160a"/></linearGradient></defs>${(SYMBOLE[n]||'').replaceAll('currentColor','url(#bg1)')}</svg>`;
 function hinweise(){if(S.v!==2)return alt();const h=ich(),z=[],b=S.boost,m=S.missions;
   if(b.xp)z.push(['crown','Heute gibt es doppelte Punkte für alle.']);if(b.gold||b.mygold)z.push(['two-coins','Heute gibt es doppeltes Gold.']);if(b.cheer)z.push(['lyre','Angefeuert! 25 % mehr Punkte bis Mitternacht.']);
@@ -52,10 +52,10 @@ function mehrWelt(t){if(S.v!==2)return'';const h=ich(),k=[];
 
 /* ---------- Team ---------- */
 const bossWort=b=>`<div class="fest"><h2>${esc(b.name)}</h2><p style="font-size:19px">${esc(b.says)}</p></div><button class="gold gross" data-zu>Weiter schrubben</button>`;
-const bossSieg=b=>`<div class="fest"><h2>Sieg!</h2><div class="orden">${bild('trophy-cup',92)}</div><h1>${esc(b.name)}</h1><p>${esc(b.end)}</p><p class="leise">Für jeden: 50 Punkte, 60 Gold und eine seltene Karte.</p></div><button class="gold gross" data-zu>Verbeugen</button>`;
+const bossSieg=b=>`<div class="fest"><h2>Sieg!</h2><div class="sieg" data-fx="zerfall"><div class="alt">${bild(bossBild,120)}</div><div class="orden">${bild('trophy-cup',92)}</div></div><h1>${esc(b.name)}</h1><p>${esc(b.end)}</p><p class="leise">Für jeden: 50 Punkte, 60 Gold und eine seltene Karte.</p></div><button class="gold gross" data-zu>Verbeugen</button>`;
 function Team(){if(S.v!==2)return alt();const b=S.boss,x=b&&bossI(b.id),s=S.season&&aus('saison',S.season);
   const saison=s?`<div class="hin">${bild(s.icon,26)}<span><b>${esc(s.name)}.</b> ${esc(s.text)}</span></div>`:'';
-  const boss=b?`<div class="karte bossk"><div class="mitte2">${gross(x.icon,130)}</div><h2>${esc(x.name)}</h2>${leiste(b.hp,b.max,'rot')}<p><small>${b.hp} von ${b.max} Lebenspunkten</small></p><p>${esc(x.worte[b.stage])}</p>
+  const boss=b?`<div class="karte bossk ${b.hp<=b.max/4?'wackelt':''}"><div class="mitte2">${gross(x.icon,130)}</div><h2>${esc(x.name)}</h2>${leiste(b.hp,b.max,'rot')}<p><small>${b.hp} von ${b.max} Lebenspunkten</small></p><p>${esc(x.worte[b.stage])}</p>
     <p class="leise">${b.steps?`Noch ${b.steps===1?'ein Teil':b.steps+' Teile'} offen. Solange klammert er sich an die letzten 10 Lebenspunkte. Teile, die es bei euch nicht gibt, kannst du löschen.`:'Alle Teile sind geschafft. Jetzt zählt jede Quest!'}</p>
     <ul class="hiebe">${S.heroes.map(h=>`<li><span>${esc(h.name)}</span><span>${b.hits[h.ref]?.today||0} heute, ${b.hits[h.ref]?.all||0} gesamt</span></li>`).join('')}</ul>${S.heroes.length>1?`<p class="leise">${b.combo?'Der Kombo-Treffer von heute sitzt: 15 Schaden extra.':'Trefft ihr ihn heute alle, gibt es 15 Schaden extra.'}</p>`:''}
     <div class="reihe"><button data-geschichte="${b.id}">Seine Geschichte</button><button data-flucht>Rückzug</button></div></div>`
@@ -116,7 +116,7 @@ window.aufkleber=t=>{if(t===frisch.token&&Date.now()<frisch.bis)return;if(!S?.me
 /* ---------- Eingaben ---------- */
 const sicher=(b,t)=>{if('sicher'in b.dataset)return true;b.dataset.sicher=1;b.textContent=t;b.classList.add('gold');return false};
 async function weltKlick(b,D,has){if(await feudelKlick(b,D,has))return true;const gut=(p,t,f)=>p.then(r=>{if(t)melde(typeof t==='function'?t(r):t);f?.(r)}).catch(()=>{});
-  if(has('wende')){b.classList.add('um');N.brumm();return true}
+  if(has('wende')){if(!b.classList.contains('um'))karteAuf(b);b.classList.add('um');N.brumm();return true}
   if(has('album')){album();return true}
   if(has('karte')){karteZeigen(D.karte);return true}
   if(has('anlegen')){gut(tu('equip',{card:D.anlegen,on:!!D.an}),D.an?'Angelegt. Steht dir.':'Abgelegt.',album);return true}

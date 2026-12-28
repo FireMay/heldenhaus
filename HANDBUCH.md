@@ -1,0 +1,258 @@
+# Das Heldenhaus-Handbuch
+
+Alles, was ihr wissen müsst, erklärt mit Hilfe von Opa Feudel, dem ältesten Wischlappen im Haus. Dasselbe Handbuch steckt auch in der App, hinter dem Fragezeichen oben rechts.
+
+Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#installieren).
+
+## Inhalt
+
+1. [In fünf Minuten zum Helden](#start)
+2. [Quests](#quests)
+3. [Der Pool](#pool)
+4. [Punkte, Gold und Stufen](#stufen)
+5. [Klassen und Kräfte](#klassen)
+6. [Beute und Album](#beute)
+7. [Bosse](#bosse)
+8. [Missionen](#missionen)
+9. [Laden, Truhe und Händler](#laden)
+10. [Streiche](#streiche)
+11. [Das Haus spielt mit](#haus)
+12. [Geschichte und Jahrbuch](#geschichte)
+13. [Schonzeit und Neuanfang](#schonzeit)
+14. [NFC-Aufkleber](#aufkleber)
+15. [Wenn etwas hakt](#fragen)
+
+<a id="start"></a>
+
+## In fünf Minuten zum Helden
+
+> „Ganz einfach, Kinder. Ihr macht, was ihr sowieso machen müsst. Nur dass diesmal jemand klatscht.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/quests.jpg" width="250" alt="In fünf Minuten zum Helden">
+
+- **Held wählen:** Jeder spielt auf seinem eigenen Handy mit seinem eigenen Home-Assistant-Zugang. Name und Helm lassen sich später unter „Held“ ändern.
+- **Aufgaben aussuchen:** Der Erste wählt im Startpaket aus, was es bei euch gibt. Alle anderen steigen einfach ein.
+- **Loslegen:** Unter „Quests“ steht, was heute dran ist. Erledigt? Dann auf den goldenen Knopf tippen.
+- **Klasse wählen:** Sie bringt mehr Punkte in deinem Fachgebiet. Wechseln kannst du einmal im Monat.
+- **Einen Boss herausfordern:** Unter „Team“ sucht ihr euch eine große Aufgabe aus und besiegt sie gemeinsam.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="quests"></a>
+
+## Quests
+
+> „Eine Quest ist eine Aufgabe mit besserem Marketing.“
+
+- **Erledigen:** Goldenen Knopf antippen, fertig. Die Zahl darauf sind deine Punkte, alle Boni schon eingerechnet.
+- **Liegen geblieben:** Jeder Tag Verspätung macht eine Quest um 10 % wertvoller, bis höchstens 50 %. Strafen gibt es keine.
+- **Vertippt?** Eine halbe Stunde lang lässt sie sich zurücknehmen, gleich in der Meldung unten oder später in der Chronik. Nicht mehr geht es, wenn sie einen Boss besiegt oder eine Mission beendet hat oder das Gold daraus schon ausgegeben ist.
+- **Zusammen gemacht:** Quest antippen und den Mitstreiter wählen. Stimmt er zu, bekommt jeder die Hälfte der Punkte.
+- **Kopfgeld:** Keine Lust auf eine Quest? Leg 5 bis 200 Gold drauf. Wer sie erledigt, bekommt es. Machst du sie doch selbst, bekommst du dein Gold zurück.
+- **Rettung:** Schaffst du etwas nicht, ruf über die Quest um Hilfe. Der Retter bekommt alle Punkte, du die Hälfte dazu.
+- **Ohne Netz:** Abhaken geht auch im Keller. Die App trägt es nach, sobald sie wieder Verbindung hat.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="pool"></a>
+
+## Der Pool
+
+> „Hier schlafen die Aufgaben. Leise auftreten, sonst wachen sie alle auf.“
+
+- **Fester Rhythmus:** Kommt im festen Abstand wieder, auf Wunsch immer am selben Wochentag.
+- **Ab Erledigung:** Die Zeit läuft erst, wenn ihr die Aufgabe erledigt habt. Gut für Staubsaugen und Fenster.
+- **Zufällig:** Taucht ungefähr in eurem Abstand auf. Überraschung!
+- **Bei Bedarf:** Schläft, bis sie jemand hervorholt.
+- **Einmalig:** Für alles, was nur einmal ansteht. Danach ist sie weg.
+- **Meldet das Haus:** Eine Automation in Home Assistant holt sie hervor, zum Beispiel wenn der Trockner fertig ist.
+- **Eigene Aufgaben:** Mit Name, Punkten, Bild und eigenen Sprüchen. Faustregel: 10 Punkte für Kleinkram, 20 bis 30 für Normales, ab 50 für große Brocken.
+- **Pausieren:** Der Rasen wächst im Winter nicht. Pausierte Aufgaben tauchen nicht auf, bleiben aber erhalten.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="stufen"></a>
+
+## Punkte, Gold und Stufen
+
+> „Früher bekam man fürs Putzen gar nichts. Einen feuchten Händedruck. Wörtlich.“
+
+- **Punkte:** Sie bringen dich auf die nächste Stufe. Verlieren kannst du sie nicht.
+- **Gold:** Halb so viel wie die Grundpunkte, dazu Boni. Damit kaufst du im Laden ein.
+- **Bis zur nächsten Stufe:** Von Stufe 1 auf 2 brauchst du 100 Punkte, von 2 auf 3 schon 200, von 3 auf 4 dann 300 und so weiter.
+- **Stufe 3:** Deine Kraft ist frei.
+- **Stufe 5:** Du kannst drei Beutekarten anlegen.
+- **Stufe 8:** Ein Begleiter zieht bei dir ein.
+- **Stufe 10:** Du wählst eine Meisterklasse.
+- **Stufe 15:** Du lernst eine zweite Kraft.
+- **Stufe 20:** Der große Wunsch: ein Gutschein für etwas Richtiges.
+- **Serie:** Zählt die Tage in Folge, an denen du mindestens eine Quest geschafft hast. Dafür gibt es Abzeichen.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="klassen"></a>
+
+## Klassen und Kräfte
+
+> „Nehmt, was zu euch passt. Oder das, wovor ihr euch sonst drückt.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/held.jpg" width="250" alt="Klassen und Kräfte">
+
+- **Was eine Klasse bringt:** 25 % mehr Punkte in deinem Fachgebiet und ab Stufe 3 eine eigene Kraft. Jede Kraft geht einmal pro Woche und ist montags wieder da.
+- **Krieger:** Fachgebiet: Müll, Keller, Garage, Draußen. Kraft „Wuchtschlag“: Dein nächster Treffer gegen den Boss zählt doppelt.
+- **Magier:** Fachgebiet: Wäsche, Technik, Papierkram. Kraft „Zeitzauber“: Verschiebt eine offene Quest auf morgen, ganz ohne schlechtes Gewissen.
+- **Waldläufer:** Fachgebiet: Pflanzen, Garten, Einkauf, Auto. Kraft „Spürnase“: Deine nächste Quest bringt sicher eine Beutekarte.
+- **Alchemist:** Fachgebiet: Bad, Küche putzen, Böden. Kraft „Goldtrank“: Bis Mitternacht bringt dir jede Quest doppeltes Gold.
+- **Barde:** Fachgebiet: Aufräumen, Kochen, Kinderzimmer. Kraft „Anfeuern“: Bis Mitternacht bekommen alle Helden 25 % mehr Punkte.
+- **Meisterklasse:** Ab Stufe 10 wählst du eine von zwei Vertiefungen deiner Klasse. Neu wählen geht nur mit einem Klassenwechsel.
+- **Begleiter:** Ab Stufe 8 zieht einer von fünf Gefährten ein und wächst mit deinen Quests. Er bringt erst Gold, dann mehr Beute, dann mehr Punkte. Die Wahl gilt für immer.
+- **Abzeichen:** 20 stehen offen da, 13 sind geheim. Tipp sie an, dann siehst du, was fehlt oder einen Hinweis.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="beute"></a>
+
+## Beute und Album
+
+> „Nicht alles, was glänzt, ist Gold. Manches ist nur frisch gewischt.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/beute.jpg" width="250" alt="Beute und Album">
+
+- **Karten finden:** Bei etwa jeder dritten Quest steckt eine Karte drin. Nach fünf Nieten kommt sicher eine.
+- **60 Karten:** 36 gewöhnliche, 18 seltene und 6 legendäre. Acht davon gibt es nur in ihrer Jahreszeit.
+- **Anlegen:** Ab Stufe 5 trägst du bis zu drei Karten. Sie wirken dauerhaft.
+- **Ausspielen:** Legendäre Karten spielst du aus, zum Beispiel für einen Tag doppelte Punkte. Danach ruhen sie 30 Tage. Weg sind sie nie.
+- **Tauschen und verkaufen:** Geht, sobald du eine Karte doppelt hast. Eine doppelte bringt 5, 15 oder 50 Gold.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="bosse"></a>
+
+## Bosse
+
+> „Ich kenne sie alle. Die meisten schulden mir noch etwas.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/boss.jpg" width="250" alt="Bosse">
+
+- **Was ein Boss ist:** Eine große Aufgabe, die ihr sonst ewig vor euch herschiebt, zerlegt in Teile. Jeder Teil wird eine eigene Quest.
+- **Schaden:** Ein Teil macht 40 Schaden. Auch jede normale Quest trifft ihn, mit einem Zehntel ihrer Punkte.
+- **Kombo:** Trefft ihr ihn am selben Tag alle, gibt es 15 Schaden extra.
+- **Wann er fällt:** Erst wenn alle Teile erledigt sind. Vorher klammert er sich an die letzten 10 Lebenspunkte. Teile, die es bei euch nicht gibt, könnt ihr löschen.
+- **Belohnung:** Für jeden 50 Punkte, 60 Gold und mindestens eine seltene Karte. Nach 60 Tagen könnt ihr denselben Boss wieder herausfordern.
+- **Jahreszeiten:** Vier der zehn Bosse kommen nur zu ihrer Zeit: im Frühling, im Sommer, im Herbst und nach Weihnachten.
+- **Eigene Bosse:** Macht aus einem echten Projekt einen Gegner. Ihr bestimmt Name, Bild, Geschichte und drei bis zehn Teile. Je mehr Teile, desto zäher.
+- **Boss-Briefe:** Ignoriert ihr einen Boss drei Tage lang, schreibt er. Meistens beleidigt.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="missionen"></a>
+
+## Missionen
+
+> „Zu zweit geht alles schneller. Außer die Frage, wer anfängt.“
+
+- **Doppelschlag:** Ihr wählt zwei offene Quests. Erledigt heute jeder eine davon, gibt es für alle 25 Punkte extra. Einmal am Tag.
+- **Blitzaktion:** 20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra. Einmal am Tag.
+- **Raubzug:** Schafft zusammen 15 Quests bis Sonntagabend. Dann gibt es für jeden 40 Gold und eine Karte. Einmal pro Woche.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="laden"></a>
+
+## Laden, Truhe und Händler
+
+> „Anfassen heißt putzen“, sagt der Wirt. Ich hänge direkt daneben und kann das bestätigen.
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/laden.jpg" width="250" alt="Laden, Truhe und Händler">
+
+- **Belohnungen:** Ihr legt selbst fest, was es gibt und was es kostet. Vorschläge hat der Wirt genug.
+- **Freigeben:** Was den anderen betrifft, kommt erst ins Regal, wenn alle zugestimmt haben.
+- **Gutscheine:** Gekauftes liegt oben im Laden. Einlösen, wann du willst.
+- **Schatztruhe:** Ihr spart gemeinsam auf etwas Großes. Ist sie voll, bekommt jeder den Gutschein. Löst ihr sie auf, bekommt jeder sein Gold zurück.
+- **Krämer Knisterbart:** Steht etwa jedes zweite Wochenende vor der Tür, mit seltenen Karten, Streichen und Titeln. Montag ist er weg.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="streiche"></a>
+
+## Streiche
+
+> „Wer nie gelacht hat, hat falsch gewischt.“
+
+- **Woher sie kommen:** Eine Streichkarte hast du von Anfang an, jeden Montag kommt eine dazu, und manchmal steckt eine in einer Quest.
+- **Reinlegen:** Unter „Team“ die Karte antippen und ein Opfer aussuchen. Pro Held läuft immer nur ein Streich.
+- **Mitmachen oder kneifen:** Wer mitmacht, bekommt 10 bis 20 Gold, der Anstifter 5. Kneifen kostet nichts, und nach zwei Tagen verfällt der Streich.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="haus"></a>
+
+## Das Haus spielt mit
+
+> „Das Haus lebt. Meistens knarzt es nur, aber manchmal meint es das ernst.“
+
+- **Was ist das?** Home Assistant kann melden, was draußen los ist. Dann gilt für alle ein Bonus. Welche es bei euch gibt, hängt von euren Automationen ab.
+- **Sonnensegen:** Die Sonne scheint aufs Dach. Quests im Bereich Wäsche bringen 5 Gold extra.
+- **Donnerzorn:** Es gewittert! Jeder Treffer gegen den Boss macht 50 % mehr Schaden.
+- **Schietwetter:** Es regnet. Quests im Bereich Wohnen bringen 20 % mehr Punkte.
+- **Klirrende Kälte:** Es friert. Quests im Bereich Küche bringen 20 % mehr Punkte.
+- **Vollmond:** Der Mond ist voll. Ihr findet deutlich öfter Beute.
+- **Frühjahrsputz:** Vom 1.3. bis 30.4..
+- **Gartensaison:** Vom 1.5. bis 31.8..
+- **Laubzeit:** Vom 15.9. bis 30.11..
+- **Weihnachtszeit:** Vom 1.12. bis 31.1..
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="geschichte"></a>
+
+## Geschichte und Jahrbuch
+
+> „Über mich steht da auch etwas. Es stimmt fast alles.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/chronik.jpg" width="250" alt="Geschichte und Jahrbuch">
+
+- **Opa Feudel:** Er führt durch das Abenteuer und erzählt vor, während und nach jedem Bosskampf. Alles lässt sich überspringen und unter „Geschichten“ nachlesen.
+- **Das Geheimnis:** Mit jedem neuen Boss, den ihr besiegt, verrät er ein Stück mehr. Mehr steht hier nicht. Er hört mit.
+- **Heldensage:** Jeden Montag schreibt sich ein Kapitel aus dem, was ihr in der Woche wirklich geschafft habt.
+- **Jahrbuch:** Helden, Siege und alle Geschichten eines Jahres als kleines Buch, zum Drucken oder als PDF.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="schonzeit"></a>
+
+## Schonzeit und Neuanfang
+
+> „Auch Lappen brauchen Pause. Ich hänge seit Mittwoch.“
+
+- **Schonzeit:** Bei Krankheit oder Urlaub, für dich oder für alle. Zu finden unter „Held“. Deine Serie bleibt stehen, und niemand kann dir einen Streich spielen.
+- **Danach:** Es wartet kein Berg. Verpasste Durchgänge stapeln sich nicht.
+- **Neu anfangen:** Entweder nur Punkte und Chronik oder wirklich alles. Es gilt für alle Helden und lässt sich eine Woche lang zurückholen.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="aufkleber"></a>
+
+## NFC-Aufkleber
+
+> „Zu meiner Zeit hat man noch gerufen, wenn man fertig war.“
+
+- **Wozu?** Aufkleber an den Mülleimer kleben, entsperrtes Handy dranhalten, Quest erledigt. Ganz freiwillig.
+- **Beschreiben:** Im Pool eine Aufgabe antippen, „Aufkleber dafür beschreiben“ wählen und den leeren Aufkleber hinten ans Handy halten.
+- **Was draufsteht:** Nur eine Zufallszahl, keine Namen und keine Adresse. Er funktioniert auf den Handys aller Helden.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="fragen"></a>
+
+## Wenn etwas hakt
+
+> „Erst einmal hinsetzen. Dann noch mal hinsehen. Dann mich fragen.“
+
+- **„Keine Verbindung“** Die App zeigt den letzten Stand und meldet sich von selbst wieder an. Hilft das nicht, prüfe, ob du Home Assistant über dieselbe Adresse im Browser erreichst.
+- **„Home Assistant hinkt hinterher“** Die App ist neuer als der Teil in Home Assistant. Aktualisiere Heldenhaus im Marketplace und starte Home Assistant einmal neu.
+- **Eine Quest taucht nicht auf:** Schau im Pool nach, wann sie dran ist und ob sie pausiert ist.
+- **Neues Handy:** App installieren und mit demselben Zugang anmelden. Dein Held ist sofort wieder da.
+- **Zu viel Bewegung?** Animationen lassen sich unter „Held“ bei den Einstellungen abschalten.
+
+[Zurück zum Inhalt](#inhalt)

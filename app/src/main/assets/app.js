@@ -45,14 +45,18 @@ async function schicke(){if(laeuft||!bereit)return;laeuft=true;
     try{const r=await frage({type:'heldenhaus/op',data:o});warte.shift();merk('warte',warte);if(!r.duplicate)gefeiert(o,r)}
     catch(e){if(e.code==='getrennt')break;warte.shift();merk('warte',warte);ausgeblendet.delete(o.task);melde(e.message);zeichne()}}
   laeuft=false}
-function gefeiert(o,r){N.brumm();const auf=r.ups?.find(u=>u.name===ich()?.name),b=r.boss;
+let feierUhr;
+function gefeiert(o,r){N.brumm();if(!r.boss?.dead)setTimeout(()=>treffer(r.boss),250);const auf=r.ups?.find(u=>u.name===ich()?.name),b=r.boss;
   const extra=(b&&!b.dead&&b.damage?` ${b.combo?'Kombo! ':''}Boss: −${b.damage}.`:'')+(r.bounty?' Kopfgeld kassiert!':'')+(r.rescue?' Gerettet!':'');
-  melde(`${r.name?r.name+': ':''}+${r.points} Punkte, +${r.gold} Gold.${extra} ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(r=>{feier=[];melde('Zurückgenommen. Wir haben nichts gesehen.');ordenFeier(r)}).catch(()=>{}));
+  melde(`${r.name?r.name+': ':''}+${r.points} Punkte, +${r.gold} Gold.${extra} ${o.said}`,'Rückgängig',()=>tu('undo',{log:r.log}).then(r=>{clearTimeout(feierUhr);feier=[];melde('Zurückgenommen. Wir haben nichts gesehen.');ordenFeier(r)}).catch(()=>{}));
+  /* Erst fegen und treffen lassen, dann die Fenster öffnen */
+  const fenster=()=>{
   if(b?.says)feiere(bossWort(b));
   if(b?.dead){feiere(bossSieg(b));if(S.w===3)feiere(feudelRuft())}
-  if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
+  if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl" data-fx="stempel">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
   for(const x of r.badges||[])feiere(abzeichenFest(x));
-  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))}
+  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))};
+  if(still())fenster();else feierUhr=setTimeout(fenster,b&&!b.dead?1200:800)}
 
 /* ---------- Anzeige ---------- */
 let mt;function melde(t,knopf,f){clearTimeout(mt);$('#meldung').innerHTML=`<div><span>${esc(t)}</span>${knopf?`<button>${knopf}</button>`:''}</div>`;if(knopf)$('#meldung button').onclick=()=>{$('#meldung').innerHTML='';f()};mt=setTimeout(()=>$('#meldung').innerHTML='',knopf?8000:5000)}
@@ -66,12 +70,12 @@ const spruch=t=>{if(!t.jokes.length)return'';let h=0;for(const c of t.id+t.due)h
 const leiste=(v,m,c='')=>`<div class="leiste ${c}"><i style="width:${m?Math.min(100,v/m*100):0}%"></i></div>`;
 const sichtbar=()=>S.tasks.filter(t=>t.open&&!ausgeblendet.has(t.id)).sort((a,b)=>a.waiting-b.waiting||a.due.localeCompare(b.due)||b.now-a.now);
 
-function zeichne(){const c=JSON.parse(N.konfig()),k=$('#kopf'),r=$('#reiter'),s=$('#sicht');
+function zeichne(){wetter();const c=JSON.parse(N.konfig()),k=$('#kopf'),r=$('#reiter'),s=$('#sicht');
   if(!c.angemeldet){k.innerHTML=r.innerHTML='';if(!$('#anmelden'))s.innerHTML=anmeldung(c);return}
   if(!S){k.innerHTML=r.innerHTML='';s.innerHTML=`<div class="start"><h1>Einen Moment</h1><p class="leise">Ich klopfe bei deinem Home Assistant an.</p><button class="link" data-ab>Andere Adresse verwenden</button></div>`;return}
   if(!S.me){k.innerHTML=r.innerHTML='';if(!$('#neuheld'))s.innerHTML=neuerHeld();return}
   if(startet){k.innerHTML=r.innerHTML='';return}
-  k.innerHTML=S.heroes.map(h=>`<div class="he ${h.ref===S.me?'ich':''} ${h.rest?'ruht':''}">${bild(h.icon,34)}<span><b>${esc(h.name)}</b><small>${h.rest?'Schonzeit':h.gold+' Gold'}</small>${leiste(h.inside,h.need)}</span><strong aria-label="Stufe ${h.level}">${h.level}</strong></div>`).join('');
+  k.innerHTML=S.heroes.map(h=>`<div class="he ${h.ref===S.me?'ich':''} ${h.rest?'ruht':''}">${bild(h.icon,34)}<span><b>${esc(h.name)}</b><small>${h.rest?'Schonzeit':h.gold+' Gold'}</small>${leiste(h.inside,h.need)}</span><strong aria-label="Stufe ${h.level}">${h.level}</strong></div>`).join('')+'<button class="frag" data-hilfebuch aria-label="Handbuch öffnen">?</button>';
   const fragen=S.pending.filter(p=>p.to===S.me).length;
   r.innerHTML=Object.entries(REITER).map(([n,i])=>`<button role="tab" data-tab="${n}" aria-selected="${n===tab}">${bild(i,28)}${n}${(n==='Quests'&&fragen)||(n==='Held'&&tauschFuerMich())||(n==='Laden'&&freigabeFuerMich())?`<u>${n==='Quests'?fragen:n==='Held'?tauschFuerMich():freigabeFuerMich()}</u>`:''}</button>`).join('');
   s.innerHTML=(bereit?'':`<div class="netz">Keine Verbindung. Du siehst den letzten Stand, abhaken geht trotzdem.${warte.length?` ${warte.length} warten aufs Nachtragen.`:''}</div>`)+(S.v===2&&!L?'<div class="start"><p class="leise">Ich blättere noch im Regelbuch …</p></div>':{Quests,Team,Laden,Pool,Held,Chronik}[tab]())}
@@ -95,7 +99,7 @@ function Pool(){const b=[...new Set(S.tasks.map(t=>t.area))].sort((a,z)=>a.local
 function Held(){const h=ich();
   return `<div class="held"><div class="bild">${bild(h.icon,74)}</div><h1>${esc(h.name)}</h1><p>${esc(h.title)}, Stufe ${h.level}</p>${leiste(h.inside,h.need)}<small>Noch ${h.need-h.inside} Punkte bis Stufe ${h.level+1}</small><div class="zahlen"><div><b>${h.gold}</b><small>Gold</small></div><div><b>${h.streak}</b><small>${h.streak===1?'Tag':'Tage'} in Folge</small></div><div><b>${h.done}</b><small>Quests</small></div></div></div>${heldWelt(h)}
   <h2>Schonzeit</h2><p class="leise">Für Krankheit und Urlaub. Deine Serie bleibt stehen, und danach wartet kein Berg.</p><div class="reihe"><button data-ruhe class="${h.rest?'gold':''}">${h.rest?'Meine beenden':'Nur für mich'}</button><button data-wir class="${S.team_rest?'gold':''}">${S.team_rest?'Für alle beenden':'Für uns alle'}</button></div>
-  <h2>Einstellungen</h2><div class="reihe"><button data-ich>Name und Helm ändern</button><button data-neuanfang>Neu anfangen</button><button data-ab>Abmelden</button></div>${zurueckholen()}<p class="leise" style="margin-top:18px">Heldenhaus ${esc(N.version())}<br>Nils Oldenburg · Nordlogic<br>Symbole: game-icons.net, CC BY 3.0. Schriften: Cinzel und Spectral, OFL. Code: MIT-Lizenz.</p>`}
+  <h2>Einstellungen</h2><div class="reihe"><button data-ich>Name und Helm ändern</button><button data-hilfebuch>Handbuch</button><button data-bewegung>Animationen ${still()?'einschalten':'ausschalten'}</button><button data-neuanfang>Neu anfangen</button><button data-ab>Abmelden</button></div>${zurueckholen()}<p class="leise" style="margin-top:18px">Heldenhaus ${esc(N.version())}<br>Nils Oldenburg · Nordlogic<br>Symbole: game-icons.net, CC BY 3.0. Schriften: Cinzel und Spectral, OFL. Code: MIT-Lizenz.</p>`}
 
 const zurueckholen=()=>S.reset?`<div class="karte" style="margin-top:14px"><h3>${esc(S.reset.by)} hat neu angefangen</h3><p class="leise">Der alte Stand liegt noch eine Woche bereit. Holst du ihn zurück, geht verloren, was seitdem dazukam.</p><button data-altstand>Alten Stand zurückholen</button></div>`:'';
 function Chronik(){let tag='';const satz=['stellte sich der Aufgabe','rang nieder:','bezwang im Alleingang','erledigte ohne Murren (fast)','trat an gegen'];
@@ -105,7 +109,7 @@ function Chronik(){let tag='';const satz=['stellte sich der Aufgabe','rang niede
     return `${kopf}<div class="log"><b>${esc(w.join(' und ')||'Ein Unbekannter')}</b> ${w.length>1?'besiegten gemeinsam':satz[i]} „${esc(e.name)}“${w.length>1?`, je +${e.points}`:`, +${e.points}`}. <span class="leise">${esc(e.said)}</span>${Object.entries(e.cards||{}).map(([r,c])=>` <em>${esc(held(r)?.name)} fand „${esc(karte(c)?.name)}“.</em>`).join('')}${e.undo?` <button class="link" data-undo="${e.id}">Zurücknehmen</button>`:''}</div>`}).join('')||'<p>Noch ist diese Seite leer. Wie der Wäschekorb, nur andersherum.</p>')}
 
 /* ---------- Blätter ---------- */
-function blatt(h){$('#blatt').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('#blatt').hidden=false}
+function blatt(h){$('#blatt').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('#blatt').hidden=false;glanzBlatt()}
 const zu=()=>{$('#blatt').hidden=true;$('#blatt').innerHTML='';auswahl=null;if(schreibt){schreibt=null;N.schreibStopp?.()}if(feier.length)blatt(feier.shift())};
 const feiere=h=>{if($('#blatt').hidden)blatt(h);else feier.push(h)};
 function mehr(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;const andere=S.heroes.filter(h=>h.ref!==S.me);
@@ -127,11 +131,11 @@ async function paket(erster){try{starter=await frage({type:'heldenhaus/starter'}
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('#blatt'))return zu();if(!b)return;const D=b.dataset,has=k=>k in D;
   if(has('fertig')){startet=false}
-  if(await weltKlick(b,D,has))return;
+  if(glanzKlick(b,D,has)||await weltKlick(b,D,has))return;
   if(has('zu')){zu();zeichne();return prolog()}
   if(has('tab')){tab=D.tab;zeichne();$('#sicht').scrollTop=0}
   else if(has('ber')){bereich=D.ber;zeichne()}
-  else if(has('do')){const t=S.tasks.find(x=>x.id===D.do);if(!t)return;b.disabled=true;b.closest('.q').classList.add('weg');const said=t.cheer||eins(JUBEL);setTimeout(()=>{tu('done',{task:t.id,due:t.due,said});zeichne()},220)}
+  else if(has('do')){const t=S.tasks.find(x=>x.id===D.do);if(!t)return;b.disabled=true;wegwischen(b.closest('.q'));b.closest('.q').classList.add('weg');const said=t.cheer||eins(JUBEL);setTimeout(()=>{tu('done',{task:t.id,due:t.due,said});zeichne()},220)}
   else if(has('mehr'))mehr(D.mehr)
   else if(has('neu'))bearbeite();else if(has('edit'))bearbeite(D.edit);else if(has('paket'))paket(false)
   else if(has('bild')){auswahl=D.bild;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
