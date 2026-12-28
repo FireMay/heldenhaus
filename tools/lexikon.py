@@ -7,13 +7,13 @@ import feudel
 KLASSEN = [
  dict(id="krieger", name="Krieger", icon="crossed-swords", gebiet="Müll, Keller, Garage, Draußen", woerter=["müll","tonne","keller","garage","draußen","holz","asche","altglas","getränke","schwer","schrott"],
   kraft="Wuchtschlag", wirkung="Dein nächster Treffer gegen den Boss zählt doppelt.", text="Trägt alles in einem Rutsch rein. Auch wenn die Tüten reißen."),
- dict(id="magier", name="Magier", icon="wizard-staff", gebiet="Wäsche, Technik, Papierkram", woerter=["wäsche","technik","filter","schlafzimmer","matratze","batterie","papier","post","trommel","trockner","computer","steuer"],
+ dict(id="magier", name="Magier", icon="wizard-staff", gebiet="Wäsche, Technik, Papierkram", woerter=["wäsche","technik","filter","büro","schreibtisch","schlafzimmer","matratze","batterie","papier","post","trommel","trockner","computer","steuer"],
   kraft="Zeitzauber", wirkung="Verschiebt eine offene Quest auf morgen, ganz ohne schlechtes Gewissen.", text="Weiß, was die Symbole im Pulli bedeuten. Sagt es aber keinem."),
  dict(id="waldlaeufer", name="Waldläufer", icon="bow-arrow", gebiet="Pflanzen, Garten, Einkauf, Auto", woerter=["pflanze","garten","einkauf","rasen","laub","auto","gieß","blume","hecke","haustier"],
   kraft="Spürnase", wirkung="Deine nächste Quest bringt sicher eine Beutekarte.", text="Findet im Supermarkt alles. Außer den Ausgang ohne Schokolade."),
  dict(id="alchemist", name="Alchemist", icon="potion-ball", gebiet="Bad, Küche putzen, Böden", woerter=["bad","putzen","wischen","reinigen","dusche","toilette","herd","backofen","kühlschrank","spül","fenster"],
   kraft="Goldtrank", wirkung="Bis Mitternacht bringt dir jede Quest doppeltes Gold.", text="Mischt Essig und Zitrone und nennt es Magie."),
- dict(id="barde", name="Barde", icon="lyre", gebiet="Aufräumen, Kochen, Kinderzimmer", woerter=["wohnen","aufräum","kochen","spielzeug","kinder","betten","sortier","staub","vorlesen"],
+ dict(id="barde", name="Barde", icon="lyre", gebiet="Aufräumen, Kochen, Kinderzimmer", woerter=["wohnen","flur","schuhe","aufräum","kochen","spielzeug","kinder","betten","sortier","staub","vorlesen"],
   kraft="Anfeuern", wirkung="Bis Mitternacht bekommen alle Helden 25 % mehr Punkte.", text="Räumt nicht schneller auf, aber mit deutlich mehr Gesang."),
 ]
 MEISTER = [
@@ -161,6 +161,21 @@ BOSSE = [
   worte=["Er haucht an die Scheibe und malt ein Herz hinein. Es ist ihm sehr wichtig.","Ein Sonnenstrahl kommt durch! Der Fürst hält sich ein Kissen vor die Augen.","„Das war ein Original!“, ruft er dem Fensterleder hinterher.","Er klammert sich an den letzten Streifen ganz oben links. Da kommt ja sonst nie einer dran."],
   ende="Der Fürst von Schlierenstein wurde in einem Zug abgezogen, von oben nach unten und ohne abzusetzen. Zwei Vögel sind seitdem höflich um das Haus herumgeflogen.",
   schritte=["Scheiben innen putzen","Scheiben außen putzen","Vorhänge ausschütteln oder waschen","Pflanzen pflegen und Verwelktes entfernen","Boden wischen und Spinnweben entfernen"]),
+ dict(id="latschone", name="Don Latschone", icon="fedora", wo="Hausflur und Eingang", saison=None,
+  intro="Der Pate der Schuhe. Wer durch die Tür will, muss an seiner Familie vorbei, und die ist groß und steht immer im Weg. Er macht euch ein Angebot, das ihr nicht abstellen könnt.",
+  worte=["„Du kommst in mein Haus“, flüstert er, „und ziehst nicht einmal die Schuhe aus?“","Die ersten Gummistiefel sind übergelaufen. Sie haben gesungen.","Er lässt einen einzelnen Hausschuh auf eurem Kopfkissen zurück. Das ist eine Warnung.","Die Familie steht sauber im Regal. Der Don küsst dir gerührt den Schnürsenkel."],
+  ende="Don Latschone hat das Geschäft aufgegeben und züchtet jetzt Filzpantoffeln auf dem Land. Das Land ist die Fußmatte.",
+  schritte=["Schuhe sortieren und wegräumen","Garderobe ausmisten","Fußmatte ausklopfen","Haustür innen und außen abwischen","Flur saugen und wischen"]),
+ dict(id="stapelius", name="Professor Stapelius", icon="spectacles", wo="Büro und Ankleidezimmer", saison=None,
+  intro="Links stapelt er Papier, rechts Kleidung, die nicht schmutzig, aber auch nicht sauber ist. Er nennt beides ein System. Den Doktortitel hat er in angewandter Schwerkraft gemacht.",
+  worte=["„Bitte nichts anfassen, das ist alles sortiert!“ Der Stapel schwankt.","Unter den Rechnungen kommt ein Schreibtisch zum Vorschein. Eiche, sagt der Professor überrascht.","Er verteidigt eine Jeans mit einem Vortrag. Er dauert vierzig Minuten und hat Folien.","Es bleibt ein letzter Zettel. Darauf steht: „Dringend! Gleich erledigen!“ Er ist von 2014."],
+  ende="Professor Stapelius wurde gelocht, abgeheftet und unter S einsortiert. Er findet das System bestechend.",
+  schritte=["Schreibtisch freiräumen","Papiere abheften oder wegwerfen","Kabel ordnen","Getragene Kleidung wegräumen","Kleidung aussortieren"]),
+ dict(id="abflussnixe", name="Die Abflussnixe", icon="mermaid", wo="Das große Bad", saison=None,
+  intro="Sie wohnt in der Badewanne und kämmt sich den ganzen Tag. Alles, was dabei ausfällt, vertraut sie dem Abfluss an. Der Abfluss hat inzwischen eine Frisur.",
+  worte=["Sie singt so schön, dass ihr fast vergesst, warum ihr hier seid. Es ging um Haare.","Der Abfluss gurgelt! Zum ersten Mal seit Monaten klingt es nach Wasser.","Sie wirft mit Quietscheenten. Eine quietscht beleidigt.","Das Wasser läuft ab, und sie sitzt auf dem Trockenen. „Das ist jetzt unangenehm“, sagt sie."],
+  ende="Die Abflussnixe verschwand mit einem letzten Gluckern. Aus dem Rohr hört man manchmal noch ein Lied. Es handelt von Pflegespülung.",
+  schritte=["Badewanne schrubben","Abfluss von Haaren befreien","Waschbecken und Spiegel putzen","Toilette rundherum putzen","Badschrank ausmisten"]),
 ]
 SAISON = [
  dict(id="fruehling", name="Frühjahrsputz", icon="flower-emblem", von="03-01", bis="04-30", text="Die Fenster zeigen jetzt, was der Winter mit ihnen gemacht hat."),
@@ -244,12 +259,14 @@ LAND = dict(
  fettfleck=("Fettmark", "Küche", "Küche"), muellionaer=("Rumpelberge", "Garage", "Draußen"), filterhexe=("Hexenkuppe", "Dachboden", "Technik und Pflanzen"),
  laubhart=("Laubinsel", "Garten", "Draußen"), nadelgeist=("Nadelforst", "Wohnzimmer", "Wohnen"), pollenkoenigin=("Pollental", "Fenster", "Wohnen"), schnarchula=("Schnarchgau", "Schlafzimmer", "Schlafzimmer"),
  kuddelmuddel=("Kuddelbucht", "Kinderzimmer", "Kinderzimmer"), schlierenstein=("Schlieren|stein", "Wintergarten", "Wintergarten"),
+ latschone=("Stolperpass", "Flur", "Flur"), stapelius=("Hohenstapel", "Büro", "Büro"), abflussnixe=("Wannensee", "Großes Bad", "Bad"),
  giersch=("Gierschwald", "Beete", "Draußen"), unordnung=("Schublade 3", "Ganz hinten", None))
 
 # Räume, nach denen die App fragt. Alles andere hat jedes Haus. „wasch“ ändert nur den Namen auf der Karte.
 ZIMMER = [("keller", "Keller", "stone-tower"), ("dach", "Dachboden", "witch-face"), ("garage", "Garage", "city-car"), ("wasch", "Waschküche", "clothesline"),
- ("kind", "Kinderzimmer", "sand-castle"), ("winter", "Wintergarten", "window"), ("garten", "Garten", "oak")]
-BRAUCHT = dict(staubdrache="keller", filterhexe="dach", muellionaer="garage", kuddelmuddel="kind", schlierenstein="winter", laubhart="garten", giersch="garten")
+ ("kind", "Kinderzimmer", "sand-castle"), ("winter", "Wintergarten", "window"), ("garten", "Garten", "oak"),
+ ("buero", "Büro oder Ankleide", "desk"), ("bad2", "Zweites Bad", "bathtub")]
+BRAUCHT = dict(staubdrache="keller", filterhexe="dach", muellionaer="garage", kuddelmuddel="kind", schlierenstein="winter", laubhart="garten", giersch="garten", stapelius="buero", abflussnixe="bad2")
 
 def main(icons=None):
     k = [dict(id=c[1], name=c[2], icon=c[3], rang={"g":"gewöhnlich","s":"selten","l":"legendär"}[c[0]], art=c[4], bereich=c[5], wert=c[6], text=c[7], saison=c[8] if len(c) > 8 else None) for c in KARTEN]

@@ -880,5 +880,149 @@
   "cheer": "Alle Netze sind weg. Das WLAN geht trotzdem noch.",
   "zimmer": "winter",
   "team": false
+ },
+ {
+  "id": "schuhe",
+  "area": "Flur",
+  "name": "Schuhe wegräumen",
+  "icon": "boots",
+  "points": 10,
+  "mode": "nach",
+  "every": 3,
+  "weekday": null,
+  "jokes": [
+   "Vier Personen, achtunddreißig Schuhe. Rechne nicht nach.",
+   "Das Regal ist leer. Der Boden davor ist es nicht.",
+   "Don Latschone beobachtet dich aus dem linken Gummistiefel."
+  ],
+  "cheer": "Der Weg ist frei! Ab jetzt kann man wieder hereinfallen, ohne zu fallen.",
+  "zimmer": null,
+  "team": false
+ },
+ {
+  "id": "flur_wischen",
+  "area": "Flur",
+  "name": "Flur saugen und wischen",
+  "icon": "magic-broom",
+  "points": 20,
+  "mode": "nach",
+  "every": 7,
+  "weekday": null,
+  "jokes": [
+   "Hier kommt der ganze Garten durch, nur ohne Blumen.",
+   "Genau jetzt kommt jemand von draußen. Es ist ein Naturgesetz.",
+   "Der Sand ist vom Strand. Der Urlaub war im Juli."
+  ],
+  "cheer": "Sauber bis zur Fußmatte! Dahinter gilt das Gesetz des Dschungels.",
+  "zimmer": null,
+  "team": false
+ },
+ {
+  "id": "haustuer",
+  "area": "Flur",
+  "name": "Haustür abwischen",
+  "icon": "door",
+  "points": 10,
+  "mode": "nach",
+  "every": 30,
+  "weekday": null,
+  "jokes": [
+   "Der Postbote kennt diese Tür besser als du.",
+   "Rund um die Klinke wohnt eine eigene Kultur.",
+   "Einmal innen, einmal außen, und dazwischen nicht aussperren."
+  ],
+  "cheer": "Die Tür glänzt! Gleich fasst sie jemand an.",
+  "zimmer": null,
+  "team": false
+ },
+ {
+  "id": "schreibtisch",
+  "area": "Büro",
+  "name": "Schreibtisch aufräumen",
+  "icon": "desk",
+  "points": 20,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Irgendwo darunter ist Holz. Forscher sind zuversichtlich.",
+   "Drei Kugelschreiber, und keiner schreibt. Alle drei kommen zurück in den Becher.",
+   "Professor Stapelius bittet, nichts durcheinanderzubringen."
+  ],
+  "cheer": "Freie Fläche! Schnell eine Tasse abstellen, sonst wirkt es unheimlich.",
+  "zimmer": "buero",
+  "team": false
+ },
+ {
+  "id": "ankleide",
+  "area": "Büro",
+  "name": "Getragenes wegräumen",
+  "icon": "hanger",
+  "points": 10,
+  "mode": "nach",
+  "every": 3,
+  "weekday": null,
+  "jokes": [
+   "Nicht schmutzig, nicht sauber, sondern dazwischen. Ein Leben im Übergang.",
+   "Der Stuhl hätte gern wieder eine Lehne.",
+   "Zieh es an oder häng es weg. Es gibt kein Drittes."
+  ],
+  "cheer": "Der Stuhl ist wieder ein Stuhl. Er kann es kaum fassen.",
+  "zimmer": "buero",
+  "team": false
+ },
+ {
+  "id": "kleider_aus",
+  "area": "Büro",
+  "name": "Kleidung aussortieren",
+  "icon": "shirt",
+  "points": 50,
+  "mode": "nach",
+  "every": 180,
+  "weekday": null,
+  "jokes": [
+   "„Da passe ich wieder rein“ ist ein Märchen mit Reißverschluss.",
+   "Jedes Teil wird anprobiert. Dafür ist jetzt Modenschau.",
+   "Das Hemd war teuer. Es war auch damals schon hässlich."
+  ],
+  "cheer": "Drei Säcke weg! Du hast immer noch nichts anzuziehen.",
+  "zimmer": "buero",
+  "team": false
+ },
+ {
+  "id": "wanne",
+  "area": "Bad",
+  "name": "Badewanne putzen",
+  "icon": "bathtub",
+  "points": 30,
+  "mode": "nach",
+  "every": 14,
+  "weekday": null,
+  "jokes": [
+   "Der Rand zeigt den Wasserstand der letzten sechs Wochen.",
+   "Die Quietscheente salutiert.",
+   "Man kniet davor wie vor einem Altar, nur mit Scheuermilch."
+  ],
+  "cheer": "Sie strahlt! Wer zuerst badet, ist schuld.",
+  "zimmer": "bad2",
+  "team": false
+ },
+ {
+  "id": "abfluss",
+  "area": "Bad",
+  "name": "Abfluss reinigen",
+  "icon": "hair-strands",
+  "points": 20,
+  "mode": "nach",
+  "every": 60,
+  "weekday": null,
+  "jokes": [
+   "Was du gleich herausziehst, hatte einmal eine Frisur.",
+   "Nicht hinsehen. Doch, du musst hinsehen.",
+   "Es ist länger, als du denkst. Und dann kommt noch ein Stück."
+  ],
+  "cheer": "Es gluckert wieder! Bitte wasch dir jetzt sehr lange die Hände.",
+  "zimmer": "bad2",
+  "team": false
  }
 ]

@@ -160,8 +160,8 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/karte.jpg" width="250" alt="Die Landkarte">
 
 - **Das besetzte Haus:** Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern.
-- **Eure Räume:** Beim Einrichten fragt die App, was ihr habt: Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten oder Garten. Fehlt ein Raum, fehlt auch sein Boss. Umbauen geht jederzeit unter „Held“.
-- **Die Farben:** Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit.
+- **Eure Räume:** Beim Einrichten fragt die App, was ihr habt: Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten, Garten, Büro oder ein zweites Bad. Fehlt ein Raum, fehlt auch sein Boss. Umbauen geht jederzeit unter „Held“.
+- **Die Farben:** Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern mit dem schwebenden „Z“ schläft der Boss. Tippt das Land an, dann seht ihr, wann er aufwacht.
 - **Befreien:** Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“.
 - **Dunkle Wolken:** Nach 60 Tagen darf ein Boss es noch einmal versuchen. Das Land bleibt trotzdem eures, auch wenn ihr ihn warten lasst.
 - **Neue Inseln:** Baut ihr einen eigenen Boss, taucht er als Insel im Meer auf. Die Karte zeigt die sechs neuesten.
@@ -193,6 +193,9 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Bienenhaus:** Fenster: Überfällige Quests bringen 5 Punkte extra.
 - **Piratenschiff:** Kinderzimmer: Einmal pro Woche stecht ihr in See: Die nächste Quest bringt jedem sicher Beute.
 - **Orangerie:** Wintergarten: Einmal pro Woche darfst du eine Quest auf morgen verschieben.
+- **Stadttor:** Flur: Einmal pro Woche kassiert das Tor Wegezoll: 30 Gold für die Baukasse.
+- **Bibliothek:** Büro: Eure Klassen bringen in ihrem Fachgebiet 10 % mehr Punkte.
+- **Therme:** Großes Bad: Einmal pro Woche gibt es doppeltes Gold für alle bis Mitternacht.
 - **Kräutergarten:** Beete: Einmal pro Woche kocht ihr Kräutertee: 25 % mehr Punkte für alle bis Mitternacht.
 - **Kommt der Boss zurück?** Das Bauwerk bleibt stehen. So viel Anstand haben sie.
 

@@ -90,9 +90,10 @@ def test_jahrbuch_und_alter_stand():
 def test_landkarte():
     g = game(); laender = [b for b in LEX["bosse"] if not b.get("end")]
     kueche = lambda: g._gain("n", {"area": "Küche", "boss": None}, 20, N)[1]
-    vorher = kueche(); g.state["boss_done"] = {b["id"]: {"n": 1, "last": "2026-01-01"} for b in laender if b["id"] != "kalkulus"}
+    vorher = kueche(); g.state["boss_done"] = {b["id"]: {"n": 1, "last": "2026-01-01"} for b in laender if b["id"] not in ("kalkulus", "abflussnixe")}
     assert kueche() == vorher + 1 and g._land_gold()["Draußen"] == 3 and "Bad" not in g._land_gold()
     assert not any(b["bereich"] for b in LEX["bosse"] if b.get("end"))
+    g.state["boss_done"]["abflussnixe"] = {"n": 1, "last": "2026-01-01"}
     def sieg():
         g.state["boss"] = {"id": "kalkulus", "hp": 5, "max": 300, "start": N.isoformat(), "hits": {}, "combo": None, "last": None}
         return g._hit_boss({"n": 40}, N)

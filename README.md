@@ -43,7 +43,7 @@ Gespielt wird in einer Android-App, jeder auf seinem eigenen Handy. Euer Home As
 
 **Team**
 
-- **Dreizehn Bosse** mit eigener Geschichte. Jeder steht für eine große Aufgabe in fünf Teilen, zwei kommen nur im Frühling und im Sommer, zwei nur im Herbst und zu Weihnachten.
+- **Sechzehn Bosse** mit eigener Geschichte. Jeder steht für eine große Aufgabe in fünf Teilen, zwei kommen nur im Frühling und im Sommer, zwei nur im Herbst und zu Weihnachten.
 - **Missionen:** Doppelschlag, 20 Minuten Blitzaktion und der Raubzug über die ganze Woche.
 - **Zusammen gemacht** teilt die Punkte, sobald der andere zustimmt.
 - **Kopfgeld und Rettung:** Gold auf ungeliebte Aufgaben setzen oder um Hilfe rufen.
@@ -85,7 +85,7 @@ Bis zu sechs Helden können mitspielen, allein geht es auch.
 
 Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Besiegt ihr ihn, wird das Land frei, und Quests von dort bringen mehr Gold. Eigene Bosse tauchen als Inseln im Meer auf.
 
-- **Eure Räume:** Beim Einrichten fragt die App, ob ihr Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten oder Garten habt. Karte, Bosse und Aufgaben richten sich danach.
+- **Eure Räume:** Beim Einrichten fragt die App, ob ihr Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten, Garten, Büro oder ein zweites Bad habt. Karte, Bosse und Aufgaben richten sich danach.
 - **Team-Quests:** Für alles, was man besser zu zweit macht. Jeder bekommt die vollen Punkte.
 - **Bauplätze:** Auf befreiten Ländern baut ihr aus einer gemeinsamen Kasse in drei Stufen, vom Wirtshaus bis zur Sternwarte. Jedes Bauwerk bringt etwas anderes.
 - **Verirrte Teelöffel:** Dreizehn sind verschwunden. Alle paar Tage taucht einer auf der Karte auf.

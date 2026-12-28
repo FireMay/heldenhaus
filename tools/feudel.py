@@ -134,6 +134,30 @@ boss("schlierenstein", ("Der Künstler am Glas", [
   ("Das Selbstbildnis", ["Er hat ein Selbstbildnis gemalt, indem er mit dem Gesicht gegen die Scheibe gelaufen ist. Er behauptet, es sei Absicht gewesen. Das Glas war an dieser Stelle frisch geputzt, und er hat es schlicht nicht gesehen."]),
   ("Durchblick", ["Man kann wieder hinausschauen! Der Fürst steht davor und ist ganz still geworden. „Da ist ja ein Garten“, hat er gesagt. Ich glaube, er hat ihn all die Jahre für ein Gemälde gehalten."])],
  ("Die Widmung", ["Ganz oben links, wo nie jemand hinkommt, stand eine Widmung im Staub: „Für meinen liebsten Künstler. Lass niemanden mit einem Lappen an dein Werk. In Verehrung, G. U.“", "Niemanden mit einem Lappen! Kinder, ich nehme so etwas normalerweise nicht persönlich. Aber heute mache ich eine Ausnahme."]))
+boss("latschone", ("Der Pate der Fußmatte", [
+  "Don Latschone hat ganz klein angefangen, in Größe 18. Heute kontrolliert er den gesamten Hausflur. Ohne seine Zustimmung kommt hier keiner rein, und mit seiner Zustimmung fällt man wenigstens weich.",
+  "Seine Familie hält zusammen wie Klettverschluss. Da sind die Gummistiefel, die nie etwas durchsickern lassen, und die Turnschuhe, die schon von Weitem riechen, wenn etwas faul ist. Meistens sind sie es selbst.",
+  "Bringt ihm Respekt entgegen. Und bringt einen Schuhlöffel mit. Man weiß nie, wie eng es wird."]),
+ [("Das Angebot", ["Der Don hat mir ein Angebot gemacht. Ich soll seine Lackschuhe polieren, und dafür passiert meiner Wäscheklammer nichts. Kinder, ich hänge an dieser Klammer. Wörtlich."]),
+  ("Der Verräter", ["Jemand aus der Familie hat geredet! Es war ein Halbschuh. Mit seiner Zunge konnte er noch nie umgehen. Jetzt steht er ganz hinten im Regal, neben den Schlittschuhen, und dort ist es sehr still."]),
+  ("Letzter Wille", ["Der Don verteilt sein Erbe. Die Einlegesohlen bekommt die Hydra, den Schuhspanner bekommt der Baron, und mir vermacht er seine Schnürsenkel. Ich bin gerührt. Ich habe zwar keine Füße, aber die Geste sitzt."])],
+ ("Unter der Einlegesohle", ["In seinem linken Schuh steckte ein Zettel unter der Einlegesohle. Ich habe ihn mit ausgestrecktem Zipfel gelesen: „Stell alles einfach vor die Tür, mein Lieber, da steht es gut. Hochachtungsvoll, G. U.“", "Jetzt wisst ihr, warum man bei euch immer erst klettern muss, bevor man klingeln kann."]))
+boss("stapelius", ("Der Gelehrte zwischen den Stapeln", [
+  "Professor Stapelius ist ein hochgebildeter Mann. Er hat jedes Buch in diesem Haus gelesen, zumindest den Rücken. Die Stapel darüber hat er nämlich nie abgetragen.",
+  "Berühmt wurde er mit dem Gesetz vom Kleiderstuhl: Ein Pullover, der einmal auf dem Stuhl liegt, bleibt dort, bis er von einem anderen Pullover bedeckt wird. Dafür hätte er beinahe einen Preis bekommen. Die Urkunde liegt irgendwo links unten.",
+  "Lasst euch bloß nicht in ein Gespräch verwickeln. Er fängt immer mit „Nur ganz kurz“ an, und danach ist Mittwoch."]),
+ [("Die Theorie", ["Der Professor behauptet, Ordnung sei nur ein Sonderfall der Unordnung. Ich habe eine halbe Stunde darüber nachgedacht und dann entschieden, dass er einfach keinen Locher hat."]),
+  ("Die Ausgrabung", ["In der dritten Schicht hat er seine eigene Brille wiedergefunden. In der vierten fand er die Ersatzbrille und in der fünften ein Butterbrot. Er hat alle drei datiert. Das Butterbrot war am ältesten."]),
+  ("Prüfungsangst", ["Er ist nervös, denn ihr nähert euch dem letzten Stapel. „Da ist nichts“, sagt er, „nur die Steuer.“ Von welchem Jahr, wollte ich wissen. Da hat er angefangen zu weinen, und zwar chronologisch."])],
+ ("Die Fußnote", ["Ganz unten auf dem Schreibtisch lag seine Doktorarbeit: „Über das spätere Aufräumen unter besonderer Berücksichtigung des Übermorgens“. In der letzten Fußnote bedankt er sich bei seiner Doktormutter. Sie heißt Prof. Dr. G. Unordnung.", "Sie unterrichtet also auch noch! Und so wie es hier aussieht, sind ihre Vorlesungen sehr gut besucht."]))
+boss("abflussnixe", ("Das Lied aus dem Rohr", [
+  "Früher sang die Nixe am großen Fluss und hat ganze Schiffe auf die Felsen gelockt. Dann wurde der Fluss begradigt, und sie zog in die Badewanne. Man muss mit der Zeit gehen, und hier gibt es warmes Wasser.",
+  "Sie hat das schönste Haar, das ich je gesehen habe. Ich habe es allerdings überall gesehen: am Beckenrand, an der Seife und einmal, Kinder, auf einem Käsebrot.",
+  "Wenn ihr sie singen hört, dann haltet euch die Ohren zu. Wer ihr lauscht, bleibt zwei Stunden in der Wanne liegen und kommt als Rosine wieder heraus."]),
+ [("Der Verehrer", ["Sir Kalkulus wollte bei ihr einziehen. Er hat ihr eine Kette geschenkt, und daran hing der Stöpsel. Sie hat höflich abgelehnt. Er sei ihr zu verkrustet, hat sie gesagt, und außerdem dusche er."]),
+  ("Die Gesangsstunde", ["Sie gibt jetzt Gesangsstunden für die Quietscheenten. Es sind sieben Enten, und sie treffen zusammen einen Ton. Es ist immer derselbe. Aber sie treffen ihn mit Überzeugung."]),
+  ("Es gluckert", ["Hört ihr das? Der Abfluss gluckert vor Glück! Er hat sich bei mir bedankt und gefragt, wie die Welt oben inzwischen aussieht. Ich habe gesagt: sauberer. Er wollte es nicht glauben."])],
+ ("Was im Rohr steckte", ["Tief unten im Rohr steckte eine Haarbürste, und daran war ein Kärtchen gebunden: „Ein Haar mehr oder weniger, wer merkt das schon? Deine Freundin G. U.“", "Neunhundert Haare später hat es dann doch jemand gemerkt. So arbeitet sie immer, Kinder. Sie fängt mit einem einzigen an."]))
 boss("unordnung", ("Die dritte Schublade", [
   "So, Kinder. Jetzt sitzt ihr wieder genau dort, wo wir angefangen haben. Nur habt ihr dieses Mal vorher gewischt. Ich bin sehr stolz auf euch.",
   "Ihr wisst inzwischen, wo sie wohnt. Sie sitzt in der dritten Schublade zwischen den Gummibändern, den leeren Batterien und dem Schlüssel, zu dem es keine Tür gibt. Man nennt sie die Große Unordnung.",

@@ -71,8 +71,8 @@ K = [
  ]),
  ("karte", "Die Landkarte", "compass", None, "karte", "Ich wohne seit über dreißig Jahren hier und habe mich trotzdem im Sockensumpf verlaufen. Gerettet hat mich ein Wäschekorb.", [
   ("Das besetzte Haus", "Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern."),
-  ("Eure Räume", "Beim Einrichten fragt die App, was ihr habt: Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten oder Garten. Fehlt ein Raum, fehlt auch sein Boss. Umbauen geht jederzeit unter „Held“."),
-  ("Die Farben", "Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit."),
+  ("Eure Räume", "Beim Einrichten fragt die App, was ihr habt: Keller, Dachboden, Garage, Waschküche, Kinderzimmer, Wintergarten, Garten, Büro oder ein zweites Bad. Fehlt ein Raum, fehlt auch sein Boss. Umbauen geht jederzeit unter „Held“."),
+  ("Die Farben", "Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern mit dem schwebenden „Z“ schläft der Boss. Tippt das Land an, dann seht ihr, wann er aufwacht."),
   ("Befreien", "Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“."),
   ("Dunkle Wolken", "Nach 60 Tagen darf ein Boss es noch einmal versuchen. Das Land bleibt trotzdem eures, auch wenn ihr ihn warten lasst."),
   ("Neue Inseln", "Baut ihr einen eigenen Boss, taucht er als Insel im Meer auf. Die Karte zeigt die sechs neuesten."),

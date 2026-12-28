@@ -10,6 +10,7 @@ import uuid
 from .fehler import GameError
 
 BUILD_PRICES = (100, 250, 500)
+TOLL = 30
 SPOONS, SPOON_GOLD, SPOON_STAY = 13, 5, 5
 SPOON_TITLE = "Silberne Spürnase"
 PERSONAL = ("tausch", "aufschub")  # diese Besonderheiten hat jeder Held für sich
@@ -108,6 +109,14 @@ class Bau:
                 raise GameError("erledigt", "Verschieben lässt sich nur, was gerade offen ist.")
             self._postpone(task, today)
             said = f"{name} hat „{task['name']}“ in der Orangerie bis morgen vergessen."
+        elif art == "zoll":
+            self.state["fund"] += TOLL
+            said = f"{name} hat am Stadttor Wegezoll kassiert. {TOLL} Gold liegen in der Baukasse."
+        elif art == "goldtag":
+            if self.state["team_gold_day"] == today.isoformat():
+                raise GameError("schon_da", "Heute gibt es schon doppeltes Gold. Mehr passt nicht in den Beutel.")
+            self.state["team_gold_day"] = today.isoformat()
+            said = f"{name} hat die Therme geöffnet. Doppeltes Gold für alle bis Mitternacht."
         elif art == "schatzsuche":
             for hero in heroes.values():
                 hero["nose"] = True

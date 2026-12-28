@@ -495,6 +495,7 @@ class Game(Welt):
             fresh["rewards"] = self.state["rewards"]
             fresh["own_bosses"] = self.state["own_bosses"]
             fresh["rooms"] = self.state["rooms"]
+            fresh["rooms_seen"] = self.state["rooms_seen"]
             fresh["tasks"] = {
                 k: {**t, "last_done": None, "last_by": None, "bounty": None, "help": None}
                 for k, t in self.state["tasks"].items()

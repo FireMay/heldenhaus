@@ -164,7 +164,7 @@ class FreeLands(HeldenhausSensor):
                 for b in list(game.state["own_bosses"].values())[-6:]
             ],
             "laender": len(game.lands()),
-            "zimmer": game.state["rooms"],
+            "zimmer": game.present_rooms(),
             "bauten": dict(game.state["builds"]),
             "loeffel": {k: game.state["spoon"][k] for k in ("land", "n")},
             "kampf": {"id": boss["id"], "hp": boss["hp"], "max": boss["max"], "spruch": self._words(boss)} if boss else None,

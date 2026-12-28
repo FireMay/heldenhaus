@@ -64,12 +64,12 @@ def test_alter_stand():
     g = Game(s, START, LEX); json.dumps(g.view("n", N)); done(g, "n", add(g))
 
 def test_raeume():
-    g = game(); ids = lambda: {b["id"] for b in g.view("n", N)["bosses"]}; assert g.view("n", N)["rooms"] is None and len(ids()) == 13
-    fail("ungueltig", g, "n", "rooms", rooms=["turm"]); do(g, "n", "rooms", rooms=["wasch"]); assert ids() == {"kalkulus", "sockenhydra", "fettfleck", "nadelgeist", "pollenkoenigin", "schnarchula"}
+    g = game(); ids = lambda: {b["id"] for b in g.view("n", N)["bosses"]}; assert g.view("n", N)["rooms"] is None and len(ids()) == 16
+    fail("ungueltig", g, "n", "rooms", rooms=["turm"]); do(g, "n", "rooms", rooms=["wasch"]); assert ids() == {"kalkulus", "sockenhydra", "fettfleck", "nadelgeist", "pollenkoenigin", "schnarchula", "latschone"}
     fail("ruht", g, "n", "boss_start", boss="staubdrache"); do(g, "n", "rooms", rooms=["keller", "kind"]); do(g, "n", "boss_start", boss="staubdrache"); fail("besetzt", g, "n", "rooms", rooms=["kind"])
     do(g, "n", "boss_flee"); frei(g, **{k: 0 for k in ids() - {"kuddelmuddel"}}); r = do(g, "n", "rooms", rooms=["keller"]); assert r["house"] and g.state["house_free"]
     assert not do(g, "n", "rooms", rooms=[z["id"] for z in LEX["zimmer"]])["house"] and g.view("n", N)["rooms"][0] == "keller"
-    g = game(); assert not do(g, "n", "rooms", rooms=[])["house"] and len(g.lands()) == 6
+    g = game(); assert not do(g, "n", "rooms", rooms=[])["house"] and len(g.lands()) == 7
 
 def test_team_quest():
     g = game(); t = add(g, area="X", team=True); do(g, "n", "together", task=t, due=task(g, t)["due"], **{"with": "h1"}); r = do(g, "m", "confirm", id=list(g.state["pending"])[0])
@@ -83,3 +83,11 @@ def test_neue_besonderheiten():
     g = game(); frei(g, schlierenstein=3, kuddelmuddel=3, pollenkoenigin=3); t = add(g, area="X"); do(g, "n", "special", land="schlierenstein", task=t); assert task(g, t)["due"] == (N.date() + timedelta(days=1)).isoformat()
     fail("verbraucht", g, "n", "special", land="schlierenstein", task=add(g)); do(g, "m", "special", land="schlierenstein", task=add(g)); do(g, "n", "special", land="kuddelmuddel"); assert H(g, "m")["nose"]
     q = {"area": "X", "boss": None, "due": N.date().isoformat()}; a = g._gain("n", q, 20, N)[0]; assert g._gain("n", {**q, "due": "2026-12-01"}, 20, N)[0] == a + 5
+
+def test_neue_raeume_nachfragen():
+    g = game(); assert g.view("n", N)["rooms_new"] == []; g.state["rooms"] = ["keller"]; assert g.view("n", N)["rooms_new"] == ["buero", "bad2"] and {"stapelius", "abflussnixe", "staubdrache"} <= {b["id"] for b in g.lands()} and g.present_rooms() == ["keller", "buero", "bad2"]
+    do(g, "n", "rooms", rooms=["keller", "bad2"]); assert g.view("n", N)["rooms_new"] == [] and "stapelius" not in {b["id"] for b in g.lands()} and g.present_rooms() == ["keller", "bad2"]
+
+def test_tor_therme_bibliothek():
+    g = game(); frei(g, latschone=3, abflussnixe=3); do(g, "n", "special", land="latschone"); assert g.state["fund"] == 30; do(g, "n", "special", land="abflussnixe"); assert g.state["team_gold_day"] == N.date().isoformat()
+    H(g, "n")["cls"] = "alchemist"; q = {"name": "Dusche", "area": "Bad", "boss": None}; a = g._gain("n", q, 100, N)[0]; frei(g, stapelius=3); assert g._gain("n", q, 100, N)[0] == a + 10
