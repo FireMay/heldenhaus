@@ -13,14 +13,15 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 5. [Klassen und Kräfte](#klassen)
 6. [Beute und Album](#beute)
 7. [Bosse](#bosse)
-8. [Missionen](#missionen)
-9. [Laden, Truhe und Händler](#laden)
-10. [Streiche](#streiche)
-11. [Das Haus spielt mit](#haus)
-12. [Geschichte und Jahrbuch](#geschichte)
-13. [Schonzeit und Neuanfang](#schonzeit)
-14. [NFC-Aufkleber](#aufkleber)
-15. [Wenn etwas hakt](#fragen)
+8. [Die Landkarte](#karte)
+9. [Missionen](#missionen)
+10. [Laden, Truhe und Händler](#laden)
+11. [Streiche](#streiche)
+12. [Das Haus spielt mit](#haus)
+13. [Geschichte und Jahrbuch](#geschichte)
+14. [Schonzeit und Neuanfang](#schonzeit)
+15. [NFC-Aufkleber](#aufkleber)
+16. [Wenn etwas hakt](#fragen)
 
 <a id="start"></a>
 
@@ -142,6 +143,24 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Jahreszeiten:** Vier der zehn Bosse kommen nur zu ihrer Zeit: im Frühling, im Sommer, im Herbst und nach Weihnachten.
 - **Eigene Bosse:** Macht aus einem echten Projekt einen Gegner. Ihr bestimmt Name, Bild, Geschichte und drei bis zehn Teile. Je mehr Teile, desto zäher.
 - **Boss-Briefe:** Ignoriert ihr einen Boss drei Tage lang, schreibt er. Meistens beleidigt.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="karte"></a>
+
+## Die Landkarte
+
+> „Ich wohne hier seit über dreißig Jahren und habe mich trotzdem im Sockensumpf verlaufen.“
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/karte.jpg" width="250" alt="Die Landkarte">
+
+- **Das besetzte Haus:** Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern.
+- **Die Farben:** Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit.
+- **Befreien:** Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“.
+- **Dunkle Wolken:** Nach 60 Tagen darf ein Boss es noch einmal versuchen. Das Land bleibt trotzdem eures, auch wenn ihr ihn warten lasst.
+- **Neue Inseln:** Baut ihr einen eigenen Boss, taucht er als Insel im Meer auf. Die Karte zeigt die sechs neuesten.
+- **Das ganze Haus:** Sind alle zehn Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr.
+- **Das Land mit dem Fragezeichen:** Dazu sagt Opa Feudel nichts.
 
 [Zurück zum Inhalt](#inhalt)
 

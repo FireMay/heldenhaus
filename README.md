@@ -79,6 +79,12 @@ Bis zu sechs Helden können mitspielen, allein geht es auch.
 - eine https-Adresse, unter der die Handys euer Home Assistant erreichen
 - pro Person ein Handy ab Android 8 und einen eigenen Benutzer in Home Assistant
 
+## Euer Haus als Landkarte
+
+<img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/karte.jpg" width="250" alt="Landkarte des Hauses mit besetzten und befreiten Ländern">
+
+Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Besiegt ihr ihn, wird das Land frei, und Quests von dort bringen mehr Gold. Eigene Bosse tauchen als Inseln im Meer auf.
+
 ## Wie es gespielt wird
 
 Alles wird im **[Handbuch](HANDBUCH.md)** erklärt: Quests, Klassen, Beute, Bosse, Laden und was zu tun ist, wenn etwas hakt. Dasselbe Handbuch steckt in der App hinter dem Fragezeichen.

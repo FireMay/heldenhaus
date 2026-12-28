@@ -27,13 +27,14 @@ HERO = {
 WORLD = {
     "rewards": None, "vouchers": [], "boss": None, "boss_done": {}, "missions": {}, "mission_last": {},
     "chapters": [], "week": None, "trades": {}, "tags": {}, "xp_day": None, "team_gold_day": None, "cheer_day": None,
-    "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None,
+    "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None, "house_free": None,
 }
 HP_PER_STEP, BOSS_STEP, BOSS_REST, COMBO = 60, 40, 10, 15
 RAID_GOAL, BLITZ_MINUTES = 15, 20
 RARITY = (("gewöhnlich", 70), ("selten", 25), ("legendär", 5))
 SELL = {"gewöhnlich": 5, "selten": 15, "legendär": 50}
 WAIT_DAYS = 30
+HOUSE_TITLE = "Hausmacht"
 
 
 def monday(day: date) -> date:
@@ -134,10 +135,19 @@ class Welt(Geschichte):
             factor *= 2
         gold = share // 2 + self._worn(hero, "gold", task["area"])
         gold += (self._companion_stage(hero) >= 0) + (3 if master == "gold" else 0)
+        gold += self._land_gold().get(task["area"], 0)
         gold += 5 if task["area"] == "Wäsche" and self._omen("sonne", now) else 0
         if day in (hero["gold_day"], self.state["team_gold_day"]):
             gold *= 2
         return (share * factor + 50) // 100, gold
+
+    def _land_gold(self) -> dict[str, int]:
+        """Jedes befreite Land bringt 1 Gold extra für Quests aus seinem Bereich."""
+        gold: dict[str, int] = {}
+        for item in self.lex["bosse"]:
+            if item["bereich"] and item["id"] in self.state["boss_done"]:
+                gold[item["bereich"]] = gold.get(item["bereich"], 0) + 1
+        return gold
 
     def _draw(self, uid: str, rng: random.Random, now: datetime, sure: bool = False, rare: bool = False) -> str | None:
         """Zieht vielleicht eine Karte. Nach fünf Nieten kommt sicher eine."""
@@ -676,7 +686,7 @@ class Welt(Geschichte):
             total += COMBO
         steps = self._boss_steps()
         boss["hp"] = max(BOSS_REST if steps else 0, boss["hp"] - total)
-        result = {**before, "damage": old - boss["hp"], "combo_now": combo, "dead": False, "name": item["name"]}
+        result = {**before, "damage": old - boss["hp"], "combo_now": combo, "dead": False, "id": item["id"], "name": item["name"]}
         if boss["hp"] > 0:
             for number in range(stage + 1, self._boss_stage(boss) + 1):
                 self._tell(self._story_key("mitte", item, number), now, item["name"])
@@ -700,6 +710,14 @@ class Welt(Geschichte):
         known = self._different_bosses()
         if new and not item.get("own") and not item.get("end") and known <= len(self.lex["geheimnis"]):
             self._tell(self.lex["geheimnis"][known - 1], now)
+        if not self.state["house_free"] and all(b["id"] in self.state["boss_done"] for b in self.lex["bosse"] if not b.get("end")):
+            self.state["house_free"] = today
+            result["house"] = True
+            for hero in self.state["heroes"].values():
+                if HOUSE_TITLE not in hero["titles"]:
+                    hero["titles"].append(HOUSE_TITLE)
+            self._event("sieg", "Das Haus ist frei", "In jedem Zimmer weht die Fahne der Helden. Die in der Küche ist ein Geschirrtuch.", now)
+            self._tell("haus_frei", now)
         return result
 
     @staticmethod
@@ -868,6 +886,7 @@ class Welt(Geschichte):
                 "hits": {ref[u]: {"today": h["today"] if h["day"] == day else 0, "all": h["all"]} for u, h in boss["hits"].items() if u in ref},
             },
             "bosses": self.boss_list(today),
+            "house": {"gold": self._land_gold(), "free": state["house_free"]},
             "missions": {
                 k: {**m, **({"done": {ref[u]: n for u, n in m["done"].items() if u in ref}} if k == "blitz" else {}),
                     **({"done": {t: [ref[u] for u in w if u in ref] for t, w in m["done"].items()}} if k == "doppelschlag" else {})}

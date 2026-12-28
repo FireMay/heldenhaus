@@ -68,6 +68,15 @@ K = [
   ("Eigene Bosse", "Macht aus einem echten Projekt einen Gegner. Ihr bestimmt Name, Bild, Geschichte und drei bis zehn Teile. Je mehr Teile, desto zäher."),
   ("Boss-Briefe", "Ignoriert ihr einen Boss drei Tage lang, schreibt er. Meistens beleidigt."),
  ]),
+ ("karte", "Die Landkarte", "compass", None, "karte", "Ich wohne hier seit über dreißig Jahren und habe mich trotzdem im Sockensumpf verlaufen.", [
+  ("Das besetzte Haus", "Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern."),
+  ("Die Farben", "Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit."),
+  ("Befreien", "Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“."),
+  ("Dunkle Wolken", "Nach 60 Tagen darf ein Boss es noch einmal versuchen. Das Land bleibt trotzdem eures, auch wenn ihr ihn warten lasst."),
+  ("Neue Inseln", "Baut ihr einen eigenen Boss, taucht er als Insel im Meer auf. Die Karte zeigt die sechs neuesten."),
+  ("Das ganze Haus", "Sind alle zehn Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr."),
+  ("Das Land mit dem Fragezeichen", "Dazu sagt Opa Feudel nichts."),
+ ]),
  ("missionen", "Missionen", "stopwatch", None, None, "Zu zweit geht alles schneller. Außer die Frage, wer anfängt.", [
   ("Doppelschlag", "Ihr wählt zwei offene Quests. Erledigt heute jeder eine davon, gibt es für alle 25 Punkte extra. Einmal am Tag."),
   ("Blitzaktion", "20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra. Einmal am Tag."),

@@ -405,6 +405,15 @@
     "Der Wirt hat mich heute gewaschen. Mit Weichspüler. Ich rieche wieder wie Zimmer 412. Danke, Helden."
    ]
   },
+  "haus_frei": {
+   "title": "Das befreite Haus",
+   "text": [
+    "Kommt mal ans Fenster. Alle. Nein, näher. Seht ihr das?",
+    "Vom Dachboden bis zum Keller hängt in jedem Zimmer eure Fahne. Die in der Küche ist ein Geschirrtuch, aber ein sehr stolzes.",
+    "Ich wohne hier seit über dreißig Jahren. Ich habe das Haus noch nie ganz still gehört. Heute Nacht war es still. Nur der Kühlschrank hat kurz gebrummt, und selbst das klang nach Respekt.",
+    "Sie werden wiederkommen, das wisst ihr. Staub kommt immer wieder. Aber ab heute wissen sie, wer hier wohnt."
+   ]
+  },
   "geheimnis1": {
    "title": "Das Geheimnis, Teil 1",
    "text": [
@@ -1812,7 +1821,8 @@
     "Ein Regal ausmisten",
     "Keller durchsaugen",
     "Den Rest wegbringen"
-   ]
+   ],
+   "bereich": "Organisation"
   },
   {
    "id": "kalkulus",
@@ -1834,7 +1844,8 @@
     "Armaturen polieren",
     "Fugen schrubben",
     "Abfluss befreien"
-   ]
+   ],
+   "bereich": "Bad"
   },
   {
    "id": "sockenhydra",
@@ -1856,7 +1867,8 @@
     "Den Stuhl mit der Wäsche leeren",
     "Einen Schrank ausmisten",
     "Aussortiertes weggeben"
-   ]
+   ],
+   "bereich": "Wäsche"
   },
   {
    "id": "fettfleck",
@@ -1878,7 +1890,8 @@
     "Dunstabzugsfilter reinigen",
     "Mikrowelle auswischen",
     "Gewürze und Vorräte ausmisten"
-   ]
+   ],
+   "bereich": "Küche"
   },
   {
    "id": "muellionaer",
@@ -1900,7 +1913,8 @@
     "Alte Farben und Reste aussortieren",
     "Werkzeug aufhängen",
     "Eine Fuhre zum Wertstoffhof"
-   ]
+   ],
+   "bereich": "Draußen"
   },
   {
    "id": "filterhexe",
@@ -1922,7 +1936,8 @@
     "Sieb der Spülmaschine reinigen",
     "Sieb der Waschmaschine leeren",
     "Rauchmelder prüfen"
-   ]
+   ],
+   "bereich": "Technik und Pflanzen"
   },
   {
    "id": "laubhart",
@@ -1944,7 +1959,8 @@
     "Dachrinne oder Gullys freimachen",
     "Gartenmöbel einräumen",
     "Laubsäcke wegbringen"
-   ]
+   ],
+   "bereich": "Draußen"
   },
   {
    "id": "nadelgeist",
@@ -1966,7 +1982,8 @@
     "Weihnachtsdeko verstauen",
     "Baum rausbringen",
     "Nadeln saugen"
-   ]
+   ],
+   "bereich": "Wohnen"
   },
   {
    "id": "pollenkoenigin",
@@ -1988,7 +2005,8 @@
     "Fensterbänke auswischen",
     "Gardinen oder Rollos säubern",
     "Terrasse oder Balkon fegen"
-   ]
+   ],
+   "bereich": "Wohnen"
   },
   {
    "id": "giersch",
@@ -2010,7 +2028,8 @@
     "Rasenkanten stechen",
     "Terrassenfugen säubern",
     "Grünschnitt wegbringen"
-   ]
+   ],
+   "bereich": "Draußen"
   },
   {
    "id": "unordnung",
@@ -2035,7 +2054,8 @@
     "Drei Tüten zum Weggeben packen",
     "Die oberste Ablage abstauben, an die keiner drankommt",
     "Eine Runde durchs ganze Haus, mit Musik"
-   ]
+   ],
+   "bereich": null
   }
  ],
  "saison": [

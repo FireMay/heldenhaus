@@ -222,6 +222,13 @@ LADEN = [
  ("tanz","Der andere tanzt beim Wischen","musical-notes",55,"Musik suchst du aus. Filmen ist verboten. Meistens.",1,0,0),
 ]
 
+# Boss: Land auf der Karte, Raum, Bereich der Quests, die nach der Befreiung 1 Gold extra bringen
+LAND = dict(
+ staubdrache=("Staubgruft", "Keller", "Organisation"), kalkulus=("Kalkküste", "Bad", "Bad"), sockenhydra=("Sockensumpf", "Waschküche", "Wäsche"),
+ fettfleck=("Fettmark", "Küche", "Küche"), muellionaer=("Rumpelberge", "Garage", "Draußen"), filterhexe=("Hexenkuppe", "Dachboden", "Technik und Pflanzen"),
+ laubhart=("Laubinsel", "Garten", "Draußen"), nadelgeist=("Nadelforst", "Wohnzimmer", "Wohnen"), pollenkoenigin=("Pollental", "Schlafzimmer", "Wohnen"),
+ giersch=("Gierschwald", "Beete", "Draußen"), unordnung=("Schublade 3", "Ganz hinten", None))
+
 def main(icons=None):
     k = [dict(id=c[1], name=c[2], icon=c[3], rang={"g":"gewöhnlich","s":"selten","l":"legendär"}[c[0]], art=c[4], bereich=c[5], wert=c[6], text=c[7], saison=c[8] if len(c) > 8 else None) for c in KARTEN]
     z = lambda r: sum(c["rang"] == r for c in k)
@@ -231,6 +238,7 @@ def main(icons=None):
       abzeichen=[dict(id=a,name=b,icon=c,text=d,zaehler=e,ziel=f) for a,b,c,d,e,f in ABZEICHEN],
       laden=[dict(id=a,name=b,icon=c,price=d,text=e,beide=bool(f),titel=bool(g),start=bool(h)) for a,b,c,d,e,f,g,h in LADEN])
     for b in lex["bosse"]:
+        b["bereich"] = LAND[b["id"]][2]
         assert all(k in lex["geschichten"] for k in (f"vor:{b['id']}", f"nach:{b['id']}", *(f"mitte:{b['id']}:{n}" for n in (1, 2, 3)))), b["id"]
     for teil in ("streiche","geheim","ereignisse","klassen","meister","karten","bosse","saison","missionen","begleiter","abzeichen","laden"):
         ids = [x["id"] for x in lex[teil]]; assert len(ids) == len(set(ids)), teil

@@ -81,5 +81,22 @@ def test_jahrbuch_und_alter_stand():
     s = json.loads(json.dumps(g.state))
     for k in ("own_bosses", "story", "omens", "pranks", "chest", "dealer_bought", "annals"): s.pop(k)
     for h in s["heroes"].values(): h.pop("unread"); h.pop("pranks")
+    for e in s["log"]:
+        for old in e.get("back", {}).values(): old.pop("prank", None)  # gab es damals noch nicht
     s["boss"] = {"id": "kalkulus", "hp": 100, "max": 300, "start": N.isoformat(), "hits": {}, "combo": None}
     g = Game(s, START, LEX); assert g.yearbook("2026")["heroes"][0]["quests"] == 1 and len(H(g, "m")["unread"]) == 4; do(g, "n", "undo", log=[e for e in g.state["log"] if e["who"] == ["n"]][0]["id"]); r = done(g, "n", add(g)); do(g, "n", "undo", log=r["log"]); assert g.state["boss"]["last"] is None
+
+
+def test_landkarte():
+    g = game(); laender = [b for b in LEX["bosse"] if not b.get("end")]
+    kueche = lambda: g._gain("n", {"area": "Küche", "boss": None}, 20, N)[1]
+    vorher = kueche(); g.state["boss_done"] = {b["id"]: {"n": 1, "last": "2026-01-01"} for b in laender if b["id"] != "kalkulus"}
+    assert kueche() == vorher + 1 and g._land_gold()["Draußen"] == 3 and "Bad" not in g._land_gold()
+    assert not any(b["bereich"] for b in LEX["bosse"] if b.get("end"))
+    def sieg():
+        g.state["boss"] = {"id": "kalkulus", "hp": 5, "max": 300, "start": N.isoformat(), "hits": {}, "combo": None, "last": None}
+        return g._hit_boss({"n": 40}, N)
+    r = sieg(); assert r["dead"] and r["house"] and r["id"] == "kalkulus" and g.state["house_free"] == N.date().isoformat()
+    assert all(h["titles"].count("Hausmacht") == 1 for h in g.state["heroes"].values()) and g.state["story"][-1]["k"] == "haus_frei" and "haus_frei" in LEX["geschichten"]
+    assert not sieg().get("house") and sum(s["k"] == "haus_frei" for s in g.state["story"]) == 1
+    alt = json.loads(json.dumps(g.state)); alt.pop("house_free"); assert Game(alt, START, LEX).state["house_free"] is None

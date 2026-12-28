@@ -1,0 +1,49 @@
+'use strict';
+/* Das Haus als Landkarte: Jeder Raum ist ein Land, in jedem sitzt ein Boss. */
+const landI=id=>KARTE.laender.find(l=>l.id===id);
+const MONAT=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let bossId='';
+function lage(id){const b=S.bosses.find(x=>x.id===id);return S.boss?.id===id?'kampf':!b?'dunkel':b.won?(b.free?'wolken':'frei'):b.free?'besetzt':'schlaf'}
+const wachAuf=id=>{const b=S.bosses.find(x=>x.id===id),s=b&&aus('saison',b.season);return s?MONAT[+s.von.slice(0,2)-1]:''};
+const HAUS=()=>KARTE.laender.filter(l=>l.id!=='unordnung');
+const befreit=()=>HAUS().filter(l=>S.bosses.find(b=>b.id===l.id)?.won).length;
+const zeichen=(n,x,y,z,f,k='')=>`<g transform="translate(${x-z/2} ${y-z/2}) scale(${z/512})" fill="${f}" color="${f}" ${k}>${SYMBOLE[n]||''}</g>`;
+const rand='stroke="#140805" stroke-width="26" paint-order="stroke"';
+/* Inseln für eigene Bosse: Form aus der Kennung, damit jede gleich bleibt */
+function inselForm(id,cx,cy){let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))%99991;const ph=[1,2,3,4,5].map(i=>(h*i%628)/100);
+  return 'M'+Array.from({length:60},(_,i)=>{const w=i*Math.PI/30,f=1+ph.reduce((s,p,k)=>s+.12/(k+1)*Math.sin((k+2)*w+p),0);return `${Math.round(cx+96*f*Math.cos(w))} ${Math.round(cy+72*f*Math.sin(w))}`}).join('L')+'Z'}
+const inseln=()=>drei()?S.own.slice(-6).map((b,i)=>{const x=145+i%3*245,y=1140+Math.floor(i/3)*190;return{id:b.id,name:b.name.length>17?b.name.slice(0,16)+'…':b.name,raum:'',x,y:y+4,w:b.icon,k:1,p:inselForm(b.id,x,y),d:[],icon:b.icon,lage:S.boss?.id===b.id?'kampf':b.won?'frei':'besetzt'}}):[];
+const FARBE={besetzt:'url(#kbes)',frei:'url(#kfrei)',wolken:'url(#kfrei)',schlaf:'url(#kzu)',kampf:'url(#kkampf)',dunkel:'#17110f'};
+const deko=(l,f)=>l.d.map(([x,y,z,a,b])=>`<use href="#st${f?a:b}" transform="translate(${x-z/2} ${y-z/2}) scale(${z/512})" fill="${f?['#2f4a22','#3c5a2a','#486a30'][(x+y)%3]:'#1c0c08'}" color="${f?['#2f4a22','#3c5a2a','#486a30'][(x+y)%3]:'#1c0c08'}"/>`).join('');
+const rauch=(x,y,d)=>`<g class="rauch"><circle cx="${x-d*.5}" cy="${y-d*.5}" r="${d*.7}" fill="url(#kdunst)"/><circle cx="${x+d*.5}" cy="${y-d*.2}" r="${d*.8}" fill="url(#kdunst)"/></g>`;
+const fratze=(l,z)=>{const d=l.k?64:80,f={besetzt:'#ff9a5c',kampf:'#ffe0a0',schlaf:'#b3a593'}[z],i=l.icon||bossI(l.id)?.icon;return (z==='kampf'?`<circle class="flamme" cx="${l.x}" cy="${l.y-18}" r="${d}" fill="url(#kfeuer)"/>`:z==='besetzt'?rauch(l.x,l.y-18,d):'')+zeichen(i,l.x,l.y-18,d*(z==='kampf'?1.1:1),f,rand)};
+const wappen=l=>{const d=l.k?62:78,y=l.y-18;return `<circle cx="${l.x}" cy="${y}" r="${d*.56}" fill="#e9c477" stroke="#3b2510" stroke-width="3"/><circle cx="${l.x}" cy="${y}" r="${d*.47}" fill="none" stroke="#8a5a1e" stroke-width="1.5"/>${zeichen(l.w,l.x,y,d*.66,'#3b2510')}<g class="fahne">${zeichen('flying-flag',l.x+d*.5,y-36,42,'#fff0c8','stroke="#3b2510" stroke-width="22" paint-order="stroke"')}</g>`};
+const wolken=l=>`<g class="wolke">${[[-62,-62,44],[-12,-78,52],[44,-64,46]].map(([a,b,r])=>`<ellipse cx="${l.x+a}" cy="${l.y+b}" rx="${r*1.3}" ry="${r*.62}" fill="url(#kwolke)"/>`).join('')}</g>`;
+function landText(l,z){const t=z==='schlaf'?`bis ${wachAuf(l.id)}`:l.raum,d=l.k?30:39,lang=l.name.length>10;
+  return `<text x="${l.x}" y="${l.y+d+12}" class="kn ${z==='frei'||z==='wolken'?'hell':''}" style="font-size:${l.k?19:lang?21:24}px">${esc(l.name)}</text>${t?`<text x="${l.x}" y="${l.y+d+(l.k?31:35)}" class="kr2">${esc(t)}</text>`:''}`}
+const ansage={besetzt:'besetzt',frei:'befreit',wolken:'befreit, dunkle Wolken ziehen auf',schlaf:'der Boss schläft noch',kampf:'umkämpft',dunkel:'unerforscht'};
+/* neu: Dieses Land wird gerade befreit. Dann zeigt der Ausschnitt nur seine Umgebung. */
+function landkarte(neu=''){const eigen=inseln(),alle=[...KARTE.laender.map(l=>({...l,lage:lage(l.id)})),...eigen].map(l=>l.id===neu?{...l,lage:'frei'}:l),land=alle.map(l=>l.p).join(''),n=alle.find(l=>l.id===neu),unten=eigen.length?1052+Math.ceil(eigen.length/3)*190:1050;
+  const teil=l=>{const z=l.lage,f=z==='frei'||z==='wolken';
+    const innen=z==='dunkel'?`<text x="${l.x}" y="${l.y+14}" class="kn" style="font-size:60px;fill:#8d7a62">?</text><text x="${l.x}" y="${l.y+48}" class="kr2">Unerforscht</text>`:(f?`<g class="wappen">${wappen(l)}</g>`:fratze(l,z))+(z==='wolken'?wolken(l):'')+(neu?'':landText(l,z));
+    return `<g ${neu?'':`data-land="${l.id}" role="button" tabindex="0" aria-label="${esc(z==='dunkel'?'Unerforschtes Land':`${l.name}${l.raum?', '+l.raum:''}`)}: ${ansage[z]}"`}><path d="${l.p}" fill="${FARBE[z]}"/><path d="${l.p}" fill="url(#krelief)"/>${z==='besetzt'||f?deko(l,f):''}<path d="${l.p}" class="kg"/><path d="${l.p}" class="kg2"/>${l.id===neu?`<g class="weicht"><path d="${l.p}" fill="url(#kbes)"/><path d="${l.p}" fill="url(#krelief)"/>${deko(l,false)}${fratze(l,'besetzt')}</g>`:''}${innen}</g>`};
+  const kampf=alle.find(l=>l.lage==='kampf');
+  return `<svg class="lk ${neu?'nah':''}" viewBox="${n?`${n.x-(n.k?130:190)} ${n.y-(n.k?120:165)} ${n.k?260:380} ${n.k?210:300}`:`12 40 760 ${unten-40}`}" ${neu?'aria-hidden="true"':'role="group" aria-label="Landkarte des Hauses"'}><defs>
+  <pattern id="krelief" width="780" height="1080" patternUnits="userSpaceOnUse"><image href="${KARTE.relief}" width="780" height="1080" preserveAspectRatio="none"/></pattern>${KARTE.stempel.map((s,i)=>`<g id="st${i}">${s}</g>`).join('')}
+  ${[['kbes','#8a3019','#571c12'],['kfrei','#a3a455','#6f8a3f'],['kzu','#70665e','#4b443f']].map(([i,a,b])=>`<linearGradient id="${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+  ${[['kkampf','#d9581f',1,'#7c2110',1],['kfeuer','#ffb14a',.75,'#ff5a1a',0],['kdunst','#120503',.62,'#120503',0],['kwolke','#2b2732',.92,'#2b2732',0]].map(([i,a,o,b,p])=>`<radialGradient id="${i}"><stop stop-color="${a}" stop-opacity="${o}"/><stop offset="1" stop-color="${b}" stop-opacity="${p}"/></radialGradient>`).join('')}</defs>
+  ${[[92,.1],[66,.14],[42,.2],[20,.32]].map(([w,o])=>`<path d="${land}" fill="none" stroke="#7fa3a0" stroke-width="${w}" stroke-linejoin="round" opacity="${o}"/>`).join('')}
+  <path d="${land}" transform="translate(0 12)" fill="#050302" stroke="#050302" stroke-width="8" opacity=".7"/>
+  ${alle.map(teil).join('')}${kampf?`<g class="brennt"><path d="${kampf.p}" stroke="#ff7a2a" stroke-width="20" opacity=".22"/><path d="${kampf.p}" stroke="#ff7a2a" stroke-width="11" opacity=".45"/><path d="${kampf.p}" stroke="#ffd08a" stroke-width="3"/></g>`:''}
+  ${zeichen('compass',88,985,80,'#c9a45e','opacity=".85"')}${zeichen('sea-serpent',706,968,74,'#7fa39a','opacity=".6"')}<g class="boot">${zeichen('sailboat',56,560,46,'#c9a45e','opacity=".85"')}</g></svg>`}
+function kartenblick(){const n=befreit(),g=HAUS().length;return `<section class="kt"><h1>${n===g?'Das befreite Haus':'Das besetzte Haus'}</h1><p>${n===g?'Alle Länder sind frei. Für den Moment.':`${n} von ${g} Ländern befreit. Tipp ein Land an.`}</p>${landkarte()}</section>`}
+/* Was im Fenster zum Boss über sein Land steht */
+function landZeile(id){const l=landI(id);if(!l)return'';const z=lage(id),lohn=S.house&&l.bereich?`Quests im Bereich ${l.bereich} bringen ${z==='frei'||z==='wolken'?'jetzt':'dann'} 1 Gold extra.`:'';
+  const t={besetzt:`${l.name} ist besetzt. Besiegt ihr den Boss, gehört das Land euch. ${lohn}`,kampf:`Um ${l.name} wird gerade gekämpft. ${lohn}`,schlaf:`${l.name} liegt still. Der Boss schläft bis ${wachAuf(id)}.`,frei:`${l.name} ist befreit. ${lohn}`,wolken:`${l.name} gehört euch, aber dunkle Wolken ziehen auf. Der Boss würde es gern noch einmal versuchen. ${lohn}`}[z];
+  return t?`<div class="hin">${bild(z==='frei'||z==='wolken'?'flying-flag':'compass',26)}<span>${esc(t)}</span></div>`:''}
+const bossListe=()=>blatt(`<h1>Alle Bosse</h1><p class="leise">Ein Boss ist eine große Aufgabe in fünf Teilen. Auch jede normale Quest tut ihm weh.</p><div class="bosse">${S.bosses.map(o=>{const i=aus('bosse',o.id);return `<button data-geschichte="${o.id}" class="${o.free?'':'zu'}">${bild(i.icon,58)}<b>${esc(i.name)}</b><small>${o.back?`Zurück am ${datum(o.back)}`:!o.free?`Kommt zur ${esc(aus('saison',o.season).name)}`:esc(i.wo)}</small>${o.won?`<u>${o.won}×</u>`:''}</button>`}).join('')}</div><button class="gross" style="margin-top:14px" data-zu>Schließen</button>`);
+const befreiung=id=>{const l=landI(id)||inseln().find(x=>x.id===id);return l?`<div class="fest"><h2>Land befreit!</h2>${landkarte(id)}<h1>${esc(l.name)}</h1><p>Der Rauch verzieht sich. Irgendwo singt ein Vogel, und jemand hat ihn nicht einmal bezahlt.</p>${S.house&&l.bereich?`<p class="leise">Quests im Bereich ${esc(l.bereich)} bringen ab jetzt 1 Gold extra.</p>`:''}</div><button class="gold gross" data-zu>Fahne grüßen</button>`:''};
+const hausFest=()=>`<div class="fest" ><h2>Das ganze Haus ist frei!</h2><div class="orden" data-fx="stempel">${bild('flying-flag',92)}</div><h1>${HAUS().length} von ${HAUS().length} Ländern</h1><p>Vom Dachboden bis zum Keller weht eure Fahne. Ab heute dürft ihr alle den Titel „Hausmacht“ tragen. Ihr findet ihn unter „Held“.</p></div><button class="gold gross" data-zu>Feierlich durchs Haus schreiten</button>`;
+function landAuf(id){if(lage(id)==='dunkel'&&landI(id))return blatt(`<div class="fest"><div class="orden">${bild(L.erzaehler?.icon||'towel',92)}</div><h1>Unerforscht</h1><p>„Da? Da ist nichts. Da war nie etwas. Schaut mal, ein Eichhörnchen!“</p><p class="leise">Opa Feudel wechselt auffällig schnell das Thema.</p></div><button class="gross" data-zu>Verdächtig</button>`);geschichte(id)}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-land]');if(l)landAuf(l.dataset.land)});
+document.addEventListener('keydown',e=>{const l=(e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-land]');if(l){e.preventDefault();landAuf(l.dataset.land)}});

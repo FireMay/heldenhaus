@@ -123,6 +123,7 @@ boss("unordnung", ("Die dritte Schublade", [
   "Der Wirt hat mich heute gewaschen. Mit Weichspüler. Ich rieche wieder wie Zimmer 412. Danke, Helden."]))
 
 # Nach dem n-ten verschiedenen Boss verrät Opa Feudel mehr
+G["haus_frei"] = ("Das befreite Haus", ["Kommt mal ans Fenster. Alle. Nein, näher. Seht ihr das?", "Vom Dachboden bis zum Keller hängt in jedem Zimmer eure Fahne. Die in der Küche ist ein Geschirrtuch, aber ein sehr stolzes.", "Ich wohne hier seit über dreißig Jahren. Ich habe das Haus noch nie ganz still gehört. Heute Nacht war es still. Nur der Kühlschrank hat kurz gebrummt, und selbst das klang nach Respekt.", "Sie werden wiederkommen, das wisst ihr. Staub kommt immer wieder. Aber ab heute wissen sie, wer hier wohnt."])
 GEHEIMNIS = ["geheimnis1", "geheimnis2", "geheimnis3", "geheimnis4", "geheimnis5", "geheimnis6"]
 G["geheimnis1"] = ("Das Geheimnis, Teil 1", ["Einen habt ihr also geschafft. Dann halte ich mein Wort.", "In jener Nacht, als alle erwachten, lief jemand durchs Haus. Barfuß. Ich habe die Schritte gehört. Und überall, wo jemand hätte aufräumen wollen, flüsterte es: „Setz dich doch erst mal.“"])
 G["geheimnis2"] = ("Das Geheimnis, Teil 2", ["Zwei! Der Wirt hat eine Runde Leitungswasser ausgegeben.", "Ich verrate euch noch etwas: Sie braucht keine Waffen. Sie braucht nur einen Stuhl. Erst liegt da ein Pullover. Morgen sind es drei. Am Freitag ist der Stuhl verschwunden, und keiner weiß, wie es passiert ist."])

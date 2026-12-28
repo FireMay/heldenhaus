@@ -365,6 +365,7 @@ class Game(Welt):
             "rescue": bool(extra["rescued"]),
             "boss": hit and {
                 "name": hit["name"], "damage": hit["damage"], "combo": hit["combo_now"], "dead": hit["dead"],
+                "id": hit["id"], "house": bool(hit.get("house")),
                 "says": hit.get("says"), "end": hit.get("end"), "card": hit.get("cards", {}).get(me),
             },
         }

@@ -52,7 +52,7 @@ function gefeiert(o,r){N.brumm();if(!r.boss?.dead)setTimeout(()=>treffer(r.boss)
   /* Erst fegen und treffen lassen, dann die Fenster öffnen */
   const fenster=()=>{
   if(b?.says)feiere(bossWort(b));
-  if(b?.dead){feiere(bossSieg(b));if(S.w===3)feiere(feudelRuft())}
+  if(b?.dead){feiere(bossSieg(b));const land=befreiung(b.id||bossId);if(land)feiere(land);if(b.house)feiere(hausFest());if(S.w===3)feiere(feudelRuft())}
   if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl" data-fx="stempel">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
   for(const x of r.badges||[])feiere(abzeichenFest(x));
   if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))};
