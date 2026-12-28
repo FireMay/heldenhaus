@@ -43,7 +43,7 @@ Gespielt wird in einer Android-App, jeder auf seinem eigenen Handy. Euer Home As
 
 **Team**
 
-- **Zehn Bosse** mit eigener Geschichte. Jeder steht für eine große Aufgabe in fünf Teilen, zwei kommen nur im Frühling und im Sommer, zwei nur im Herbst und zu Weihnachten.
+- **Dreizehn Bosse** mit eigener Geschichte. Jeder steht für eine große Aufgabe in fünf Teilen, zwei kommen nur im Frühling und im Sommer, zwei nur im Herbst und zu Weihnachten.
 - **Missionen:** Doppelschlag, 20 Minuten Blitzaktion und der Raubzug über die ganze Woche.
 - **Zusammen gemacht** teilt die Punkte, sobald der andere zustimmt.
 - **Kopfgeld und Rettung:** Gold auf ungeliebte Aufgaben setzen oder um Hilfe rufen.
