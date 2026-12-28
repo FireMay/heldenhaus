@@ -139,7 +139,7 @@ class FreeLands(HeldenhausSensor):
 
     _attr_name = "Befreite Länder"
     _attr_icon = "mdi:map-legend"
-    _unrecorded_attributes = frozenset({"bosse", "eigene", "kampf"})
+    _unrecorded_attributes = frozenset({"bosse", "eigene", "kampf", "bauten", "loeffel"})
 
     def __init__(self, hub: Hub, entry: ConfigEntry) -> None:
         super().__init__(hub, entry, "laender")
@@ -163,6 +163,8 @@ class FreeLands(HeldenhausSensor):
                 {"id": b["id"], "name": b["name"], "icon": b["icon"], "won": game.state["boss_done"].get(b["id"], {}).get("n", 0)}
                 for b in list(game.state["own_bosses"].values())[-6:]
             ],
+            "bauten": dict(game.state["builds"]),
+            "loeffel": {k: game.state["spoon"][k] for k in ("land", "n")},
             "kampf": {"id": boss["id"], "hp": boss["hp"], "max": boss["max"], "spruch": self._words(boss)} if boss else None,
         }
 

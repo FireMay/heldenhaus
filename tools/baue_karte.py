@@ -12,7 +12,7 @@ lex = json.loads((r / "custom_components/heldenhaus/lexikon.json").read_text())
 laender = json.loads(karte[karte.index("=") + 1:].rstrip(";"))["laender"]
 import re
 fratzen = re.search(r"const FRATZEN=(\[.*?\])", (r / "app/src/main/assets/feudel.js").read_text())[1].replace("'", '"')
-namen = {b["icon"] for b in lex["bosse"]} | {l["w"] for l in laender} | set(json.loads(fratzen)) | {"flying-flag", "compass", "sea-serpent", "sailboat"}
+namen = {b["icon"] for b in lex["bosse"]} | {l["w"] for l in laender} | {l["b"][1] for l in laender if l["b"]} | {"spoon"} | set(json.loads(fratzen)) | {"flying-flag", "compass", "sea-serpent", "sailboat"}
 out = (r / "karte/heldenhaus-landkarte.src.js").read_text()
 for a, b in (("__SYMBOLE__", json.dumps({n: sym[n] for n in sorted(namen)})), ("__KARTE__", karte), ("__LAND__", land)):
     assert out.count(a) == 1, a

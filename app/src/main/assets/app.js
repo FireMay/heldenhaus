@@ -27,10 +27,12 @@ function verbinde(){
       else if(m.type==='auth_invalid'){w.close()}
       else if(m.type==='auth_ok'){versuch=0;nr=1;anfragen={};lexDa=false;
         frage({type:'heldenhaus/subscribe'}).then(()=>{bereit=true;schicke()}).catch(x=>{melde(x.code==='unknown_command'||x.code==='nicht_bereit'?'Heldenhaus ist in deinem Home Assistant noch nicht eingerichtet.':x.message);w.close()})}
-      else if(m.type==='event'){S=m.event;merk('stand',S);holeLexikon();for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne();prolog()}
+      else if(m.type==='event'){S=m.event;merk('stand',S);holeLexikon();for(const x of [...ausgeblendet])if(!warte.some(o=>o.task===x))ausgeblendet.delete(x);zeichne();prolog();widget()}
       else if(m.type==='result'&&anfragen[m.id]){const[ja,nein]=anfragen[m.id];delete anfragen[m.id];m.success?ja(m.result):nein(m.error)}};
     w.onclose=()=>{if(ws!==w)return;ws=null;bereit=false;for(const[,n]of Object.values(anfragen))n({code:'getrennt',message:'Keine Verbindung.'});anfragen={};zeichne();spaeter()}
   };N.token()}
+/* Das Widget auf dem Startbildschirm bekommt den Stand gleich mit */
+let wUhr;const widget=()=>{clearTimeout(wUhr);if(N.widget&&S?.me)wUhr=setTimeout(()=>{const o=S.tasks.filter(t=>t.open&&!t.waiting),b=S.boss&&L&&bossI(S.boss.id),h=ich();N.widget(JSON.stringify({offen:o.length,liste:o.slice(0,6).map(t=>({n:t.name,p:t.mine??t.now})),boss:b?.name||'',hp:S.boss?.hp||0,max:S.boss?.max||0,frei:S.v===2&&S.bosses?befreit():0,held:h.name,stufe:h.level,gold:h.gold,ruhe:!!(h.rest||S.team_rest)}))},800)};
 const spaeter=()=>{clearTimeout(timer);timer=setTimeout(verbinde,Math.min(30000,1500*2**Math.min(versuch++,5)))};
 function frage(d){return new Promise((ja,nein)=>{if(!ws||ws.readyState!==1)return nein({code:'getrennt',message:'Keine Verbindung zu Home Assistant.'});const id=nr++;anfragen[id]=[ja,nein];ws.send(JSON.stringify({id,...d}))})}
 const kennung=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
@@ -55,7 +57,7 @@ function gefeiert(o,r){N.brumm();if(!r.boss?.dead)setTimeout(()=>treffer(r.boss)
   if(b?.dead){feiere(bossSieg(b));const land=befreiung(b.id||bossId);if(land)feiere(land);if(b.house)feiere(hausFest());if(S.w===3)feiere(feudelRuft())}
   if(auf)feiere(`<div class="fest"><h2>Aufgestiegen!</h2><div class="zahl" data-fx="stempel">${auf.level}</div><h1>${esc(auf.title)}</h1><p class="leise">Die Fanfare ist gerade im Trockner. Stell sie dir bitte vor.</p>${freischaltung(auf.level)}</div><button class="gold gross" data-zu>Weiter im Staub</button>`);
   for(const x of r.badges||[])feiere(abzeichenFest(x));
-  if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))};
+  if(r.spoon)feiere(loeffelFest(r.spoon));if(r.card)feiere(beuteFest(r.card));if(b?.card)feiere(beuteFest(b.card));if(r.prank)feiere(streichFund(r.prank))};
   if(still())fenster();else feierUhr=setTimeout(fenster,b&&!b.dead?1200:800)}
 
 /* ---------- Anzeige ---------- */
@@ -70,7 +72,7 @@ const spruch=t=>{if(!t.jokes.length)return'';let h=0;for(const c of t.id+t.due)h
 const leiste=(v,m,c='')=>`<div class="leiste ${c}"><i style="width:${m?Math.min(100,v/m*100):0}%"></i></div>`;
 const sichtbar=()=>S.tasks.filter(t=>t.open&&!ausgeblendet.has(t.id)).sort((a,b)=>a.waiting-b.waiting||a.due.localeCompare(b.due)||b.now-a.now);
 
-function zeichne(){wetter();const c=JSON.parse(N.konfig()),k=$('#kopf'),r=$('#reiter'),s=$('#sicht');
+function zeichne(){wetter();setTimeout(schmutz,0);const c=JSON.parse(N.konfig()),k=$('#kopf'),r=$('#reiter'),s=$('#sicht');
   if(!c.angemeldet){k.innerHTML=r.innerHTML='';if(!$('#anmelden'))s.innerHTML=anmeldung(c);return}
   if(!S){k.innerHTML=r.innerHTML='';s.innerHTML=`<div class="start"><h1>Einen Moment</h1><p class="leise">Ich klopfe bei deinem Home Assistant an.</p><button class="link" data-ab>Andere Adresse verwenden</button></div>`;return}
   if(!S.me){k.innerHTML=r.innerHTML='';if(!$('#neuheld'))s.innerHTML=neuerHeld();return}
@@ -104,7 +106,7 @@ function Held(){const h=ich();
 const zurueckholen=()=>S.reset?`<div class="karte" style="margin-top:14px"><h3>${esc(S.reset.by)} hat neu angefangen</h3><p class="leise">Der alte Stand liegt noch eine Woche bereit. Holst du ihn zurück, geht verloren, was seitdem dazukam.</p><button data-altstand>Alten Stand zurückholen</button></div>`:'';
 function Chronik(){let tag='';const satz=['stellte sich der Aufgabe','rang nieder:','bezwang im Alleingang','erledigte ohne Murren (fast)','trat an gegen'];
   return `<h1>Chronik</h1><p class="leise">Nichts davon ist übertrieben. Kaum etwas.</p>`+sage()+([...S.log].reverse().map(e=>{const d=e.ts.slice(0,10),n=tage(d),kopf=d===tag?'':`<h2>${n===0?'Heute':n===-1?'Gestern':new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2>`;tag=d;
-    if(e.kind)return `${kopf}<div class="log ereignis">${bild({boss:'crossed-swords',sieg:'trophy-cup',laden:'shopping-bag',mission:'hourglass',karte:'card-pick',haus:'sun',truhe:'open-treasure-chest',streich:'jester-hat'}[e.kind]||'tied-scroll',24)}<span>${esc(e.said)}</span></div>`;
+    if(e.kind)return `${kopf}<div class="log ereignis">${bild({boss:'crossed-swords',sieg:'trophy-cup',laden:'shopping-bag',mission:'hourglass',karte:'card-pick',haus:'sun',truhe:'open-treasure-chest',streich:'jester-hat',bau:'brick-pile'}[e.kind]||'tied-scroll',24)}<span>${esc(e.said)}</span></div>`;
     const w=e.who.map(x=>held(x)?.name).filter(Boolean),i=parseInt(e.id.slice(0,4),16)%satz.length;
     return `${kopf}<div class="log"><b>${esc(w.join(' und ')||'Ein Unbekannter')}</b> ${w.length>1?'besiegten gemeinsam':satz[i]} „${esc(e.name)}“${w.length>1?`, je +${e.points}`:`, +${e.points}`}. <span class="leise">${esc(e.said)}</span>${Object.entries(e.cards||{}).map(([r,c])=>` <em>${esc(held(r)?.name)} fand „${esc(karte(c)?.name)}“.</em>`).join('')}${e.undo?` <button class="link" data-undo="${e.id}">Zurücknehmen</button>`:''}</div>`}).join('')||'<p>Noch ist diese Seite leer. Wie der Wäschekorb, nur andersherum.</p>')}
 
@@ -131,7 +133,7 @@ async function paket(erster){try{starter=await frage({type:'heldenhaus/starter'}
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===$('#blatt'))return zu();if(!b)return;const D=b.dataset,has=k=>k in D;
   if(has('fertig')){startet=false}
-  if(glanzKlick(b,D,has)||await weltKlick(b,D,has))return;
+  if(glanzKlick(b,D,has)||bauKlick(b,D,has)||await weltKlick(b,D,has))return;
   if(has('zu')){zu();zeichne();return prolog()}
   if(has('tab')){tab=D.tab;zeichne();$('#sicht').scrollTop=0}
   else if(has('ber')){bereich=D.ber;zeichne()}
@@ -152,7 +154,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(has('reset')){if(!has('sicher')){document.querySelectorAll('[data-reset]').forEach(x=>{delete x.dataset.sicher;x.classList.remove('gold')});b.dataset.sicher=1;b.classList.add('gold');b.firstElementChild.textContent='Wirklich? Noch einmal tippen';return}zu();warte=[];merk('warte',warte);ausgeblendet.clear();$('#sicht').innerHTML='';tab='Quests';tu('reset',{scope:D.reset}).then(()=>melde('Alles auf Anfang. Der Staub ist geblieben.')).catch(()=>zeichne())}
   else if(has('altstand')){if(!has('sicher')){b.dataset.sicher=1;b.classList.add('gold');b.textContent='Wirklich zurückholen?';return}$('#sicht').innerHTML='';tu('unreset').then(()=>melde('Da ist alles wieder. Als wäre nichts gewesen.')).catch(()=>zeichne())}
   else if(has('ab')){if(S?.me&&!has('sicher')){b.dataset.sicher=1;b.textContent=warte.length?`${warte.length} Quests gehen verloren. Trotzdem?`:'Wirklich abmelden?';return}
-    N.abmelden();const w=ws;ws=null;bereit=false;w?.close();clearTimeout(timer);S=null;warte=[];ausgeblendet.clear();localStorage.clear();$('#sicht').innerHTML='';zeichne()}});
+    N.widget?.('');N.abmelden();const w=ws;ws=null;bereit=false;w?.close();clearTimeout(timer);S=null;warte=[];ausgeblendet.clear();localStorage.clear();$('#sicht').innerHTML='';zeichne()}});
 document.addEventListener('change',e=>{if(e.target.id==='tmod')modus()});
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,k=e.target.querySelector('button.gross');
   if(f==='fadr'){let a=$('#adr').value.trim();if(a&&!/^https?:/i.test(a))a='https://'+a;try{const u=new URL(a);if(u.protocol!=='https:')throw 0;$('#afehler').textContent='';N.anmelden(u.origin)}catch{$('#afehler').textContent='Das sieht nicht nach einer sicheren Adresse aus. Sie muss mit https:// beginnen.'}return}

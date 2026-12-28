@@ -85,6 +85,11 @@ Bis zu sechs Helden können mitspielen, allein geht es auch.
 
 Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Besiegt ihr ihn, wird das Land frei, und Quests von dort bringen mehr Gold. Eigene Bosse tauchen als Inseln im Meer auf.
 
+- **Bauplätze:** Auf befreiten Ländern baut ihr aus einer gemeinsamen Kasse in drei Stufen, vom Wirtshaus bis zur Sternwarte. Jedes Bauwerk bringt etwas anderes.
+- **Verirrte Teelöffel:** Dreizehn sind verschwunden. Alle paar Tage taucht einer auf der Karte auf.
+- **Gelangweilte Bosse:** Lasst ihr einen zu lange warten, macht er eure Quests schmutzig. Mit dem Finger wischen hilft.
+- **Widget:** Offene Quests und Boss direkt auf dem Startbildschirm.
+
 ## Wie es gespielt wird
 
 Alles wird im **[Handbuch](HANDBUCH.md)** erklärt: Quests, Klassen, Beute, Bosse, Laden und was zu tun ist, wenn etwas hakt. Dasselbe Handbuch steckt in der App hinter dem Fragezeichen.

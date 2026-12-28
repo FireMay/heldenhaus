@@ -111,6 +111,23 @@ final class Konto {
         }
     }
 
+    /** Liest den Zustand eines Sensors. Gibt null zurück, wenn es ihn nicht gibt. */
+    JSONObject sensor(String name) throws Exception {
+        HttpURLConnection v = (HttpURLConnection) new URL(adresse() + "/api/states/" + name).openConnection();
+        try {
+            v.setInstanceFollowRedirects(false);
+            v.setConnectTimeout(8000);
+            v.setReadTimeout(8000);
+            v.setRequestProperty("Authorization", "Bearer " + zugriff());
+            int status = v.getResponseCode();
+            if (status == 404) return null;
+            if (status != 200) throw new IOException("HTTP " + status);
+            return new JSONObject(lesen(v.getInputStream()));
+        } finally {
+            v.disconnect();
+        }
+    }
+
     private static String lesen(InputStream ein) throws IOException {
         if (ein == null) return "";
         ByteArrayOutputStream aus = new ByteArrayOutputStream();

@@ -2,6 +2,8 @@
 
 ERZAEHLER = dict(name="Opa Feudel", icon="towel", text="Ein uralter Wischlappen, der früher Badetuch in einem Fünf-Sterne-Hotel war. Heute hängt er über dem Tresen im „Goldenen Wischmopp“ und weiß alles besser.")
 
+from bau import LOEFFEL
+
 # id: (Titel, Absätze)
 G = {}
 G["prolog1"] = ("Setzt euch", [
@@ -129,6 +131,7 @@ G["haus_frei"] = ("Das befreite Haus", [
  "Natürlich kommen die Bosse eines Tages wieder. Staub hat noch nie eine Einladung gebraucht. Aber ab heute wissen sie, wer hier wohnt."])
 
 # Nach dem n-ten verschiedenen Boss verrät Opa Feudel mehr
+G.update(LOEFFEL)
 GEHEIMNIS = ["geheimnis1", "geheimnis2", "geheimnis3", "geheimnis4", "geheimnis5", "geheimnis6"]
 G["geheimnis1"] = ("Das Geheimnis, Teil 1", ["Den ersten Boss habt ihr also geschafft. Ich halte mein Wort, auch wenn ich ehrlich gesagt nicht damit gerechnet hatte, dass ich es muss.", "In der Nacht, in der alle Bosse erwachten, lief jemand barfuß durch das Haus. Ich habe die Schritte genau gehört. Und immer, wenn einer von euch gerade aufräumen wollte, flüsterte eine Stimme: „Setz dich doch erst einmal hin.“ Ihr habt euch dann auch hingesetzt. Jedes Mal."])
 G["geheimnis2"] = ("Das Geheimnis, Teil 2", ["Das war der zweite Boss! Zur Feier des Tages hat der Wirt eine Runde Leitungswasser ausgegeben. Man merkt, dass er es ernst meint.", "Dafür verrate ich euch noch etwas: Die Person, die ihr sucht, braucht keine Waffen. Ihr genügt ein Stuhl. Am Montag hängt dort ein einzelner Pullover, und am Mittwoch sind es schon drei. Am Freitag ist der Stuhl verschwunden, und alle fragen sich, seit wann ihr so einen großen Teddybären habt."])

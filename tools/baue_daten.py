@@ -19,6 +19,7 @@ sys.path.insert(0, str(root / "tools"))
 import handbuch
 import lexikon
 extra += """ogre minotaur cyclops goblin octopus beast-eye rock-golem troll imp gargoyle slime shambling-mound paint-roller brick-wall ladder bat ghost vampire-dracula sea-serpent spider-alt carnivorous-plant envelope locked-chest book-cover open-treasure-chest""".split()
+extra += ["spoon", "splash", "coins-pile", "brick-pile", *(b[1] for b in __import__("bau").BAUTEN.values()), *(i for a in __import__("bau").ANGRIFFE.values() for i in a[1])]
 extra += [k[2] for k in handbuch.K] + ["magic-broom", "compass", "sea-serpent", "sailboat", "flying-flag", "stone-tower", "clothesline", "cooking-pot", "city-car", "oak", "shiny-apple", "castle", "house", "person-in-bed", "crown"]
 extra += ["life-buoy", "price-tag", "radar-sweep", "ring", *lexikon.main()]
 missing = [n for n in {*(i["icon"] for i in items), *extra} if n not in icons]

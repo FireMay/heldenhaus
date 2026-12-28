@@ -1,6 +1,6 @@
 """Ein Handbuch, drei Ausgaben: App (handbuch.js), GitHub (HANDBUCH.md) und Webseite (docs/index.html)."""
 import html, json, pathlib, shutil, sys
-import feudel, lexikon as lx
+import bau, feudel, lexikon as lx
 
 wurzel = pathlib.Path(__file__).parent.parent
 RAW = "https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/"
@@ -77,6 +77,26 @@ K = [
   ("Das ganze Haus", "Sind alle zehn Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr."),
   ("Das Land mit dem Fragezeichen", "Dazu sagt Opa Feudel nichts."),
  ]),
+ ("bauen", "Bauplätze", "brick-pile", None, None, "Ich habe einmal beim Bau einer Sauna geholfen. Danach war ich nie wieder so entspannt und nie wieder so nass.", [
+  ("Wo ihr bauen könnt", "Auf jedem befreiten Land. Tippt es unter „Team“ auf der Karte an."),
+  ("Die Baukasse", "Alle zahlen Gold ein, und davon wird gebaut. Was einmal drin ist, bleibt drin."),
+  ("Stufe 1, 100 Gold", "Das Bauwerk steht auf der Karte, und Quests aus dem Bereich bringen 1 Gold extra."),
+  ("Stufe 2, 250 Gold", "Es wird größer, und die Quests bringen dazu 5 % mehr Punkte."),
+  ("Stufe 3, 500 Gold", "Es wird prächtig und bekommt eine Besonderheit. Manche wirken von allein, andere setzt ihr einmal pro Woche ein."),
+  *[(b[0], f"{lx.LAND[k][1]}: {b[4]}") for k, b in bau.BAUTEN.items()],
+  ("Kommt der Boss zurück?", "Das Bauwerk bleibt stehen. So viel Anstand haben sie."),
+ ]),
+ ("loeffel", "Die verirrten Teelöffel", "spoon", None, None, "Sagt nichts gegen Teelöffel. Ich kannte einen, der hat mehr von der Welt gesehen als ich.", [
+  ("Was da glänzt", "Alle paar Tage taucht auf der Karte ein Teelöffel auf. Wo er liegt, steht auch über euren Quests."),
+  ("Aufheben", "Wer die nächste Quest im passenden Bereich erledigt, findet ihn und bekommt 5 Gold extra."),
+  ("Er wandert", "Bleibt er fünf Tage liegen, zieht er in ein anderes Zimmer um."),
+  ("Dreizehn sollen es sein", "Mit jedem Fund füllt sich die Schublade. Sind alle da, erzählt Opa Feudel, wo sie gewesen sind."),
+ ]),
+ ("angriffe", "Wenn ein Boss sich langweilt", "splash", None, None, "Ein gelangweilter Boss ist wie ein Kleinkind mit Joghurt. Man merkt es erst, wenn es still wird.", [
+  ("Was passiert", "Trefft ihr einen Boss zwei Tage lang nicht, stellt er etwas an und macht euch die Quests schmutzig."),
+  ("Wegwischen", "Einfach mit dem Finger sauber wischen, jeder auf seinem Handy. Keine Lust? Unten ist ein Knopf zum Wegzaubern."),
+  ("Kostet das etwas?", "Nein. Punkte, Gold und Quests bleiben, wie sie sind. In der Schonzeit lässt er euch ganz in Ruhe."),
+ ]),
  ("missionen", "Missionen", "stopwatch", None, None, "Zu zweit geht alles schneller. Nur die Frage, wer anfängt, dauert doppelt so lange.", [
   ("Doppelschlag", "Ihr wählt zwei offene Quests. Erledigt heute jeder eine davon, gibt es für alle 25 Punkte extra. Einmal am Tag."),
   ("Blitzaktion", "20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra. Einmal am Tag."),
@@ -108,6 +128,11 @@ K = [
   ("Schonzeit", "Bei Krankheit oder Urlaub, für dich oder für alle. Zu finden unter „Held“. Deine Serie bleibt stehen, und niemand kann dir einen Streich spielen."),
   ("Danach", "Es wartet kein Berg. Verpasste Durchgänge stapeln sich nicht."),
   ("Neu anfangen", "Entweder nur Punkte und Chronik oder wirklich alles. Es gilt für alle Helden und lässt sich eine Woche lang zurückholen."),
+ ]),
+ ("widget", "Widget für den Startbildschirm", "castle", None, None, "Früher musste man eine Tür öffnen, um zu sehen, ob es dahinter schlimm aussieht.", [
+  ("Was es zeigt", "Eure offenen Quests, den aktuellen Boss mit seinen Lebenspunkten und wie viele Länder schon frei sind."),
+  ("Hinzufügen", "Lange auf eine freie Stelle des Startbildschirms drücken, „Widgets“ wählen und Heldenhaus auf den Bildschirm ziehen. Ziehst du es größer, siehst du auch die nächsten Quests."),
+  ("Wie aktuell ist es?", "Nach jeder Änderung in der App sofort, sonst ungefähr alle halbe Stunde. Ein Tipp darauf öffnet die App."),
  ]),
  ("aufkleber", "NFC-Aufkleber", "radar-sweep", None, None, "Früher hat man durchs ganze Haus gebrüllt, wenn man fertig war. Heute hält man ein Telefon an den Mülleimer. Und da sagen die Leute, ich sei wunderlich.", [
   ("Wozu?", "Aufkleber an den Mülleimer kleben, entsperrtes Handy dranhalten, Quest erledigt. Ganz freiwillig."),

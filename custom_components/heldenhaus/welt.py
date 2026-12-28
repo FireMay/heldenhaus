@@ -13,6 +13,7 @@ from typing import Any
 import uuid
 
 from .fehler import GameError
+from .bau import SPOON_GOLD, SPOONS, Bau
 from .geschichte import Geschichte
 from .sage import kapitel
 
@@ -28,6 +29,7 @@ WORLD = {
     "rewards": None, "vouchers": [], "boss": None, "boss_done": {}, "missions": {}, "mission_last": {},
     "chapters": [], "week": None, "trades": {}, "tags": {}, "xp_day": None, "team_gold_day": None, "cheer_day": None,
     "own_bosses": {}, "story": None, "omens": {}, "pranks": {}, "chest": None, "dealer_bought": {}, "annals": None, "house_free": None,
+    "fund": 0, "builds": {}, "specials": {}, "spoon": {"land": None, "n": 0, "next": None}, "attack": None,
 }
 HP_PER_STEP, BOSS_STEP, BOSS_REST, COMBO = 60, 40, 10, 15
 RAID_GOAL, BLITZ_MINUTES = 15, 20
@@ -41,7 +43,7 @@ def monday(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
 
-class Welt(Geschichte):
+class Welt(Bau, Geschichte):
     """Alles rund um die Helden; wird in Game eingemischt."""
 
     state: dict[str, Any]
@@ -127,6 +129,7 @@ class Welt(Geschichte):
             factor += 40 if master == "bonus" else 25
         if self._companion_stage(hero) >= 2:
             factor += 5
+        factor += self._build_percent(task["area"])
         if self.state["cheer_day"] == day:
             factor += 25
         if (task["area"] == "Wohnen" and self._omen("regen", now)) or (task["area"] == "Küche" and self._omen("frost", now)):
@@ -135,11 +138,12 @@ class Welt(Geschichte):
             factor *= 2
         gold = share // 2 + self._worn(hero, "gold", task["area"])
         gold += (self._companion_stage(hero) >= 0) + (3 if master == "gold" else 0)
-        gold += self._land_gold().get(task["area"], 0)
+        gold += self._land_gold().get(task["area"], 0) + self._build_gold(task["area"])
         gold += 5 if task["area"] == "Wäsche" and self._omen("sonne", now) else 0
         if day in (hero["gold_day"], self.state["team_gold_day"]):
             gold *= 2
-        return (share * factor + 50) // 100, gold
+        fresh = 5 if self._built("ausgeschlafen") and self._first_today(uid, now) else 0
+        return (share * factor + 50) // 100 + fresh, gold
 
     def _land_gold(self) -> dict[str, int]:
         """Jedes befreite Land bringt 1 Gold extra für Quests aus seinem Bereich."""
@@ -153,7 +157,7 @@ class Welt(Geschichte):
         """Zieht vielleicht eine Karte. Nach fünf Nieten kommt sicher eine."""
         hero = self.state["heroes"][uid]
         chance = 33 + self._worn(hero, "beute", "*") + (8 if self._companion_stage(hero) >= 1 else 0)
-        chance += (15 if self._master_art(hero) == "beute" else 0) + (15 if self._omen("vollmond", now) else 0)
+        chance += (15 if self._master_art(hero) == "beute" else 0) + (15 if self._omen("vollmond", now) else 0) + (5 if self._built("beute") else 0)
         if not sure and hero["pity"] < 5 and rng.random() * 100 >= chance:
             hero["pity"] += 1
             return None
@@ -183,10 +187,13 @@ class Welt(Geschichte):
         today, back, gains, final = now.date(), {}, {}, False
         bounty, helped = task["bounty"], task["help"]
         task["bounty"] = task["help"] = None
+        spoon = self._find_spoon(who, task["area"], now)
         for index, uid in enumerate(who):
             hero = self.state["heroes"][uid]
             keep = {k: hero[k] for k in ("pity", "strike", "nose")}
             xp, gold = self._gain(uid, task, share, now)
+            xp += 5 if len(who) > 1 and self._built("zusammen") else 0
+            gold += SPOON_GOLD if spoon else 0
             counts = ["quests", f"bereich:{task['area']}"]
             if now.time() < time(7) and now.hour >= 4:
                 counts.append("frueh")
@@ -217,7 +224,7 @@ class Welt(Geschichte):
             rescued = (share + 1) // 2
             self._add_xp(helped, rescued)
         mission_note, mission_final = self._mission_progress(who, task, now)
-        return {"back": back, "gains": gains, "bounty": bounty, "help": helped, "rescued": rescued, "missions": mission_note, "final": final or mission_final}
+        return {"back": back, "gains": gains, "bounty": bounty, "help": helped, "rescued": rescued, "missions": mission_note, "spoon": spoon, "final": final or mission_final or bool(spoon and self.state["spoon"]["n"] >= SPOONS)}
 
     def _reward_undo_ok(self, entry: dict[str, Any]) -> bool:
         if entry.get("final") or entry.get("kind"):
@@ -228,6 +235,8 @@ class Welt(Geschichte):
                 return False
             if old.get("prank") and not hero["pranks"].get(old["prank"]):
                 return False
+        if (found := entry.get("spoon")) and (self.state["spoon"]["land"] or self.state["spoon"]["n"] != found["n"] + 1):
+            return False
         hit = entry.get("hit")
         boss = self.state["boss"]
         if hit and (not boss or boss["start"] != hit["start"]):
@@ -251,6 +260,8 @@ class Welt(Geschichte):
         task["bounty"], task["help"] = entry["bounty"], entry["help"]
         if entry["rescued"] and entry["help"] in self.state["heroes"]:
             self._add_xp(entry["help"], -entry["rescued"])
+        if entry.get("spoon"):
+            self.state["spoon"] = dict(entry["spoon"])
         if hit := entry.get("hit"):
             boss = self.state["boss"]
             boss["hp"] = min(boss["max"], boss["hp"] + hit["damage"])
@@ -659,6 +670,7 @@ class Welt(Geschichte):
         damage = (BOSS_STEP // parts if task["boss"] else max(1, xp // 10)) + self._worn(hero, "boss", "*")
         if self._master_art(hero) == "schaden":
             damage = damage * 3 // 2
+        damage += 5 if self._built("schaden") else 0
         if self._omen("gewitter", now):
             damage = damage * 3 // 2
         if hero["strike"]:
@@ -842,6 +854,8 @@ class Welt(Geschichte):
             del self.state["pranks"][key]
             changed = True
         changed = self._letters(now) or changed
+        changed = self._tick_attack(now) or changed
+        changed = self._tick_spoon(now) or changed
         week = monday(today)
         if (m := missions.get("raubzug")) and m["week"] != week.isoformat():
             del missions["raubzug"]
@@ -903,6 +917,7 @@ class Welt(Geschichte):
             "chapters": state["chapters"][-6:],
             "chapter_count": len(state["chapters"]),
             **self._story_view(uid, ref, now),
+            **self._bau_view(uid, now),
         }
 
     def _hero_view(self, uid: str, today: date) -> dict[str, Any]:

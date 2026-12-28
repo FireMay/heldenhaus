@@ -5,6 +5,7 @@ Aufruf: python3 tools/karte_haus.py game-icons/icons.json (braucht Pillow, numpy
 import base64, json, math, pathlib, random, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw
+from bau import BAUTEN
 from lexikon import LAND
 
 V = dict(A=(390,92),C1=(520,212),C2=(518,128),C3=(584,128),C4=(586,276),L1=(62,372),Lb=(124,386),R1=(718,372),Rb=(656,386),M1=(300,380),M2=(484,376),
@@ -63,7 +64,7 @@ def relief():
 
 if __name__ == "__main__":
     icons = json.load(open(sys.argv[1]))["icons"]; assert set(FORM) == set(LAND) == set(WAPPEN)
-    laender = [dict(id=k, name=LAND[k][0], raum=LAND[k][1], bereich=LAND[k][2], x=m[0], y=m[1], w=WAPPEN[k], k=int(k in ("laubhart", "giersch")), p="M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in f) + "Z", d=[] if k == "unordnung" else deko(n, f, m)) for n, (k, (f, m, _)) in enumerate(FORM.items())]
+    laender = [dict(id=k, name=LAND[k][0], raum=LAND[k][1], bereich=LAND[k][2], x=m[0], y=m[1], w=WAPPEN[k], k=int(k in ("laubhart", "giersch")), b=list(BAUTEN[k][:2]) if k in BAUTEN else None, p="M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in f) + "Z", d=[] if k == "unordnung" else deko(n, f, m)) for n, (k, (f, m, _)) in enumerate(FORM.items())]
     aus = dict(laender=laender, stempel=[icons[s]["body"] for s in STEMPEL], relief=relief())
     ziel = pathlib.Path(__file__).parent.parent / "app/src/main/assets/karte.js"
     ziel.write_text("/* Erzeugt von tools/karte_haus.py */\nconst KARTE=" + json.dumps(aus, ensure_ascii=False, separators=(",", ":")) + ";\n"); print(ziel.stat().st_size // 1024, "KB")

@@ -416,6 +416,29 @@
     "Natürlich kommen die Bosse eines Tages wieder. Staub hat noch nie eine Einladung gebraucht. Aber ab heute wissen sie, wer hier wohnt."
    ]
   },
+  "loeffel1": {
+   "title": "Der erste Löffel",
+   "text": [
+    "Ihr habt einen Teelöffel gefunden! Zeigt einmal her. Ja, das ist einer von unseren. Ich erkenne ihn an dem leicht beleidigten Gesicht.",
+    "Früher waren es dreizehn. Dann verschwand einer nach dem anderen, und zurück blieb nur die Kuchengabel, die nichts gesehen haben will. Haltet die Augen offen, Kinder. Wo einer ist, da sind auch die anderen."
+   ]
+  },
+  "loeffel7": {
+   "title": "Der Löffel packt aus",
+   "text": [
+    "Das ist schon der siebte! Dieser hier hat geredet. Er sagt, sie seien nicht gestohlen worden. Sie seien gegangen.",
+    "Freiwillig! Im Joghurtbecher sei es dunkel gewesen, und im Kindergarten habe man mit ihnen ein Loch zum Mittelpunkt der Erde gegraben. Ich habe ihm ein Glas Wasser gebracht. Er hat darin umgerührt. Alte Gewohnheit."
+   ]
+  },
+  "loeffel13": {
+   "title": "Alle dreizehn",
+   "text": [
+    "Dreizehn! Es sind wirklich alle da! Sie liegen nebeneinander im Kasten und klimpern vor Freude.",
+    "Wollt ihr wissen, wo sie die ganze Zeit waren? Sie haben eine Weltreise gemacht. Sie waren im Büro, im Handschuhfach und einmal sogar in einer Brotdose bis nach Bielefeld. Sie wollten nur einmal im Leben etwas anderes umrühren als Kaffee.",
+    "Der dreizehnte hat mir übrigens Grüße aus Bielefeld ausgerichtet. Von einer Frotteedame mit Kapuze. Sie hängt dort in einem sehr schönen Badezimmer und denkt manchmal dienstags an mich.",
+    "Entschuldigt mich bitte einen Moment, Kinder. Ich glaube, ich werde gerade ein bisschen feucht."
+   ]
+  },
   "geheimnis1": {
    "title": "Das Geheimnis, Teil 1",
    "text": [
@@ -939,6 +962,263 @@
   "Essen gehen, richtig schick",
   "Ein Wochenende weg",
   "Neues Brettspiel"
+ ],
+ "bauten": [
+  {
+   "id": "fettfleck",
+   "name": "Wirtshaus",
+   "icon": "tavern-sign",
+   "stufen": [
+    "Eine Bretterbude mit einem einzigen Krug. Der Krug hat einen Sprung, aber auch Charakter.",
+    "Es gibt jetzt Stühle! Bisher haben alle so getan, als stünden sie gern.",
+    "Ein stolzes Gasthaus mit Balkon. Der Wirt trägt eine Fliege, und diesmal ist sie nicht aus der Suppe."
+   ],
+   "art": "runde",
+   "wirkung": "Einmal pro Woche gibt der Wirt einen aus: 15 Gold für jeden.",
+   "knopf": "Der Wirt gibt einen aus"
+  },
+  {
+   "id": "kalkulus",
+   "name": "Springbrunnen",
+   "icon": "water-fountain",
+   "stufen": [
+    "Es tröpfelt. Der Baumeister nennt es „meditativ“.",
+    "Das Wasser kommt jetzt oben heraus und nicht mehr aus dem Bauplan.",
+    "Ein Brunnen wie im Schlosspark. Tauben sind schon da, Rechnungen auch."
+   ],
+   "art": "kraefte",
+   "wirkung": "Einmal pro Woche sind alle eure Kräfte sofort wieder wach.",
+   "knopf": "Aus dem Brunnen trinken"
+  },
+  {
+   "id": "staubdrache",
+   "name": "Schatzkammer",
+   "icon": "open-treasure-chest",
+   "stufen": [
+    "Ein Loch mit Tür. Die Tür ist sehr sicher, nur die Wand daneben fehlt noch.",
+    "Jetzt mit Wand! Und mit einem Schloss, dessen Schlüssel sogar passt.",
+    "Gold bis unter die Decke. Der Staub darauf ist vermutlich echt antik."
+   ],
+   "art": "beute",
+   "wirkung": "Ihr findet immer etwas öfter Beutekarten.",
+   "knopf": null
+  },
+  {
+   "id": "muellionaer",
+   "name": "Werkstatt",
+   "icon": "anvil",
+   "stufen": [
+    "Eine Werkbank und ein Hammer. Der Hammer ist geliehen, seit 2011.",
+    "Alles hängt an seinem Platz. Der Müllionär kommt manchmal vorbei und weint leise.",
+    "Eine Werkstatt, in der man auf Anhieb den Zehnerschlüssel findet. Pilger reisen an."
+   ],
+   "art": "schaden",
+   "wirkung": "Jeder Treffer gegen einen Boss macht 5 Schaden mehr.",
+   "knopf": null
+  },
+  {
+   "id": "sockenhydra",
+   "name": "Sockenbörse",
+   "icon": "socks",
+   "stufen": [
+    "Ein Klapptisch mit der Aufschrift „Tausche Links gegen Rechts“.",
+    "Es gibt jetzt feste Kurse. Tennissocken fallen, Wollsocken steigen.",
+    "Ein Börsensaal mit Glocke. Um neun wird eröffnet, um zehn wird gebügelt."
+   ],
+   "art": "tausch",
+   "wirkung": "Einmal pro Woche tauschst du eine doppelte Karte gegen eine zufällige andere vom selben Rang.",
+   "knopf": "Karte eintauschen"
+  },
+  {
+   "id": "filterhexe",
+   "name": "Sternwarte",
+   "icon": "observatory",
+   "stufen": [
+    "Ein Fernrohr aus zwei Küchenrollen. Man sieht damit immerhin die Küche.",
+    "Das Dach lässt sich öffnen. Leider auch, wenn es regnet.",
+    "Eine echte Sternwarte. Man sieht den Saturn und, wenn man leicht schwenkt, was die Nachbarn grillen."
+   ],
+   "art": "vorschau",
+   "wirkung": "Schon am Donnerstag seht ihr, ob am Wochenende der Händler kommt.",
+   "knopf": null
+  },
+  {
+   "id": "laubhart",
+   "name": "Baumhaus",
+   "icon": "treehouse",
+   "stufen": [
+    "Drei Bretter und ein Schild: „Erwachsene nur mit Keksen“.",
+    "Es hat jetzt eine Leiter. Bisher musste man springen.",
+    "Zwei Stockwerke, Seilrutsche und Aussicht. Der Igel wohnt im Erdgeschoss zur Miete."
+   ],
+   "art": "streiche",
+   "wirkung": "Einmal pro Woche heckt ihr dort etwas aus: eine Streichkarte für jeden.",
+   "knopf": "Etwas aushecken"
+  },
+  {
+   "id": "nadelgeist",
+   "name": "Kaminzimmer",
+   "icon": "fireplace",
+   "stufen": [
+    "Ein Kamin ohne Schornstein. Man gewöhnt sich an das Husten.",
+    "Mit Schornstein! Und mit einem Sessel, den keiner mehr freiwillig verlässt.",
+    "Es knistert, es duftet, und niemand weiß mehr, wo die Fernbedienung liegt. Niemanden stört es."
+   ],
+   "art": "zusammen",
+   "wirkung": "Quests, die ihr zusammen erledigt, bringen jedem 5 Punkte extra.",
+   "knopf": null
+  },
+  {
+   "id": "pollenkoenigin",
+   "name": "Himmelbett",
+   "icon": "bed",
+   "stufen": [
+    "Ein Feldbett mit Regenschirm. Der Himmel ist da, das Bett kommt noch.",
+    "Vier Pfosten und ein Vorhang. Dahinter schnarcht schon jemand, wir wissen nur nicht, wer.",
+    "Ein Bett für Könige. Wer hier aufwacht, macht freiwillig den Abwasch. Einmal ist das wirklich passiert."
+   ],
+   "art": "ausgeschlafen",
+   "wirkung": "Deine erste Quest am Tag bringt 5 Punkte extra.",
+   "knopf": null
+  },
+  {
+   "id": "giersch",
+   "name": "Kräutergarten",
+   "icon": "greenhouse",
+   "stufen": [
+    "Ein Topf Schnittlauch. Er gibt sich große Mühe.",
+    "Minze, Salbei und Thymian. Die Minze hat schon einen Plan für den Rest.",
+    "Ein Glashaus voller Düfte. Der Giersch darf auch mitmachen, aber nur in Handschellen."
+   ],
+   "art": "tee",
+   "wirkung": "Einmal pro Woche kocht ihr Kräutertee: 25 % mehr Punkte für alle bis Mitternacht.",
+   "knopf": "Tee aufsetzen"
+  }
+ ],
+ "angriffe": [
+  {
+   "id": "staubdrache",
+   "farbe": "#8f8270",
+   "icons": [
+    "dust-cloud"
+   ],
+   "titel": "Der Staubdrache hat geniest!",
+   "text": "Jetzt liegt überall Staub, und eure Quests liegen darunter.",
+   "fertig": "Da sind sie ja! Der Drache entschuldigt sich und niest schon wieder."
+  },
+  {
+   "id": "kalkulus",
+   "farbe": "#c9cfcb",
+   "icons": [
+    "drop"
+   ],
+   "titel": "Sir Kalkulus hat alles verkalkt!",
+   "text": "Durch diese Scheibe hat schon lange keiner mehr gesehen.",
+   "fertig": "Klare Sicht! Im Bad hört man jemanden mit den Zähnen knirschen. Es klingt nach Kreide."
+  },
+  {
+   "id": "sockenhydra",
+   "farbe": "#5b5470",
+   "icons": [
+    "socks"
+   ],
+   "titel": "Sockenregen!",
+   "text": "Die Hydra hat ihren gesamten Vorrat über euren Quests ausgeschüttet.",
+   "fertig": "Alle Socken eingesammelt. Es sind 37. Ja, eine ungerade Zahl. Natürlich."
+  },
+  {
+   "id": "fettfleck",
+   "farbe": "#a8782a",
+   "icons": [
+    "pizza-slice"
+   ],
+   "titel": "Der Baron hat alles eingefettet!",
+   "text": "Eure Quests sind darunter noch da. Sie glänzen jetzt nur sehr.",
+   "fertig": "Weg ist das Fett! Der Baron spricht von mutwilliger Zerstörung eines Kunstwerks."
+  },
+  {
+   "id": "muellionaer",
+   "farbe": "#7d5f40",
+   "icons": [
+    "cardboard-box"
+   ],
+   "titel": "Der Müllionär hat umgeräumt!",
+   "text": "Er wollte nur kurz ein paar Kartons abstellen. Auf euren Quests.",
+   "fertig": "Alles freigeräumt! In einem der Kartons war übrigens ein kleinerer Karton."
+  },
+  {
+   "id": "filterhexe",
+   "farbe": "#76707c",
+   "icons": [
+    "fog"
+   ],
+   "titel": "Die Filterhexe hat ausgeatmet!",
+   "text": "Es war sehr viel Luft, und sie war sehr alt.",
+   "fertig": "Durchgelüftet! Man sieht wieder die Hand vor Augen und leider auch die Quests."
+  },
+  {
+   "id": "laubhart",
+   "farbe": "#8a5220",
+   "icons": [
+    "maple-leaf",
+    "oak-leaf"
+   ],
+   "titel": "Lord Laubhart gibt eine Zugabe!",
+   "text": "Niemand hat darum gebeten, aber jetzt liegt überall Laub.",
+   "fertig": "Ordentlich gefegt! Der Lord verbeugt sich. Ein Blatt fällt ihm vom Kopf."
+  },
+  {
+   "id": "nadelgeist",
+   "farbe": "#2f4d33",
+   "icons": [
+    "pine-tree"
+   ],
+   "titel": "Der Nadelgeist hat sich geschüttelt!",
+   "text": "Er sagt, es sei ein Reflex. Es war Absicht.",
+   "fertig": "Alle Nadeln sind weg! Bis auf die eine, die ihr heute Abend mit dem Fuß findet."
+  },
+  {
+   "id": "pollenkoenigin",
+   "farbe": "#c9a52a",
+   "icons": [
+    "flower-emblem"
+   ],
+   "titel": "Die Königin hat Hof gehalten!",
+   "text": "Alles ist gelb. Sie nennt es „eine Aufwertung“.",
+   "fertig": "Das Gelb ist weg! Ihre Majestät ist verschnupft. Endlich einmal sie."
+  },
+  {
+   "id": "giersch",
+   "farbe": "#3f5a25",
+   "icons": [
+    "thorny-vine"
+   ],
+   "titel": "Graf Giersch ist über Nacht gewachsen!",
+   "text": "Nur ein kleines Stück. In alle Richtungen.",
+   "fertig": "Alles gerupft! Irgendwo unter euch beginnt jemand leise von vorn."
+  },
+  {
+   "id": "unordnung",
+   "farbe": "#4a3b38",
+   "icons": [
+    "spider-alt",
+    "socks",
+    "spoon"
+   ],
+   "titel": "Sie hat die Schublade ausgekippt!",
+   "text": "Irgendwo darunter liegen eure Quests. Und ein Schlüssel, zu dem es keine Tür gibt.",
+   "fertig": "Alles wieder an seinem Platz! Den Schlüssel hebt ihr sicherheitshalber auf."
+  },
+  {
+   "id": "eigen",
+   "farbe": "#5a4336",
+   "icons": [
+    "splash"
+   ],
+   "titel": "{b} hat sich gerächt!",
+   "text": "Ihr wart lange nicht da, und jetzt ist hier alles voll davon.",
+   "fertig": "Sauber! {b} schmollt und plant schon das nächste Mal."
+  }
  ],
  "klassen": [
   {

@@ -237,6 +237,12 @@ public final class MainActivity extends Activity {
             return z == null ? "" : z;
         }
 
+        /** Neuer Stand für das Widget; leer heißt: abgemeldet. */
+        @JavascriptInterface
+        public void widget(String stand) {
+            Widget.merke(MainActivity.this, stand);
+        }
+
         @JavascriptInterface
         public String version() {
             return BuildConfig.VERSION_NAME;

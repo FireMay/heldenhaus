@@ -347,7 +347,7 @@ class Game(Welt):
             **extra,
         }
         for old_entry in self.state["log"][-60:-30]:
-            for key in ("prev", "prev_heroes", "back", "hit", "told"):
+            for key in ("prev", "prev_heroes", "back", "hit", "told", "spoon"):
                 old_entry.pop(key, None)
         # Der Eintrag kommt vor das, was er ausgelöst hat (Sieg, Mission).
         self.state["log"] = [*self.state["log"][:tail], entry, *self.state["log"][tail:]][-MAX_LOG:]
@@ -361,6 +361,7 @@ class Game(Welt):
             "badges": badges[me],
             "prank": gains[me]["prank"],
             "story": bool(extra["told"]),
+            "spoon": self.state["spoon"]["n"] if extra["spoon"] else None,
             "bounty": bool(extra["bounty"]),
             "rescue": bool(extra["rescued"]),
             "boss": hit and {

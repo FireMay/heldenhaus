@@ -14,14 +14,18 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 6. [Beute und Album](#beute)
 7. [Bosse](#bosse)
 8. [Die Landkarte](#karte)
-9. [Missionen](#missionen)
-10. [Laden, Truhe und Händler](#laden)
-11. [Streiche](#streiche)
-12. [Das Haus spielt mit](#haus)
-13. [Geschichte und Jahrbuch](#geschichte)
-14. [Schonzeit und Neuanfang](#schonzeit)
-15. [NFC-Aufkleber](#aufkleber)
-16. [Wenn etwas hakt](#fragen)
+9. [Bauplätze](#bauen)
+10. [Die verirrten Teelöffel](#loeffel)
+11. [Wenn ein Boss sich langweilt](#angriffe)
+12. [Missionen](#missionen)
+13. [Laden, Truhe und Händler](#laden)
+14. [Streiche](#streiche)
+15. [Das Haus spielt mit](#haus)
+16. [Geschichte und Jahrbuch](#geschichte)
+17. [Schonzeit und Neuanfang](#schonzeit)
+18. [Widget für den Startbildschirm](#widget)
+19. [NFC-Aufkleber](#aufkleber)
+20. [Wenn etwas hakt](#fragen)
 
 <a id="start"></a>
 
@@ -164,6 +168,56 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 [Zurück zum Inhalt](#inhalt)
 
+<a id="bauen"></a>
+
+## Bauplätze
+
+> „Ich habe einmal beim Bau einer Sauna geholfen. Danach war ich nie wieder so entspannt und nie wieder so nass.“
+
+- **Wo ihr bauen könnt:** Auf jedem befreiten Land. Tippt es unter „Team“ auf der Karte an.
+- **Die Baukasse:** Alle zahlen Gold ein, und davon wird gebaut. Was einmal drin ist, bleibt drin.
+- **Stufe 1, 100 Gold:** Das Bauwerk steht auf der Karte, und Quests aus dem Bereich bringen 1 Gold extra.
+- **Stufe 2, 250 Gold:** Es wird größer, und die Quests bringen dazu 5 % mehr Punkte.
+- **Stufe 3, 500 Gold:** Es wird prächtig und bekommt eine Besonderheit. Manche wirken von allein, andere setzt ihr einmal pro Woche ein.
+- **Wirtshaus:** Küche: Einmal pro Woche gibt der Wirt einen aus: 15 Gold für jeden.
+- **Springbrunnen:** Bad: Einmal pro Woche sind alle eure Kräfte sofort wieder wach.
+- **Schatzkammer:** Keller: Ihr findet immer etwas öfter Beutekarten.
+- **Werkstatt:** Garage: Jeder Treffer gegen einen Boss macht 5 Schaden mehr.
+- **Sockenbörse:** Waschküche: Einmal pro Woche tauschst du eine doppelte Karte gegen eine zufällige andere vom selben Rang.
+- **Sternwarte:** Dachboden: Schon am Donnerstag seht ihr, ob am Wochenende der Händler kommt.
+- **Baumhaus:** Garten: Einmal pro Woche heckt ihr dort etwas aus: eine Streichkarte für jeden.
+- **Kaminzimmer:** Wohnzimmer: Quests, die ihr zusammen erledigt, bringen jedem 5 Punkte extra.
+- **Himmelbett:** Schlafzimmer: Deine erste Quest am Tag bringt 5 Punkte extra.
+- **Kräutergarten:** Beete: Einmal pro Woche kocht ihr Kräutertee: 25 % mehr Punkte für alle bis Mitternacht.
+- **Kommt der Boss zurück?** Das Bauwerk bleibt stehen. So viel Anstand haben sie.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="loeffel"></a>
+
+## Die verirrten Teelöffel
+
+> „Sagt nichts gegen Teelöffel. Ich kannte einen, der hat mehr von der Welt gesehen als ich.“
+
+- **Was da glänzt:** Alle paar Tage taucht auf der Karte ein Teelöffel auf. Wo er liegt, steht auch über euren Quests.
+- **Aufheben:** Wer die nächste Quest im passenden Bereich erledigt, findet ihn und bekommt 5 Gold extra.
+- **Er wandert:** Bleibt er fünf Tage liegen, zieht er in ein anderes Zimmer um.
+- **Dreizehn sollen es sein:** Mit jedem Fund füllt sich die Schublade. Sind alle da, erzählt Opa Feudel, wo sie gewesen sind.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="angriffe"></a>
+
+## Wenn ein Boss sich langweilt
+
+> „Ein gelangweilter Boss ist wie ein Kleinkind mit Joghurt. Man merkt es erst, wenn es still wird.“
+
+- **Was passiert:** Trefft ihr einen Boss zwei Tage lang nicht, stellt er etwas an und macht euch die Quests schmutzig.
+- **Wegwischen:** Einfach mit dem Finger sauber wischen, jeder auf seinem Handy. Keine Lust? Unten ist ein Knopf zum Wegzaubern.
+- **Kostet das etwas?** Nein. Punkte, Gold und Quests bleiben, wie sie sind. In der Schonzeit lässt er euch ganz in Ruhe.
+
+[Zurück zum Inhalt](#inhalt)
+
 <a id="missionen"></a>
 
 ## Missionen
@@ -247,6 +301,18 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 - **Schonzeit:** Bei Krankheit oder Urlaub, für dich oder für alle. Zu finden unter „Held“. Deine Serie bleibt stehen, und niemand kann dir einen Streich spielen.
 - **Danach:** Es wartet kein Berg. Verpasste Durchgänge stapeln sich nicht.
 - **Neu anfangen:** Entweder nur Punkte und Chronik oder wirklich alles. Es gilt für alle Helden und lässt sich eine Woche lang zurückholen.
+
+[Zurück zum Inhalt](#inhalt)
+
+<a id="widget"></a>
+
+## Widget für den Startbildschirm
+
+> „Früher musste man eine Tür öffnen, um zu sehen, ob es dahinter schlimm aussieht.“
+
+- **Was es zeigt:** Eure offenen Quests, den aktuellen Boss mit seinen Lebenspunkten und wie viele Länder schon frei sind.
+- **Hinzufügen:** Lange auf eine freie Stelle des Startbildschirms drücken, „Widgets“ wählen und Heldenhaus auf den Bildschirm ziehen. Ziehst du es größer, siehst du auch die nächsten Quests.
+- **Wie aktuell ist es?** Nach jeder Änderung in der App sofort, sonst ungefähr alle halbe Stunde. Ein Tipp darauf öffnet die App.
 
 [Zurück zum Inhalt](#inhalt)
 
