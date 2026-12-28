@@ -27,7 +27,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## In fünf Minuten zum Helden
 
-> „Ganz einfach, Kinder. Ihr macht, was ihr sowieso machen müsst. Nur dass diesmal jemand klatscht.“
+> „Das Ganze ist einfacher, als es aussieht, Kinder. Ihr macht genau das, was ihr sowieso machen müsst. Nur klatscht diesmal jemand.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/quests.jpg" width="250" alt="In fünf Minuten zum Helden">
 
@@ -43,7 +43,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Quests
 
-> „Eine Quest ist eine Aufgabe mit besserem Marketing.“
+> „Eine Quest ist eine ganz normale Aufgabe, die endlich einen guten Werbetexter gefunden hat.“
 
 - **Erledigen:** Goldenen Knopf antippen, fertig. Die Zahl darauf sind deine Punkte, alle Boni schon eingerechnet.
 - **Liegen geblieben:** Jeder Tag Verspätung macht eine Quest um 10 % wertvoller, bis höchstens 50 %. Strafen gibt es keine.
@@ -59,7 +59,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Der Pool
 
-> „Hier schlafen die Aufgaben. Leise auftreten, sonst wachen sie alle auf.“
+> „Hier schlafen die Aufgaben. Geht bitte auf Zehenspitzen, sonst wachen sie alle gleichzeitig auf und wollen gebügelt werden.“
 
 - **Fester Rhythmus:** Kommt im festen Abstand wieder, auf Wunsch immer am selben Wochentag.
 - **Ab Erledigung:** Die Zeit läuft erst, wenn ihr die Aufgabe erledigt habt. Gut für Staubsaugen und Fenster.
@@ -76,7 +76,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Punkte, Gold und Stufen
 
-> „Früher bekam man fürs Putzen gar nichts. Einen feuchten Händedruck. Wörtlich.“
+> „Zu meiner Zeit bekam man fürs Putzen nur einen feuchten Händedruck. Und ich muss es wissen, der Händedruck war ich.“
 
 - **Punkte:** Sie bringen dich auf die nächste Stufe. Verlieren kannst du sie nicht.
 - **Gold:** Halb so viel wie die Grundpunkte, dazu Boni. Damit kaufst du im Laden ein.
@@ -95,7 +95,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Klassen und Kräfte
 
-> „Nehmt, was zu euch passt. Oder das, wovor ihr euch sonst drückt.“
+> „Nehmt die Klasse, die zu euch passt. Oder nehmt die, vor deren Arbeit ihr euch sonst immer drückt. Aber das macht ja doch wieder keiner.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/held.jpg" width="250" alt="Klassen und Kräfte">
 
@@ -115,7 +115,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Beute und Album
 
-> „Nicht alles, was glänzt, ist Gold. Manches ist nur frisch gewischt.“
+> „Es ist nicht alles Gold, was glänzt. Manches ist einfach nur frisch gewischt.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/beute.jpg" width="250" alt="Beute und Album">
 
@@ -131,7 +131,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Bosse
 
-> „Ich kenne sie alle. Die meisten schulden mir noch etwas.“
+> „Ich kenne die Bosse alle persönlich. Die meisten schulden mir noch Geld, und einer schuldet mir eine Entschuldigung.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/boss.jpg" width="250" alt="Bosse">
 
@@ -150,7 +150,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Die Landkarte
 
-> „Ich wohne hier seit über dreißig Jahren und habe mich trotzdem im Sockensumpf verlaufen.“
+> „Ich wohne seit über dreißig Jahren hier und habe mich trotzdem im Sockensumpf verlaufen. Gerettet hat mich ein Wäschekorb.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/karte.jpg" width="250" alt="Die Landkarte">
 
@@ -168,7 +168,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Missionen
 
-> „Zu zweit geht alles schneller. Außer die Frage, wer anfängt.“
+> „Zu zweit geht alles schneller. Nur die Frage, wer anfängt, dauert doppelt so lange.“
 
 - **Doppelschlag:** Ihr wählt zwei offene Quests. Erledigt heute jeder eine davon, gibt es für alle 25 Punkte extra. Einmal am Tag.
 - **Blitzaktion:** 20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra. Einmal am Tag.
@@ -180,7 +180,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Laden, Truhe und Händler
 
-> „Anfassen heißt putzen“, sagt der Wirt. Ich hänge direkt daneben und kann das bestätigen.
+> „Anfassen heißt putzen“, sagt der Wirt immer. Ich hänge direkt neben ihm und kann das leider bestätigen.
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/laden.jpg" width="250" alt="Laden, Truhe und Händler">
 
@@ -196,7 +196,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Streiche
 
-> „Wer nie gelacht hat, hat falsch gewischt.“
+> „Wer beim Wischen noch nie gelacht hat, der ist auch noch nie auf dem nassen Boden ausgerutscht.“
 
 - **Woher sie kommen:** Eine Streichkarte hast du von Anfang an, jeden Montag kommt eine dazu, und manchmal steckt eine in einer Quest.
 - **Reinlegen:** Unter „Team“ die Karte antippen und ein Opfer aussuchen. Pro Held läuft immer nur ein Streich.
@@ -208,7 +208,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Das Haus spielt mit
 
-> „Das Haus lebt. Meistens knarzt es nur, aber manchmal meint es das ernst.“
+> „Dieses Haus lebt, Kinder! Meistens knarzt es nur, aber manchmal hat es auch etwas zu sagen.“
 
 - **Was ist das?** Home Assistant kann melden, was draußen los ist. Dann gilt für alle ein Bonus. Welche es bei euch gibt, hängt von euren Automationen ab.
 - **Sonnensegen:** Die Sonne scheint aufs Dach. Quests im Bereich Wäsche bringen 5 Gold extra.
@@ -227,7 +227,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Geschichte und Jahrbuch
 
-> „Über mich steht da auch etwas. Es stimmt fast alles.“
+> „Über mich steht da übrigens auch etwas. Es stimmt fast alles, und den Rest habe ich selbst diktiert.“
 
 <img src="https://raw.githubusercontent.com/FireMay/heldenhaus/main/bilder/chronik.jpg" width="250" alt="Geschichte und Jahrbuch">
 
@@ -242,7 +242,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Schonzeit und Neuanfang
 
-> „Auch Lappen brauchen Pause. Ich hänge seit Mittwoch.“
+> „Auch ein Lappen braucht einmal eine Pause. Ich hänge hier seit Mittwoch und habe noch kein bisschen schlechtes Gewissen.“
 
 - **Schonzeit:** Bei Krankheit oder Urlaub, für dich oder für alle. Zu finden unter „Held“. Deine Serie bleibt stehen, und niemand kann dir einen Streich spielen.
 - **Danach:** Es wartet kein Berg. Verpasste Durchgänge stapeln sich nicht.
@@ -254,7 +254,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## NFC-Aufkleber
 
-> „Zu meiner Zeit hat man noch gerufen, wenn man fertig war.“
+> „Früher hat man durchs ganze Haus gebrüllt, wenn man fertig war. Heute hält man ein Telefon an den Mülleimer. Und da sagen die Leute, ich sei wunderlich.“
 
 - **Wozu?** Aufkleber an den Mülleimer kleben, entsperrtes Handy dranhalten, Quest erledigt. Ganz freiwillig.
 - **Beschreiben:** Im Pool eine Aufgabe antippen, „Aufkleber dafür beschreiben“ wählen und den leeren Aufkleber hinten ans Handy halten.
@@ -266,7 +266,7 @@ Wie ihr Heldenhaus installiert, steht in der [Projektbeschreibung](README.md#ins
 
 ## Wenn etwas hakt
 
-> „Erst einmal hinsetzen. Dann noch mal hinsehen. Dann mich fragen.“
+> „Setzt euch erst einmal hin und atmet tief durch. Meistens geht es danach von allein wieder, und ihr könnt behaupten, ihr hättet es repariert.“
 
 - **„Keine Verbindung“** Die App zeigt den letzten Stand und meldet sich von selbst wieder an. Hilft das nicht, prüfe, ob du Home Assistant über dieselbe Adresse im Browser erreichst.
 - **„Home Assistant hinkt hinterher“** Die App ist neuer als der Teil in Home Assistant. Aktualisiere Heldenhaus im Marketplace und starte Home Assistant einmal neu.

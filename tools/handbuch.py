@@ -10,14 +10,14 @@ saison = [(s["name"], "Vom {} bis {}.".format(*(f"{int(x[3:])}.{int(x[:2])}." fo
 
 # id, Titel, Bild, Reiter in der App, Foto, was Opa Feudel sagt, [(Stichwort, Erklärung)]
 K = [
- ("start", "In fünf Minuten zum Helden", "black-knight-helm", None, "quests", "Ganz einfach, Kinder. Ihr macht, was ihr sowieso machen müsst. Nur dass diesmal jemand klatscht.", [
+ ("start", "In fünf Minuten zum Helden", "black-knight-helm", None, "quests", "Das Ganze ist einfacher, als es aussieht, Kinder. Ihr macht genau das, was ihr sowieso machen müsst. Nur klatscht diesmal jemand.", [
   ("Held wählen", "Jeder spielt auf seinem eigenen Handy mit seinem eigenen Home-Assistant-Zugang. Name und Helm lassen sich später unter „Held“ ändern."),
   ("Aufgaben aussuchen", "Der Erste wählt im Startpaket aus, was es bei euch gibt. Alle anderen steigen einfach ein."),
   ("Loslegen", "Unter „Quests“ steht, was heute dran ist. Erledigt? Dann auf den goldenen Knopf tippen."),
   ("Klasse wählen", "Sie bringt mehr Punkte in deinem Fachgebiet. Wechseln kannst du einmal im Monat."),
   ("Einen Boss herausfordern", "Unter „Team“ sucht ihr euch eine große Aufgabe aus und besiegt sie gemeinsam."),
  ]),
- ("quests", "Quests", "tied-scroll", "Quests", None, "Eine Quest ist eine Aufgabe mit besserem Marketing.", [
+ ("quests", "Quests", "tied-scroll", "Quests", None, "Eine Quest ist eine ganz normale Aufgabe, die endlich einen guten Werbetexter gefunden hat.", [
   ("Erledigen", "Goldenen Knopf antippen, fertig. Die Zahl darauf sind deine Punkte, alle Boni schon eingerechnet."),
   ("Liegen geblieben", "Jeder Tag Verspätung macht eine Quest um 10 % wertvoller, bis höchstens 50 %. Strafen gibt es keine."),
   ("Vertippt?", "Eine halbe Stunde lang lässt sie sich zurücknehmen, gleich in der Meldung unten oder später in der Chronik. Nicht mehr geht es, wenn sie einen Boss besiegt oder eine Mission beendet hat oder das Gold daraus schon ausgegeben ist."),
@@ -26,7 +26,7 @@ K = [
   ("Rettung", "Schaffst du etwas nicht, ruf über die Quest um Hilfe. Der Retter bekommt alle Punkte, du die Hälfte dazu."),
   ("Ohne Netz", "Abhaken geht auch im Keller. Die App trägt es nach, sobald sie wieder Verbindung hat."),
  ]),
- ("pool", "Der Pool", "cog", "Pool", None, "Hier schlafen die Aufgaben. Leise auftreten, sonst wachen sie alle auf.", [
+ ("pool", "Der Pool", "cog", "Pool", None, "Hier schlafen die Aufgaben. Geht bitte auf Zehenspitzen, sonst wachen sie alle gleichzeitig auf und wollen gebügelt werden.", [
   ("Fester Rhythmus", "Kommt im festen Abstand wieder, auf Wunsch immer am selben Wochentag."),
   ("Ab Erledigung", "Die Zeit läuft erst, wenn ihr die Aufgabe erledigt habt. Gut für Staubsaugen und Fenster."),
   ("Zufällig", "Taucht ungefähr in eurem Abstand auf. Überraschung!"),
@@ -36,7 +36,7 @@ K = [
   ("Eigene Aufgaben", "Mit Name, Punkten, Bild und eigenen Sprüchen. Faustregel: 10 Punkte für Kleinkram, 20 bis 30 für Normales, ab 50 für große Brocken."),
   ("Pausieren", "Der Rasen wächst im Winter nicht. Pausierte Aufgaben tauchen nicht auf, bleiben aber erhalten."),
  ]),
- ("stufen", "Punkte, Gold und Stufen", "crown", None, None, "Früher bekam man fürs Putzen gar nichts. Einen feuchten Händedruck. Wörtlich.", [
+ ("stufen", "Punkte, Gold und Stufen", "crown", None, None, "Zu meiner Zeit bekam man fürs Putzen nur einen feuchten Händedruck. Und ich muss es wissen, der Händedruck war ich.", [
   ("Punkte", "Sie bringen dich auf die nächste Stufe. Verlieren kannst du sie nicht."),
   ("Gold", "Halb so viel wie die Grundpunkte, dazu Boni. Damit kaufst du im Laden ein."),
   ("Bis zur nächsten Stufe", "Von Stufe 1 auf 2 brauchst du 100 Punkte, von 2 auf 3 schon 200, von 3 auf 4 dann 300 und so weiter."),
@@ -44,21 +44,21 @@ K = [
   ("Stufe 10", "Du wählst eine Meisterklasse."), ("Stufe 15", "Du lernst eine zweite Kraft."), ("Stufe 20", "Der große Wunsch: ein Gutschein für etwas Richtiges."),
   ("Serie", "Zählt die Tage in Folge, an denen du mindestens eine Quest geschafft hast. Dafür gibt es Abzeichen."),
  ]),
- ("klassen", "Klassen und Kräfte", "wizard-staff", "Held", "held", "Nehmt, was zu euch passt. Oder das, wovor ihr euch sonst drückt.", [
+ ("klassen", "Klassen und Kräfte", "wizard-staff", "Held", "held", "Nehmt die Klasse, die zu euch passt. Oder nehmt die, vor deren Arbeit ihr euch sonst immer drückt. Aber das macht ja doch wieder keiner.", [
   ("Was eine Klasse bringt", "25 % mehr Punkte in deinem Fachgebiet und ab Stufe 3 eine eigene Kraft. Jede Kraft geht einmal pro Woche und ist montags wieder da."),
   *klassen,
   ("Meisterklasse", "Ab Stufe 10 wählst du eine von zwei Vertiefungen deiner Klasse. Neu wählen geht nur mit einem Klassenwechsel."),
   ("Begleiter", "Ab Stufe 8 zieht einer von fünf Gefährten ein und wächst mit deinen Quests. Er bringt erst Gold, dann mehr Beute, dann mehr Punkte. Die Wahl gilt für immer."),
   ("Abzeichen", "20 stehen offen da, 13 sind geheim. Tipp sie an, dann siehst du, was fehlt oder einen Hinweis."),
  ]),
- ("beute", "Beute und Album", "card-pick", None, "beute", "Nicht alles, was glänzt, ist Gold. Manches ist nur frisch gewischt.", [
+ ("beute", "Beute und Album", "card-pick", None, "beute", "Es ist nicht alles Gold, was glänzt. Manches ist einfach nur frisch gewischt.", [
   ("Karten finden", "Bei etwa jeder dritten Quest steckt eine Karte drin. Nach fünf Nieten kommt sicher eine."),
   ("60 Karten", "36 gewöhnliche, 18 seltene und 6 legendäre. Acht davon gibt es nur in ihrer Jahreszeit."),
   ("Anlegen", "Ab Stufe 5 trägst du bis zu drei Karten. Sie wirken dauerhaft."),
   ("Ausspielen", "Legendäre Karten spielst du aus, zum Beispiel für einen Tag doppelte Punkte. Danach ruhen sie 30 Tage. Weg sind sie nie."),
   ("Tauschen und verkaufen", "Geht, sobald du eine Karte doppelt hast. Eine doppelte bringt 5, 15 oder 50 Gold."),
  ]),
- ("bosse", "Bosse", "spiked-dragon-head", "Team", "boss", "Ich kenne sie alle. Die meisten schulden mir noch etwas.", [
+ ("bosse", "Bosse", "spiked-dragon-head", "Team", "boss", "Ich kenne die Bosse alle persönlich. Die meisten schulden mir noch Geld, und einer schuldet mir eine Entschuldigung.", [
   ("Was ein Boss ist", "Eine große Aufgabe, die ihr sonst ewig vor euch herschiebt, zerlegt in Teile. Jeder Teil wird eine eigene Quest."),
   ("Schaden", "Ein Teil macht 40 Schaden. Auch jede normale Quest trifft ihn, mit einem Zehntel ihrer Punkte."),
   ("Kombo", "Trefft ihr ihn am selben Tag alle, gibt es 15 Schaden extra."),
@@ -68,7 +68,7 @@ K = [
   ("Eigene Bosse", "Macht aus einem echten Projekt einen Gegner. Ihr bestimmt Name, Bild, Geschichte und drei bis zehn Teile. Je mehr Teile, desto zäher."),
   ("Boss-Briefe", "Ignoriert ihr einen Boss drei Tage lang, schreibt er. Meistens beleidigt."),
  ]),
- ("karte", "Die Landkarte", "compass", None, "karte", "Ich wohne hier seit über dreißig Jahren und habe mich trotzdem im Sockensumpf verlaufen.", [
+ ("karte", "Die Landkarte", "compass", None, "karte", "Ich wohne seit über dreißig Jahren hier und habe mich trotzdem im Sockensumpf verlaufen. Gerettet hat mich ein Wäschekorb.", [
   ("Das besetzte Haus", "Unter „Team“ seht ihr euer Haus als Landkarte. Jeder Raum ist ein Land, und in jedem sitzt ein Boss. Tippt ein Land an, um ihn kennenzulernen und herauszufordern."),
   ("Die Farben", "Rot ist besetzt, glühend ist umkämpft, grün mit Fahne ist befreit. In grauen Ländern schläft der Boss bis zu seiner Jahreszeit."),
   ("Befreien", "Fällt der Boss, gehört das Land euch. Jede Quest aus dem passenden Bereich bringt dann 1 Gold extra, für die Küche zum Beispiel alle Quests im Bereich „Küche“."),
@@ -77,44 +77,44 @@ K = [
   ("Das ganze Haus", "Sind alle zehn Länder frei, gibt es ein Fest und einen Titel. Weil vier Bosse nur zu ihrer Jahreszeit kommen, dauert das fast ein Jahr."),
   ("Das Land mit dem Fragezeichen", "Dazu sagt Opa Feudel nichts."),
  ]),
- ("missionen", "Missionen", "stopwatch", None, None, "Zu zweit geht alles schneller. Außer die Frage, wer anfängt.", [
+ ("missionen", "Missionen", "stopwatch", None, None, "Zu zweit geht alles schneller. Nur die Frage, wer anfängt, dauert doppelt so lange.", [
   ("Doppelschlag", "Ihr wählt zwei offene Quests. Erledigt heute jeder eine davon, gibt es für alle 25 Punkte extra. Einmal am Tag."),
   ("Blitzaktion", "20 Minuten auf Zeit, und ihr seht live, was der andere schafft. Jede Quest bringt am Ende allen 5 Punkte extra. Einmal am Tag."),
   ("Raubzug", "Schafft zusammen 15 Quests bis Sonntagabend. Dann gibt es für jeden 40 Gold und eine Karte. Einmal pro Woche."),
  ]),
- ("laden", "Laden, Truhe und Händler", "shopping-bag", "Laden", "laden", "„Anfassen heißt putzen“, sagt der Wirt. Ich hänge direkt daneben und kann das bestätigen.", [
+ ("laden", "Laden, Truhe und Händler", "shopping-bag", "Laden", "laden", "„Anfassen heißt putzen“, sagt der Wirt immer. Ich hänge direkt neben ihm und kann das leider bestätigen.", [
   ("Belohnungen", "Ihr legt selbst fest, was es gibt und was es kostet. Vorschläge hat der Wirt genug."),
   ("Freigeben", "Was den anderen betrifft, kommt erst ins Regal, wenn alle zugestimmt haben."),
   ("Gutscheine", "Gekauftes liegt oben im Laden. Einlösen, wann du willst."),
   ("Schatztruhe", "Ihr spart gemeinsam auf etwas Großes. Ist sie voll, bekommt jeder den Gutschein. Löst ihr sie auf, bekommt jeder sein Gold zurück."),
   ("Krämer Knisterbart", "Steht etwa jedes zweite Wochenende vor der Tür, mit seltenen Karten, Streichen und Titeln. Montag ist er weg."),
  ]),
- ("streiche", "Streiche", "jester-hat", None, None, "Wer nie gelacht hat, hat falsch gewischt.", [
+ ("streiche", "Streiche", "jester-hat", None, None, "Wer beim Wischen noch nie gelacht hat, der ist auch noch nie auf dem nassen Boden ausgerutscht.", [
   ("Woher sie kommen", "Eine Streichkarte hast du von Anfang an, jeden Montag kommt eine dazu, und manchmal steckt eine in einer Quest."),
   ("Reinlegen", "Unter „Team“ die Karte antippen und ein Opfer aussuchen. Pro Held läuft immer nur ein Streich."),
   ("Mitmachen oder kneifen", "Wer mitmacht, bekommt 10 bis 20 Gold, der Anstifter 5. Kneifen kostet nichts, und nach zwei Tagen verfällt der Streich."),
  ]),
- ("haus", "Das Haus spielt mit", "sun", None, None, "Das Haus lebt. Meistens knarzt es nur, aber manchmal meint es das ernst.", [
+ ("haus", "Das Haus spielt mit", "sun", None, None, "Dieses Haus lebt, Kinder! Meistens knarzt es nur, aber manchmal hat es auch etwas zu sagen.", [
   ("Was ist das?", "Home Assistant kann melden, was draußen los ist. Dann gilt für alle ein Bonus. Welche es bei euch gibt, hängt von euren Automationen ab."),
   *wetter, *saison,
  ]),
- ("geschichte", "Geschichte und Jahrbuch", "open-book", "Chronik", "chronik", "Über mich steht da auch etwas. Es stimmt fast alles.", [
+ ("geschichte", "Geschichte und Jahrbuch", "open-book", "Chronik", "chronik", "Über mich steht da übrigens auch etwas. Es stimmt fast alles, und den Rest habe ich selbst diktiert.", [
   ("Opa Feudel", "Er führt durch das Abenteuer und erzählt vor, während und nach jedem Bosskampf. Alles lässt sich überspringen und unter „Geschichten“ nachlesen."),
   ("Das Geheimnis", "Mit jedem neuen Boss, den ihr besiegt, verrät er ein Stück mehr. Mehr steht hier nicht. Er hört mit."),
   ("Heldensage", "Jeden Montag schreibt sich ein Kapitel aus dem, was ihr in der Woche wirklich geschafft habt."),
   ("Jahrbuch", "Helden, Siege und alle Geschichten eines Jahres als kleines Buch, zum Drucken oder als PDF."),
  ]),
- ("schonzeit", "Schonzeit und Neuanfang", "sofa", None, None, "Auch Lappen brauchen Pause. Ich hänge seit Mittwoch.", [
+ ("schonzeit", "Schonzeit und Neuanfang", "sofa", None, None, "Auch ein Lappen braucht einmal eine Pause. Ich hänge hier seit Mittwoch und habe noch kein bisschen schlechtes Gewissen.", [
   ("Schonzeit", "Bei Krankheit oder Urlaub, für dich oder für alle. Zu finden unter „Held“. Deine Serie bleibt stehen, und niemand kann dir einen Streich spielen."),
   ("Danach", "Es wartet kein Berg. Verpasste Durchgänge stapeln sich nicht."),
   ("Neu anfangen", "Entweder nur Punkte und Chronik oder wirklich alles. Es gilt für alle Helden und lässt sich eine Woche lang zurückholen."),
  ]),
- ("aufkleber", "NFC-Aufkleber", "radar-sweep", None, None, "Zu meiner Zeit hat man noch gerufen, wenn man fertig war.", [
+ ("aufkleber", "NFC-Aufkleber", "radar-sweep", None, None, "Früher hat man durchs ganze Haus gebrüllt, wenn man fertig war. Heute hält man ein Telefon an den Mülleimer. Und da sagen die Leute, ich sei wunderlich.", [
   ("Wozu?", "Aufkleber an den Mülleimer kleben, entsperrtes Handy dranhalten, Quest erledigt. Ganz freiwillig."),
   ("Beschreiben", "Im Pool eine Aufgabe antippen, „Aufkleber dafür beschreiben“ wählen und den leeren Aufkleber hinten ans Handy halten."),
   ("Was draufsteht", "Nur eine Zufallszahl, keine Namen und keine Adresse. Er funktioniert auf den Handys aller Helden."),
  ]),
- ("fragen", "Wenn etwas hakt", "life-buoy", None, None, "Erst einmal hinsetzen. Dann noch mal hinsehen. Dann mich fragen.", [
+ ("fragen", "Wenn etwas hakt", "life-buoy", None, None, "Setzt euch erst einmal hin und atmet tief durch. Meistens geht es danach von allein wieder, und ihr könnt behaupten, ihr hättet es repariert.", [
   ("„Keine Verbindung“", "Die App zeigt den letzten Stand und meldet sich von selbst wieder an. Hilft das nicht, prüfe, ob du Home Assistant über dieselbe Adresse im Browser erreichst."),
   ("„Home Assistant hinkt hinterher“", "Die App ist neuer als der Teil in Home Assistant. Aktualisiere Heldenhaus im Marketplace und starte Home Assistant einmal neu."),
   ("Eine Quest taucht nicht auf", "Schau im Pool nach, wann sie dran ist und ob sie pausiert ist."),
